@@ -208,6 +208,10 @@ pub struct CardState {
     /// Pending ghost review, if the word was missed recently.
     #[serde(default)]
     pub ghost: Option<Ghost>,
+    /// Still a leech although `lapses` dropped below the threshold: it stays one until each
+    /// miss has been paid back with a first-try right answer (lapses back to 0).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub leech: bool,
 }
 
 impl CardState {
@@ -222,6 +226,7 @@ impl CardState {
             lapses: 0,
             stage: 0,
             ghost: None,
+            leech: false,
         }
     }
 }

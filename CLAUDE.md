@@ -79,6 +79,11 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   (casual sessions) feed ghosts too: a miss starts one, a right answer clears a due ghost step.
 - **Leeches**: words with `lapses >= leech_threshold` (default 4). Tagged while studying, listed
   on the menu (with a casual "Practise leeches" session) and in Stats ("forgive" resets lapses).
+  Redemption (`redeem_leech`): each first-try right answer (not a session retry; in casual
+  sessions, the word's first answer that session) takes one off `lapses`; `CardState.leech` keeps
+  it a leech below the threshold until lapses reach 0.
+- **Stats › JLPT**: per-level word bars coloured by stage group, kanji bars amber, a Total row,
+  and an "Other" row counting known words outside the JLPT lists (`card_level == 5`).
 - **Conjugate tab**: drill like wkdonc.github.io/conjugation/drill.html, built only from passed
   words: given form → target form, typed in kanji or kana, no effect on scheduling.
 - **English → Japanese**: `choose_reverse` asks a review the other way (meaning shown, type the

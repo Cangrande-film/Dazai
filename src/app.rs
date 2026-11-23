@@ -1324,7 +1324,19 @@ impl DazaiApp {
     }
 
     fn is_leech(&self, idx: usize) -> bool {
-        self.state(idx).lapses >= self.data.settings.leech_threshold.max(1)
+        let st = self.state(idx);
+        (st.leech && st.lapses > 0) || st.lapses >= self.data.settings.leech_threshold.max(1)
+    }
+
+    /// A leech answered right on the first try pays back one miss; at zero it's redeemed.
+    fn redeem_leech(&mut self, idx: usize) {
+        if !self.is_leech(idx) {
+            return;
+        }
+        let mut st = self.state(idx);
+        st.lapses = st.lapses.saturating_sub(1);
+        st.leech = st.lapses > 0;
+        self.data.states.insert(self.cards[idx].id.clone(), st);
     }
 
     fn leeches(&self) -> Vec<usize> {
@@ -1407,6 +1419,13 @@ impl DazaiApp {
 
     fn grade_inner(&mut self, idx: usize, good: bool) {
         if self.is_casual() {
+            let first_try = match &self.session {
+                Some(Session::Casual { results, .. }) => !results.iter().any(|(i, _)| *i == idx),
+                _ => false,
+            };
+            if good && first_try {
+                self.redeem_leech(idx);
+            }
             self.casual_answer(idx, good);
             // Casual practice leaves the word's stage alone but still feeds its ghost: a miss
             // starts one, and a right answer counts as the ghost review if one is due.
@@ -1423,6 +1442,10 @@ impl DazaiApp {
         let bunpro = self.bunpro();
         let slot = self.slot();
         let was_review = self.state(idx).phase == Phase::Review;
+        // Retries aren't first tries; a ghost or a normal review is.
+        if good && slot != Slot::Retry {
+            self.redeem_leech(idx);
+        }
         if let Some(Session::Srs { reviews_left, done, .. }) = &mut self.session {
             if slot == Slot::Ghost || (slot == Slot::Normal && was_review) {
                 *reviews_left = reviews_left.saturating_sub(1);
@@ -2361,7 +2384,8 @@ impl DazaiApp {
         if self.is_leech(idx) {
             ui.label(
                 RichText::new(format!(
-                    "leech · missed {} times. Take a moment with the kanji and examples below.",
+                    "leech · {} misses to pay back: each first-try right answer removes one. \
+                     Take a moment with the kanji and examples below.",
                     self.state(idx).lapses
                 ))
                 .small()
@@ -3815,7 +3839,8 @@ impl DazaiApp {
                 row(ui, |ui| {
                     ui.label(RichText::new(&c.word).size(18.0).color(AMBER));
                     ui.label(RichText::new(&c.readings[0]).color(SOFT));
-                    ui.label(RichText::new(format!("missed {}×", states[i].lapses)).small().color(MUTED));
+                    ui.label(RichText::new(format!("{} misses to pay back", states[i].lapses)).small().color(MUTED))
+                        .on_hover_text("Each first-try right answer removes one; at zero the word is no longer a leech.");
                     if ui
                         .add(egui::Button::new(RichText::new("forgive").small().color(MUTED)).frame(false))
                         .on_hover_text("Reset its miss count so it's no longer a leech")
@@ -3828,6 +3853,7 @@ impl DazaiApp {
             if let Some(i) = forgive {
                 let mut st = self.state(i);
                 st.lapses = 0;
+                st.leech = false;
                 self.data.states.insert(self.cards[i].id.clone(), st);
                 self.save();
             }
@@ -3840,6 +3866,9 @@ impl DazaiApp {
             let mut known_kanji: HashSet<char> = HashSet::new();
             // A word with several cards (日: ひ / にち) counts once: known if any card is passed.
             let mut word_best: HashMap<&str, Phase> = HashMap::new();
+            // Words outside the JLPT lists (kana words count by their deck tags, like random study).
+            let outside: HashSet<&str> =
+                (0..self.cards.len()).filter(|&i| self.card_level(i) == 5).map(|i| self.cards[i].word.as_str()).collect();
             // Highest stage group per known word.
             let mut word_group: HashMap<&str, usize> = HashMap::new();
             for (i, c) in self.cards.iter().enumerate() {
@@ -3861,7 +3890,18 @@ impl DazaiApp {
                 }
             }
             let mut word_groups = [[0usize; 5]; 5]; // [level][stage group]
+            let (mut other_known, mut other_learning, mut other_groups) = (0usize, 0usize, [0usize; 5]);
             for (w, phase) in &word_best {
+                if outside.contains(*w) && !self.jlpt.word_level.contains_key(*w) {
+                    match phase {
+                        Phase::Review => {
+                            other_known += 1;
+                            other_groups[word_group.get(*w).copied().unwrap_or(0)] += 1;
+                        }
+                        Phase::Learning | Phase::Relearning => other_learning += 1,
+                        Phase::New => {}
+                    }
+                }
                 if let Some(&l) = self.jlpt.word_level.get(*w) {
                     match phase {
                         Phase::Review => {
@@ -3909,6 +3949,18 @@ impl DazaiApp {
                 };
                 stage_progress(ui, sum(&word_groups), wt, &format!("{:.1}% of all JLPT words", pct(wk, wt)));
                 progress(ui, kk, kt, AMBER, &format!("{:.1}% of all JLPT kanji", pct(kk, kt)));
+                ui.end_row();
+                // Words outside the JLPT: no list to measure against, so just the count.
+                ui.label(RichText::new("Other").size(16.0).color(BLUE));
+                let learning = if other_learning > 0 { format!("  +{other_learning} learning") } else { String::new() };
+                ui.label(RichText::new(format!("{other_known} words known{learning}")).size(14.0))
+                    .on_hover_ui(|ui| {
+                        ui.label(RichText::new("Words in no JLPT list").color(MUTED));
+                        for (g, (name, ..)) in srs::STAGE_GROUPS.iter().enumerate() {
+                            ui.label(RichText::new(format!("{name}: {}", other_groups[g])).color(STAGE_SHADES[g]));
+                        }
+                    });
+                ui.label("");
                 ui.end_row();
             });
             ui.horizontal_wrapped(|ui| {
