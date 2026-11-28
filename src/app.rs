@@ -2504,10 +2504,10 @@ impl DazaiApp {
         };
 
         // Split the sentences into words once (about 0.3 ms each), then reuse.
-        if let (Some(v), Remote::Ready(db)) = (&sentences, &self.pitch_db) {
+        if let Some(v) = &sentences {
             if !self.example_tokens.contains_key(&word) {
                 let keep = |w: &str| w.chars().count() >= 2 || w.chars().any(dict::is_kanji);
-                let toks = v.iter().map(|snt| extract::tokenize_with(&snt.jp, db, &keep)).collect();
+                let toks = v.iter().map(|snt| extract::tokenize_with(&snt.jp, &keep)).collect();
                 self.example_tokens.insert(word.clone(), toks);
             }
         }
@@ -2964,20 +2964,14 @@ impl DazaiApp {
             self.priority_checkbox(ui);
         });
         if find {
-            match &self.pitch_db {
-                Remote::Ready(db) => {
-                    self.add.tokens = extract::tokenize(&self.add.text, db);
-                    self.add.found = extract::words_of(&self.add.tokens, db);
-                    self.add.status = if self.add.found.is_empty() {
-                        Some((false, "No words with kanji found.".into()))
-                    } else {
-                        None
-                    };
-                    self.fetch_text_meanings();
-                }
-                Remote::Loading => self.add.status = Some((false, "The word list is still loading, try again in a moment.".into())),
-                Remote::Failed(e) => self.add.status = Some((false, format!("Word list unavailable: {e}"))),
-            }
+            self.add.tokens = extract::tokenize(&self.add.text);
+            self.add.found = extract::words_of(&self.add.tokens);
+            self.add.status = if self.add.found.is_empty() {
+                Some((false, "No words with kanji found.".into()))
+            } else {
+                None
+            };
+            self.fetch_text_meanings();
         }
         let status = self.add.status.clone();
         Self::status_line(ui, &status);

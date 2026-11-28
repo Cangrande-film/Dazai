@@ -248,6 +248,11 @@ pub fn written_forms(word: &str) -> Vec<String> {
         .collect()
 }
 
+/// Whether `s` is any spelling or reading in the dictionary (for splitting text into words).
+pub fn is_key(s: &str) -> bool {
+    dict().exact.contains_key(s)
+}
+
 /// Whether a spelling is a dictionary headword.
 pub fn contains(word: &str) -> bool {
     dict().exact.get(word).is_some_and(|ids| ids.iter().any(|&i| dict().recs[i as usize].word == word))

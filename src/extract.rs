@@ -1,7 +1,8 @@
-//! Finds dictionary words in a pasted Japanese text: longest match against the Kanjium word list,
-//! with a small deinflection table so conjugated verbs and adjectives map to their dictionary form.
+//! Finds dictionary words in a pasted Japanese text: longest match against every spelling and
+//! reading in the bundled JMdict, with a small deinflection table so conjugated verbs and
+//! adjectives map to their dictionary form.
 
-use crate::dict::{is_kanji, PitchDb};
+use crate::dict::is_kanji;
 
 /// A word found in the text.
 #[derive(Clone, Debug)]
@@ -83,12 +84,21 @@ pub struct Token {
 }
 
 /// Splits `text` into tokens, longest dictionary match first; words worth a card get a `base`.
-pub fn tokenize(text: &str, db: &PitchDb) -> Vec<Token> {
-    tokenize_with(text, db, &worth_learning)
+pub fn tokenize(text: &str) -> Vec<Token> {
+    tokenize_with(text, &worth_learning)
 }
 
 /// Like `tokenize`, but `keep` decides which dictionary words get a `base`.
-pub fn tokenize_with(text: &str, db: &PitchDb, keep: &dyn Fn(&str) -> bool) -> Vec<Token> {
+pub fn tokenize_with(text: &str, keep: &dyn Fn(&str) -> bool) -> Vec<Token> {
+    tokenize_in(text, &crate::jmdict::is_key, keep)
+}
+
+/// Particles that JMdict sometimes glues onto a word as a set phrase (今日は = こんにちは);
+/// in running text the word without them is meant.
+const TRAILING_PARTICLES: [char; 2] = ['は', 'を'];
+
+/// The tokenizer, with the dictionary passed in (`is_word`) so tests can use a small one.
+fn tokenize_in(text: &str, is_word: &dyn Fn(&str) -> bool, keep: &dyn Fn(&str) -> bool) -> Vec<Token> {
     let chars: Vec<char> = text.chars().collect();
     let mut out: Vec<Token> = Vec::new();
     let mut plain = String::new();
@@ -102,9 +112,19 @@ pub fn tokenize_with(text: &str, db: &PitchDb, keep: &dyn Fn(&str) -> bool) -> V
                 if !sub.chars().all(is_japanese) {
                     continue;
                 }
-                if let Some(base) = deinflect(&sub).into_iter().find(|c| db.contains_key(c)) {
+                if let Some(base) = deinflect(&sub).into_iter().find(|c| is_word(c)) {
                     best = Some((len, base));
                     break;
+                }
+            }
+            // 今日は → 今日 + は, when the shorter one is a word with kanji too.
+            if let Some((len, base)) = &best {
+                let len = *len;
+                if len >= 2 && base.chars().any(is_kanji) && TRAILING_PARTICLES.contains(&chars[i + len - 1]) {
+                    let shorter: String = chars[i..i + len - 1].iter().collect();
+                    if shorter.chars().any(is_kanji) && is_word(&shorter) {
+                        best = Some((len - 1, shorter));
+                    }
                 }
             }
         }
@@ -138,21 +158,15 @@ pub fn tokenize_with(text: &str, db: &PitchDb, keep: &dyn Fn(&str) -> bool) -> V
     out
 }
 
-/// Words (with at least one kanji) found in `text`, in order of first appearance.
-#[cfg(test)]
-pub fn find_words(text: &str, db: &PitchDb) -> Vec<Found> {
-    words_of(&tokenize(text, db), db)
-}
-
 /// The distinct words among `tokens`, in order of first appearance.
-pub fn words_of(tokens: &[Token], db: &PitchDb) -> Vec<Found> {
+pub fn words_of(tokens: &[Token]) -> Vec<Found> {
     let mut found: Vec<Found> = Vec::new();
     for t in tokens {
         let Some(base) = &t.base else { continue };
         match found.iter_mut().find(|f| &f.word == base) {
             Some(f) => f.count += 1,
             None => {
-                let reading = db.get(base).and_then(|v| v.first()).map(|(r, _)| r.clone()).unwrap_or_default();
+                let reading = crate::jmdict::lookup(base, None).map(|e| e.reading).unwrap_or_default();
                 found.push(Found { word: base.clone(), reading, count: 1 });
             }
         }
@@ -195,14 +209,14 @@ mod tests {
         assert!(deinflect("勉強します").contains(&"勉強".to_string()));
     }
 
-    /// How long splitting real example sentences takes, with the real word list (if downloaded).
+    /// How long splitting real example sentences takes, and how it splits a few texts.
     /// Run: cargo test --release timing -- --ignored --nocapture
     #[test]
     #[ignore]
     fn timing() {
-        let Ok(db) = crate::dict::load_pitch_db() else { return };
+        crate::jmdict::preload();
         let words = ["食べる", "学校", "勉強", "行く", "見る", "大きい", "新しい", "電車", "友達", "仕事"];
-        let sentences: Vec<String> =
+        let mut sentences: Vec<String> =
             words.iter().flat_map(|w| crate::examples::for_word(w, 5)).map(|s| s.jp).collect();
         let keep = |w: &str| w.chars().count() >= 2 || w.chars().any(is_kanji);
         let start = std::time::Instant::now();
@@ -210,31 +224,61 @@ mod tests {
         let mut n = 0;
         for _ in 0..rounds {
             for s in &sentences {
-                n += tokenize_with(s, &db, &keep).len();
+                n += tokenize_with(s, &keep).len();
             }
         }
         let per = start.elapsed().as_secs_f64() * 1000.0 / (rounds * sentences.len()) as f64;
-        println!("{} sentences, {n} tokens; {per:.3} ms per sentence; 3 sentences = {:.2} ms", sentences.len(), per * 3.0);
-        for s in sentences.iter().take(3) {
-            let t: Vec<String> = tokenize_with(s, &db, &keep)
+        println!("{} sentences, {n} tokens; {per:.3} ms per sentence", sentences.len());
+        sentences.truncate(4);
+        sentences.extend(SAMPLES.iter().map(|s| s.to_string()));
+        for s in &sentences {
+            let t: Vec<String> = tokenize(s)
                 .iter()
-                .map(|t| match &t.base { Some(b) => format!("[{}→{b}]", t.text), None => t.text.clone() })
+                .map(|t| match &t.base {
+                    Some(b) if *b == t.text => format!("[{b}]"),
+                    Some(b) => format!("[{}→{b}]", t.text),
+                    None => t.text.clone(),
+                })
                 .collect();
             println!("{}", t.join(""));
         }
     }
 
+    const SAMPLES: [&str; 4] = [
+        "政府は来年度の予算案を閣議決定した。経済成長率の見通しを引き下げ、消費者物価指数も上昇している。",
+        "今日は図書館で日本語の勉強をしていました。",
+        "彼は気を付けて、静かに部屋に入った。窓の外では雨が降り続いていた。",
+        "人工知能の研究者たちは、自然言語処理の新しい手法を発表した。",
+    ];
+
+    /// Compounds come out whole, conjugated words map to their dictionary form, and a set
+    /// phrase like 今日は is split back into word + particle (uses the bundled JMdict).
+    #[test]
+    fn real_dictionary() {
+        let words = |t: &str| -> Vec<String> { words_of(&tokenize(t)).into_iter().map(|f| f.word).collect() };
+        let w = words(SAMPLES[0]);
+        for x in ["政府", "来年度", "予算案", "閣議決定", "見通し", "上昇"] {
+            assert!(w.iter().any(|y| y == x), "{x} missing from {w:?}");
+        }
+        let w = words(SAMPLES[1]);
+        assert_eq!(w[0], "今日", "{w:?}");
+        for x in ["図書館", "日本語", "勉強"] {
+            assert!(w.iter().any(|y| y == x), "{x} missing from {w:?}");
+        }
+        let w = words(SAMPLES[3]);
+        for x in ["人工知能", "研究者", "手法", "発表"] {
+            assert!(w.iter().any(|y| y == x), "{x} missing from {w:?}");
+        }
+    }
+
     #[test]
     fn finds_words() {
-        let mut db = PitchDb::new();
-        for (w, r) in [("昨日", "きのう"), ("図書館", "としょかん"), ("本", "ほん"), ("読む", "よむ"), ("で", "で"), ("を", "を")] {
-            db.insert(w.into(), vec![(r.into(), vec![0])]);
-        }
-        let f = find_words("昨日、図書館で本を読みました。", &db);
-        let words: Vec<&str> = f.iter().map(|f| f.word.as_str()).collect();
-        assert_eq!(words, vec!["昨日", "図書館", "本", "読む"]);
-        let f = find_words("ドキドキして、わくわくするコーヒー。", &db);
-        let words: Vec<&str> = f.iter().map(|f| f.word.as_str()).collect();
-        assert_eq!(words, vec!["ドキドキ", "コーヒー"]);
+        let dict = ["昨日", "図書館", "本", "読む", "で", "を"];
+        let is_word = |s: &str| dict.contains(&s);
+        let find = |t: &str| -> Vec<String> {
+            tokenize_in(t, &is_word, &worth_learning).into_iter().filter_map(|t| t.base).collect()
+        };
+        assert_eq!(find("昨日、図書館で本を読みました。"), vec!["昨日", "図書館", "本", "読む"]);
+        assert_eq!(find("ドキドキして、わくわくするコーヒー。"), vec!["ドキドキ", "コーヒー"]);
     }
 }
