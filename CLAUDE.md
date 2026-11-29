@@ -78,7 +78,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   the ghost, never the stage. A wrong ghost restarts it. Random study and leech practice
   (casual sessions) feed ghosts too: a miss starts one, a right answer clears a due ghost step.
 - **Leeches**: words with `lapses >= leech_threshold` (default 4). Tagged while studying, listed
-  on the menu (with a casual "Practise leeches" session) and in Stats ("forgive" resets lapses).
+  on the menu (with a casual "Practise N leeches" session of the `leech_count` most-missed, default
+  10) and in Stats ("forgive" resets lapses).
   Redemption (`redeem_leech`): each first-try right answer (not a session retry; in casual
   sessions, the word's first answer that session) takes one off `lapses`; `CardState.leech` keeps
   it a leech below the threshold until lapses reach 0.

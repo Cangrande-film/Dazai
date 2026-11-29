@@ -131,6 +131,8 @@ pub struct Settings {
     pub gen_total: u32,
     pub gen_known: u32,
     pub casual_count: u32,
+    /// Words per leech practice (the most-missed first).
+    pub leech_count: u32,
     /// Random study: which levels to draw from (N5, N4, N3, N2, N1, outside JLPT).
     pub casual_levels: [bool; 6],
     pub new_source: NewSource,
@@ -170,6 +172,7 @@ impl Default for Settings {
             gen_total: 10,
             gen_known: 7,
             casual_count: 20,
+            leech_count: 10,
             casual_levels: [true; 6],
             new_source: NewSource::None,
             casual_timed: false,

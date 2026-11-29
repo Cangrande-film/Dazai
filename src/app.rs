@@ -1377,10 +1377,13 @@ impl DazaiApp {
     }
 
     /// Casual practice of the leeches (doesn't change scheduling).
+    /// Casual practice of the `leech_count` most-missed leeches, in random order.
     fn start_leech_session(&mut self) {
-        let mut v = self.leeches();
+        let mut v = self.leeches(); // most misses first
+        v.truncate(self.data.settings.leech_count.max(1) as usize);
         self.shuffle(&mut v);
         let total = v.len();
+        self.save();
         self.session_label = format!("Leech practice · {total} words");
         self.begin_session();
         self.session = Some(Session::Casual {
@@ -2332,7 +2335,17 @@ impl DazaiApp {
                                 }
                             });
                             ui.add_space(6.0);
-                            if ui.add(egui::Button::new("Practise leeches").min_size(egui::vec2(180.0, 32.0))).clicked() {
+                            field(ui, "Words", |ui| {
+                                let st = &mut self.data.settings;
+                                let max = leeches.len().max(1) as u32;
+                                st.leech_count = st.leech_count.clamp(1, max);
+                                ui.add(egui::DragValue::new(&mut st.leech_count).range(1..=max))
+                                    .on_hover_text("The most-missed leeches are picked first.");
+                                ui.label(RichText::new(format!("of {} leeches", leeches.len())).color(MUTED));
+                            });
+                            let n = (self.data.settings.leech_count as usize).min(leeches.len());
+                            let label = if n == 1 { "Practise 1 leech".to_string() } else { format!("Practise {n} leeches") };
+                            if ui.add(egui::Button::new(label).min_size(egui::vec2(180.0, 32.0))).clicked() {
                                 self.start_leech_session();
                             }
                             ui.label(RichText::new("Casual practice: doesn't change stages, but misses still leave a ghost review.").small().color(MUTED));
