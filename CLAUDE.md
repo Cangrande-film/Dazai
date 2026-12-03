@@ -16,6 +16,11 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 - `dist/Dazai.exe` is a standalone copy for the user (git-ignored): build with
   `cargo build --release --target-dir target/dist-build` and copy the exe. Fonts, the JLPT table
   and the decks are compiled in, so the exe works on its own.
+- Installer: `installer/dazai.iss` (Inno Setup 6, at `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`)
+  packs `dist/Dazai.exe` into `dist/DazaiSetup.exe`: per-user install to
+  `%LOCALAPPDATA%\Programs\Dazai`, Start menu + optional desktop shortcut, no admin. It never
+  touches `%APPDATA%\Dazai` (not even on uninstall) and copies `progress.json` to
+  `progress.before-install.json` first. Bump `AppVersion` there with Cargo.toml.
 - The user often has the app open, which locks `target/release/dazai.exe`. Build into another
   `--target-dir` (or `cargo check`) instead of killing their window.
 - Git: the repo is on an exFAT drive, so run git as `git -c safe.directory=G:/Japanapp …`
