@@ -1865,6 +1865,24 @@ impl DazaiApp {
             };
         }
 
+        // Timed random study: the clock stops while an answer is shown. The pause starts when the
+        // answer appears and the deadline moves on by its length when the next word comes up.
+        let pause_id = egui::Id::new("timed-pause-start");
+        let revealed = matches!(self.study, Study::Revealed { .. });
+        let now_f = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
+        let paused: Option<f64> = ui.data(|d| d.get_temp(pause_id));
+        if let Some(Session::Casual { deadline: Some(d), .. }) = &mut self.session {
+            match (revealed, paused) {
+                (true, None) => ui.data_mut(|m| m.insert_temp(pause_id, now_f)),
+                (false, Some(start)) => {
+                    *d += (now_f - start).round() as i64;
+                    ui.data_mut(|m| m.remove::<f64>(pause_id));
+                }
+                _ => {}
+            }
+        } else if paused.is_some() {
+            ui.data_mut(|m| m.remove::<f64>(pause_id));
+        }
         // Timed random study: when time is up, the unanswered word on screen is dropped.
         if let Some(Session::Casual { deadline: Some(d), .. }) = &self.session {
             if Self::now() >= *d && matches!(self.study, Study::Asking { .. }) {
