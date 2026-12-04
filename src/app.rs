@@ -2962,13 +2962,16 @@ impl DazaiApp {
                 .small()
                 .color(MUTED),
         );
-        ui.add(
-            egui::TextEdit::multiline(&mut self.add.text)
-                .font(FontId::new(17.0, FontFamily::Proportional))
-                .desired_rows(4)
-                .desired_width(f32::INFINITY)
-                .hint_text(RichText::new("昨日、図書館で面白い本を読みました。").color(MUTED.gamma_multiply(0.7))),
-        );
+        // The box scrolls on its own, so a whole short story doesn't push the words off-screen.
+        egui::ScrollArea::vertical().id_salt("text-input").max_height(120.0).show(ui, |ui| {
+            ui.add(
+                egui::TextEdit::multiline(&mut self.add.text)
+                    .font(FontId::new(17.0, FontFamily::Proportional))
+                    .desired_rows(4)
+                    .desired_width(f32::INFINITY)
+                    .hint_text(RichText::new("昨日、図書館で面白い本を読みました。").color(MUTED.gamma_multiply(0.7))),
+            );
+        });
         let mut find = false;
         row(ui, |ui| {
             if ui.button("Find words").clicked() {
@@ -3091,6 +3094,25 @@ impl DazaiApp {
                                 ui.label(RichText::new(format!("appears as {}", t.text)).small().color(MUTED));
                             }
                             ui.label(RichText::new(&status_text).small().color(if known { AMBER } else { RED }));
+                            // Its kanji, with words you've learned that share them.
+                            for k in dict::kanji_of(base) {
+                                let related: Vec<&str> = self
+                                    .cards
+                                    .iter()
+                                    .enumerate()
+                                    .filter(|(i, c)| c.word != *base && c.word.contains(k) && self.state(*i).phase == Phase::Review)
+                                    .map(|(_, c)| c.word.as_str())
+                                    .take(6)
+                                    .collect();
+                                ui.horizontal_wrapped(|ui| {
+                                    ui.label(RichText::new(k.to_string()).font(display_font(18.0)).color(if related.is_empty() { RED } else { GREEN }));
+                                    if related.is_empty() {
+                                        ui.label(RichText::new("new kanji").small().color(MUTED));
+                                    } else {
+                                        ui.label(RichText::new(related.join(" · ")).size(15.0).color(SOFT));
+                                    }
+                                });
+                            }
                         });
                     if resp.clicked() {
                         match (card_idx, &entry) {
