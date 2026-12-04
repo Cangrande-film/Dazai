@@ -4028,6 +4028,19 @@ impl DazaiApp {
             ui.heading("Settings");
             ui.add_space(12.0);
 
+            // Recovery: copy the data files exactly as this process sees them (the clipboard isn't
+            // affected by antivirus file virtualization, which once hid the real files).
+            if ui.button("Copy my data files to the clipboard").clicked() {
+                let dir = storage::data_dir();
+                let read = |p: std::path::PathBuf| std::fs::read_to_string(&p).unwrap_or_else(|e| format!("<{e}>"));
+                let dump = format!(
+                    "=====PROGRESS=====\n{}\n=====MY_WORDS=====\n{}\n=====END=====",
+                    read(dir.join("progress.json")),
+                    read(dir.join("decks").join("my_words.json"))
+                );
+                ui.ctx().copy_text(dump);
+            }
+            ui.add_space(12.0);
             ui.label(RichText::new("Answer checking").color(MUTED));
             ui.horizontal(|ui| {
                 ui.radio_value(&mut d.settings.check_mode, CheckMode::Strict, "Strict");

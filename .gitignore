@@ -1,2 +1,4 @@
 /target
 /dist
+reviews-backup-*.jsonl
+clipboard-recovery.txt
