@@ -25,3 +25,9 @@ The user wants a grammar-point reference while reading. Bunpro and DOJG aren't o
 licences before bundling: Tae Kim's guide (CC BY-NC-SA, personal use OK), Wiktionary grammar
 entries (CC BY-SA), JMdict expressions (`exp` entries). Ideal: detect grammar patterns in the
 sentence (〜てしまう, 〜わけではない…) and link to an entry.
+
+**Decided (2026-12-04): the user wants pattern spotting.** While reading, grammar patterns in
+the text are detected and marked (e.g. a subtle underline or margin marker); hovering or clicking
+shows the grammar point: meaning, formation, JLPT level, an example. Build a pattern table
+(surface regex over the tokenised text, conjugation-aware like extract.rs's deinflection) for
+N5–N2 points first; write the explanations ourselves or from an openly licensed source.
