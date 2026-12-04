@@ -2789,8 +2789,38 @@ impl DazaiApp {
 
                     // More words from the dictionary.
                     ui.label(RichText::new("More words").small().color(MUTED));
+                    // All of them, easiest JLPT level first, then those sharing more kanji you know;
+                    // six per page.
+                    const PER_PAGE: usize = 6;
+                    let known = self.known_kanji();
+                    let page_id = egui::Id::new(("related-page", k, idx));
+                    let mut page: usize = ui.data(|d| d.get_temp(page_id)).unwrap_or(0);
                     let entries: Option<Vec<Entry>> = match self.related.get(&k) {
-                        Some(Remote::Ready(v)) => Some(v.iter().filter(|e| e.word != card.word).take(6).cloned().collect()),
+                        Some(Remote::Ready(v)) => {
+                            let mut all: Vec<Entry> = v.iter().filter(|e| e.word != card.word).cloned().collect();
+                            let level = |e: &Entry| match e.jlpt.as_deref() {
+                                Some(j) => 5 - j.trim_start_matches('N').parse::<usize>().unwrap_or(0).min(5),
+                                None => 9,
+                            };
+                            let shared = |e: &Entry| e.word.chars().filter(|c| *c != k && known.contains(c)).count();
+                            // Stable sort keeps the dictionary's order (common first) within ties.
+                            all.sort_by_key(|e| (level(e), std::cmp::Reverse(shared(e))));
+                            let pages = all.len().div_ceil(PER_PAGE).max(1);
+                            page = page.min(pages - 1);
+                            if pages > 1 {
+                                ui.horizontal(|ui| {
+                                    if ui.add_enabled(page > 0, egui::Button::new("‹").frame(false)).clicked() {
+                                        page -= 1;
+                                    }
+                                    ui.label(RichText::new(format!("{} / {} · {} words", page + 1, pages, all.len())).small().color(MUTED));
+                                    if ui.add_enabled(page + 1 < pages, egui::Button::new("›").frame(false)).clicked() {
+                                        page += 1;
+                                    }
+                                });
+                                ui.data_mut(|d| d.insert_temp(page_id, page));
+                            }
+                            Some(all.into_iter().skip(page * PER_PAGE).take(PER_PAGE).collect())
+                        }
                         Some(Remote::Failed(e)) => {
                             ui.label(RichText::new(e).small().color(RED));
                             None
@@ -2815,20 +2845,34 @@ impl DazaiApp {
     }
 
     /// One dictionary result: word, reading (+pitch, audio), meaning, Add button.
+    /// Kanji in words you've passed.
+    fn known_kanji(&self) -> HashSet<char> {
+        (0..self.cards.len())
+            .filter(|&i| self.state(i).phase == Phase::Review)
+            .flat_map(|i| dict::kanji_of(&self.cards[i].word))
+            .collect()
+    }
+
     fn entry_row(&mut self, ui: &mut egui::Ui, e: &Entry, large: bool) {
         let in_deck = self.in_deck(&e.word);
+        // Kanji you already know are tinted yellow, and so is the reading of a word that has any.
+        let known = self.known_kanji();
+        let has_known = e.word.chars().any(|c| known.contains(&c));
         ui.horizontal(|ui| {
             let ws = if large { 28.0 } else { 20.0 };
-            ui.add_sized(
-                [if large { 120.0 } else { 90.0 }, ws + 10.0],
-                egui::Label::new(RichText::new(&e.word).font(display_font(ws))),
-            );
+            let mut job = egui::text::LayoutJob::default();
+            for c in e.word.chars() {
+                let color = if known.contains(&c) { AMBER } else { TEXT };
+                job.append(&c.to_string(), 0.0, egui::TextFormat { font_id: display_font(ws), color, ..Default::default() });
+            }
+            ui.add_sized([if large { 120.0 } else { 90.0 }, ws + 10.0], egui::Label::new(job));
             let right_w = if large { 120.0 } else { 70.0 };
             let mid_w = (ui.available_width() - right_w).max(120.0);
             ui.vertical(|ui| {
                 ui.set_width(mid_w);
                 ui.horizontal(|ui| {
-                    self.reading_line(ui, &e.word, &e.reading, if large { 17.0 } else { 15.0 }, SOFT);
+                    let rc = if has_known { AMBER.gamma_multiply(0.85) } else { SOFT };
+                    self.reading_line(ui, &e.word, &e.reading, if large { 17.0 } else { 15.0 }, rc);
                     if e.common {
                         ui.label(RichText::new("common").small().color(GREEN));
                     }
