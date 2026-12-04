@@ -2788,7 +2788,18 @@ impl DazaiApp {
                     }
 
                     // More words from the dictionary.
-                    ui.label(RichText::new("More words").small().color(MUTED));
+                    // One switch for every kanji block: hide words already in your decks.
+                    let only_new_id = egui::Id::new("related-only-new");
+                    let mut only_new: bool = ui.data_mut(|d| d.get_persisted(only_new_id)).unwrap_or(false);
+                    ui.horizontal(|ui| {
+                        ui.label(RichText::new("More words").small().color(MUTED));
+                        if ui.checkbox(&mut only_new, RichText::new("only new").small().color(MUTED))
+                            .on_hover_text("Hide words that are already in your decks")
+                            .changed()
+                        {
+                            ui.data_mut(|d| d.insert_persisted(only_new_id, only_new));
+                        }
+                    });
                     // All of them, easiest JLPT level first, then those sharing more kanji you know;
                     // six per page.
                     const PER_PAGE: usize = 6;
@@ -2797,7 +2808,11 @@ impl DazaiApp {
                     let mut page: usize = ui.data(|d| d.get_temp(page_id)).unwrap_or(0);
                     let entries: Option<Vec<Entry>> = match self.related.get(&k) {
                         Some(Remote::Ready(v)) => {
-                            let mut all: Vec<Entry> = v.iter().filter(|e| e.word != card.word).cloned().collect();
+                            let mut all: Vec<Entry> = v
+                                .iter()
+                                .filter(|e| e.word != card.word && !(only_new && self.in_deck(&e.word)))
+                                .cloned()
+                                .collect();
                             let level = |e: &Entry| match e.jlpt.as_deref() {
                                 Some(j) => 5 - j.trim_start_matches('N').parse::<usize>().unwrap_or(0).min(5),
                                 None => 9,
