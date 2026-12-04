@@ -2831,7 +2831,7 @@ impl DazaiApp {
                         }
                     };
                     for e in entries.unwrap_or_default() {
-                        self.entry_row(ui, &e, false);
+                        self.entry_row(ui, &e, false, Some(k));
                     }
                     ui.add_space(8.0);
                 });
@@ -2853,10 +2853,14 @@ impl DazaiApp {
             .collect()
     }
 
-    fn entry_row(&mut self, ui: &mut egui::Ui, e: &Entry, large: bool) {
+    /// `focus`: the kanji this list is about; it stays white, not tinted as known.
+    fn entry_row(&mut self, ui: &mut egui::Ui, e: &Entry, large: bool, focus: Option<char>) {
         let in_deck = self.in_deck(&e.word);
         // Kanji you already know are tinted yellow, and so is the reading of a word that has any.
-        let known = self.known_kanji();
+        let mut known = self.known_kanji();
+        if let Some(f) = focus {
+            known.remove(&f);
+        }
         let has_known = e.word.chars().any(|c| known.contains(&c));
         ui.horizontal(|ui| {
             let ws = if large { 28.0 } else { 20.0 };
@@ -2960,7 +2964,7 @@ impl DazaiApp {
             let salt = ("browse", self.browse.searched.clone());
             egui::ScrollArea::vertical().id_salt(salt).auto_shrink([false, false]).show(ui, |ui| {
                 for e in &results {
-                    self.entry_row(ui, e, true);
+                    self.entry_row(ui, e, true, None);
                     ui.separator();
                 }
                 ui.label(
