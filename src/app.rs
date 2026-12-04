@@ -3148,8 +3148,8 @@ impl DazaiApp {
             .found
             .iter()
             .map(|f| f.word.clone())
+            // No cap: a whole short story has hundreds of words, and each lookup is a hash hit.
             .filter(|w| !self.add.meanings.contains_key(w) && !self.in_deck(w))
-            .take(120)
             .collect();
         if words.is_empty() {
             return;
