@@ -2,205 +2,3242 @@
   "name": "Places of Japan",
   "custom": true,
   "cards": [
-    {"word": "北海道", "readings": ["ほっかいどう"], "meaning": "Hokkaido", "notes": "prefecture · Hokkaido", "description": "Japan's northernmost prefecture, known for cold winters, dairy farming and seafood."},
-    {"word": "青森県", "readings": ["あおもりけん"], "meaning": "Aomori Prefecture", "notes": "prefecture · Tohoku", "description": "Northern tip of Honshu, famous for apples and the Nebuta festival."},
-    {"word": "岩手県", "readings": ["いわてけん"], "meaning": "Iwate Prefecture", "notes": "prefecture · Tohoku", "description": "Large northeastern prefecture with mountains and a rugged Pacific coast."},
-    {"word": "宮城県", "readings": ["みやぎけん"], "meaning": "Miyagi Prefecture", "notes": "prefecture · Tohoku", "description": "Northeastern prefecture whose capital, Sendai, is the largest city in the Tohoku region."},
-    {"word": "秋田県", "readings": ["あきたけん"], "meaning": "Akita Prefecture", "notes": "prefecture · Tohoku", "description": "Northwestern prefecture on the Sea of Japan, known for rice and the Namahage tradition."},
-    {"word": "山形県", "readings": ["やまがたけん"], "meaning": "Yamagata Prefecture", "notes": "prefecture · Tohoku", "description": "Inland Tohoku prefecture, known for its cherries and mountain temples."},
-    {"word": "福島県", "readings": ["ふくしまけん"], "meaning": "Fukushima Prefecture", "notes": "prefecture · Tohoku", "description": "Large Tohoku prefecture with mountains, lakes and a Pacific coast."},
-    {"word": "茨城県", "readings": ["いばらきけん"], "meaning": "Ibaraki Prefecture", "notes": "prefecture · Kanto", "description": "Prefecture northeast of Tokyo, home to the science city of Tsukuba."},
-    {"word": "栃木県", "readings": ["とちぎけん"], "meaning": "Tochigi Prefecture", "notes": "prefecture · Kanto", "description": "Prefecture north of Tokyo, known for the shrines of Nikko."},
-    {"word": "群馬県", "readings": ["ぐんまけん"], "meaning": "Gunma Prefecture", "notes": "prefecture · Kanto", "description": "Landlocked prefecture northwest of Tokyo, known for its hot springs such as Kusatsu."},
-    {"word": "埼玉県", "readings": ["さいたまけん"], "meaning": "Saitama Prefecture", "notes": "prefecture · Kanto", "description": "Prefecture north of Tokyo, a large suburban area next to the capital."},
-    {"word": "千葉県", "readings": ["ちばけん"], "meaning": "Chiba Prefecture", "notes": "prefecture · Kanto", "description": "Prefecture east of Tokyo, home to Narita Airport and Tokyo Disney Resort."},
-    {"word": "東京都", "readings": ["とうきょうと"], "meaning": "Tokyo Metropolis", "notes": "prefecture · Kanto", "description": "Japan's capital and its most populous metropolitan area."},
-    {"word": "神奈川県", "readings": ["かながわけん"], "meaning": "Kanagawa Prefecture", "notes": "prefecture · Kanto", "description": "Prefecture south of Tokyo, home to Yokohama and Kamakura."},
-    {"word": "新潟県", "readings": ["にいがたけん"], "meaning": "Niigata Prefecture", "notes": "prefecture · Chubu", "description": "Sea of Japan prefecture famous for its rice, especially Koshihikari."},
-    {"word": "富山県", "readings": ["とやまけん"], "meaning": "Toyama Prefecture", "notes": "prefecture · Chubu", "description": "Sea of Japan prefecture backed by the snowy Tateyama mountains."},
-    {"word": "石川県", "readings": ["いしかわけん"], "meaning": "Ishikawa Prefecture", "notes": "prefecture · Chubu", "description": "Sea of Japan prefecture whose capital, Kanazawa, is known for its Edo-period gardens."},
-    {"word": "福井県", "readings": ["ふくいけん"], "meaning": "Fukui Prefecture", "notes": "prefecture · Chubu", "description": "Sea of Japan prefecture known for its dinosaur fossils and traditional crafts."},
-    {"word": "山梨県", "readings": ["やまなしけん"], "meaning": "Yamanashi Prefecture", "notes": "prefecture · Chubu", "description": "Landlocked prefecture beside Mount Fuji, known for wine and grapes."},
-    {"word": "長野県", "readings": ["ながのけん"], "meaning": "Nagano Prefecture", "notes": "prefecture · Chubu", "description": "Mountainous prefecture with the Japanese Alps, host of the 1998 Winter Olympics."},
-    {"word": "岐阜県", "readings": ["ぎふけん"], "meaning": "Gifu Prefecture", "notes": "prefecture · Chubu", "description": "Mountainous central prefecture, home to the thatched-roof village of Shirakawa-go."},
-    {"word": "静岡県", "readings": ["しずおかけん"], "meaning": "Shizuoka Prefecture", "notes": "prefecture · Chubu", "description": "Pacific prefecture between Tokyo and Nagoya, known for green tea and views of Mount Fuji."},
-    {"word": "愛知県", "readings": ["あいちけん"], "meaning": "Aichi Prefecture", "notes": "prefecture · Chubu", "description": "Central prefecture whose capital, Nagoya, is a major industrial city."},
-    {"word": "三重県", "readings": ["みえけん"], "meaning": "Mie Prefecture", "notes": "prefecture · Kansai", "description": "Prefecture on Ise Bay, home to the Ise Grand Shrine."},
-    {"word": "滋賀県", "readings": ["しがけん"], "meaning": "Shiga Prefecture", "notes": "prefecture · Kansai", "description": "Prefecture surrounding Lake Biwa, Japan's largest lake."},
-    {"word": "京都府", "readings": ["きょうとふ"], "meaning": "Kyoto Prefecture", "notes": "prefecture · Kansai", "description": "Former imperial capital with many temples, shrines and gardens."},
-    {"word": "大阪府", "readings": ["おおさかふ"], "meaning": "Osaka Prefecture", "notes": "prefecture · Kansai", "description": "Japan's commercial heart in the west; capital: Osaka city."},
-    {"word": "兵庫県", "readings": ["ひょうごけん"], "meaning": "Hyogo Prefecture", "notes": "prefecture · Kansai", "description": "Prefecture on the Inland Sea, home to Kobe and the White Heron Castle of Himeji."},
-    {"word": "奈良県", "readings": ["ならけん"], "meaning": "Nara Prefecture", "notes": "prefecture · Kansai", "description": "Prefecture of ancient temples and deer, once the capital of Japan in the 8th century."},
-    {"word": "和歌山県", "readings": ["わかやまけん"], "meaning": "Wakayama Prefecture", "notes": "prefecture · Kansai", "description": "Pacific prefecture south of Osaka, with the Kumano sacred mountains and mandarin oranges."},
-    {"word": "鳥取県", "readings": ["とっとりけん"], "meaning": "Tottori Prefecture", "notes": "prefecture · Chugoku", "description": "Sea of Japan prefecture famous for its large sand dunes."},
-    {"word": "島根県", "readings": ["しまねけん"], "meaning": "Shimane Prefecture", "notes": "prefecture · Chugoku", "description": "Sea of Japan prefecture home to the ancient Izumo Taisha shrine."},
-    {"word": "岡山県", "readings": ["おかやまけん"], "meaning": "Okayama Prefecture", "notes": "prefecture · Chugoku", "description": "Inland Sea prefecture known for the Korakuen garden and its peaches."},
-    {"word": "広島県", "readings": ["ひろしまけん"], "meaning": "Hiroshima Prefecture", "notes": "prefecture · Chugoku", "description": "Inland Sea prefecture whose city was the first target of an atomic bomb in 1945."},
-    {"word": "山口県", "readings": ["やまぐちけん"], "meaning": "Yamaguchi Prefecture", "notes": "prefecture · Chugoku", "description": "Westernmost prefecture of Honshu, facing Kyushu across the Kanmon Strait."},
-    {"word": "徳島県", "readings": ["とくしまけん"], "meaning": "Tokushima Prefecture", "notes": "prefecture · Shikoku", "description": "Shikoku prefecture known for the Awa Odori dance festival."},
-    {"word": "香川県", "readings": ["かがわけん"], "meaning": "Kagawa Prefecture", "notes": "prefecture · Shikoku", "description": "Smallest prefecture by area, on Shikoku, known for its udon noodles."},
-    {"word": "愛媛県", "readings": ["えひめけん"], "meaning": "Ehime Prefecture", "notes": "prefecture · Shikoku", "description": "Shikoku prefecture facing the Inland Sea, known for citrus fruit and Dogo Onsen."},
-    {"word": "高知県", "readings": ["こうちけん"], "meaning": "Kochi Prefecture", "notes": "prefecture · Shikoku", "description": "Pacific prefecture of Shikoku, known for its rugged coast and bonito dishes."},
-    {"word": "福岡県", "readings": ["ふくおかけん"], "meaning": "Fukuoka Prefecture", "notes": "prefecture · Kyushu", "description": "Kyushu's most populous prefecture, with Fukuoka city as its capital."},
-    {"word": "佐賀県", "readings": ["さがけん"], "meaning": "Saga Prefecture", "notes": "prefecture · Kyushu", "description": "Kyushu prefecture known for its porcelain pottery."},
-    {"word": "長崎県", "readings": ["ながさきけん"], "meaning": "Nagasaki Prefecture", "notes": "prefecture · Kyushu", "description": "Kyushu prefecture with a long history of foreign trade and the atomic bombing of 1945."},
-    {"word": "熊本県", "readings": ["くまもとけん"], "meaning": "Kumamoto Prefecture", "notes": "prefecture · Kyushu", "description": "Kyushu prefecture known for Mount Aso and Kumamoto Castle."},
-    {"word": "大分県", "readings": ["おおいたけん"], "meaning": "Oita Prefecture", "notes": "prefecture · Kyushu", "description": "Kyushu prefecture famous for its hot springs at Beppu."},
-    {"word": "宮崎県", "readings": ["みやざきけん"], "meaning": "Miyazaki Prefecture", "notes": "prefecture · Kyushu", "description": "Warm, sunny Pacific prefecture on the southeast coast of Kyushu."},
-    {"word": "鹿児島県", "readings": ["かごしまけん"], "meaning": "Kagoshima Prefecture", "notes": "prefecture · Kyushu", "description": "Southern prefecture of Kyushu, home to the active volcano Sakurajima."},
-    {"word": "沖縄県", "readings": ["おきなわけん"], "meaning": "Okinawa Prefecture", "notes": "prefecture · Okinawa", "description": "Southernmost prefecture, a chain of subtropical islands."},
-    {"word": "関東", "readings": ["かんとう"], "meaning": "Kanto region", "notes": "region · Honshu", "description": "The eastern Honshu region around Tokyo, including the capital and its neighbouring prefectures."},
-    {"word": "東北", "readings": ["とうほく"], "meaning": "Tohoku region", "notes": "region · Honshu", "description": "The northeastern part of Honshu, known for its rural landscapes and winter festivals."},
-    {"word": "中部", "readings": ["ちゅうぶ"], "meaning": "Chubu region", "notes": "region · Honshu", "description": "The central part of Honshu, with the Japanese Alps and several major industrial areas."},
-    {"word": "関西", "readings": ["かんさい"], "meaning": "Kansai region (Kinki)", "notes": "region · Honshu", "description": "The western Honshu region around Osaka, Kyoto and Kobe, also called Kinki."},
-    {"word": "中国", "readings": ["ちゅうごく"], "meaning": "Chugoku region", "notes": "region · Honshu", "description": "The western tip of Honshu, between the Sea of Japan and the Inland Sea."},
-    {"word": "四国", "readings": ["しこく"], "meaning": "Shikoku", "notes": "region · Shikoku", "description": "The smallest of Japan's four main islands, south of Honshu."},
-    {"word": "九州", "readings": ["きゅうしゅう"], "meaning": "Kyushu", "notes": "region · Kyushu", "description": "The southwestern main island of Japan, known for its volcanoes and hot springs."},
-    {"word": "首都圏", "readings": ["しゅとけん"], "meaning": "Greater Tokyo area", "notes": "region · Kanto", "description": "The metropolitan area around Tokyo, home to tens of millions of people."},
-    {"word": "北陸", "readings": ["ほくりく"], "meaning": "Hokuriku region", "notes": "region · Chubu", "description": "The Sea of Japan coast of central Honshu, known for snow and rice."},
-    {"word": "山陰", "readings": ["さんいん"], "meaning": "San'in region", "notes": "region · Chugoku", "description": "The quieter Sea of Japan side of western Honshu, north of the mountains."},
-    {"word": "山陽", "readings": ["さんよう"], "meaning": "San'yo region", "notes": "region · Chugoku", "description": "The sunnier Inland Sea side of western Honshu, south of the mountains."},
-    {"word": "東海", "readings": ["とうかい"], "meaning": "Tokai region", "notes": "region · Chubu", "description": "The Pacific coast area between Tokyo and Osaka, centred on Nagoya."},
-    {"word": "甲信越", "readings": ["こうしんえつ"], "meaning": "Koshinetsu region", "notes": "region · Chubu", "description": "The inland area of central Honshu, covering Yamanashi, Nagano and Niigata."},
-    {"word": "北関東", "readings": ["きたかんとう"], "meaning": "Northern Kanto", "notes": "region · Kanto", "description": "The northern part of the Kanto region, including Tochigi, Gunma and Ibaraki."},
-    {"word": "南西諸島", "readings": ["なんせいしょとう"], "meaning": "Nansei Islands", "notes": "region · Okinawa", "description": "The long chain of islands stretching southwest from Kyushu toward Taiwan."},
-    {"word": "札幌", "readings": ["さっぽろ"], "meaning": "Sapporo", "notes": "city · Hokkaido", "description": "Hokkaido's capital and largest city, known for its beer and snow festival."},
-    {"word": "盛岡", "readings": ["もりおか"], "meaning": "Morioka", "notes": "city · Iwate", "description": "Capital of Iwate Prefecture, known for its cold noodles and castle ruins."},
-    {"word": "仙台", "readings": ["せんだい"], "meaning": "Sendai", "notes": "city · Miyagi", "description": "Largest city in the Tohoku region, known as the City of Trees."},
-    {"word": "水戸", "readings": ["みと"], "meaning": "Mito", "notes": "city · Ibaraki", "description": "Capital of Ibaraki Prefecture, famous for its plum blossom garden Kairakuen."},
-    {"word": "宇都宮", "readings": ["うつのみや"], "meaning": "Utsunomiya", "notes": "city · Tochigi", "description": "Capital of Tochigi Prefecture, famous for its gyoza dumplings."},
-    {"word": "前橋", "readings": ["まえばし"], "meaning": "Maebashi", "notes": "city · Gunma", "description": "Capital of Gunma Prefecture, on the Tone River."},
-    {"word": "さいたま", "readings": ["さいたま"], "meaning": "Saitama (city)", "notes": "city · Saitama", "description": "Capital of Saitama Prefecture, a city just north of Tokyo."},
-    {"word": "横浜", "readings": ["よこはま"], "meaning": "Yokohama", "notes": "city · Kanagawa", "description": "Japan's second-largest city, a port city south of Tokyo."},
-    {"word": "金沢", "readings": ["かなざわ"], "meaning": "Kanazawa", "notes": "city · Ishikawa", "description": "Capital of Ishikawa Prefecture, known for the Kenrokuen garden and gold leaf crafts."},
-    {"word": "甲府", "readings": ["こうふ"], "meaning": "Kofu", "notes": "city · Yamanashi", "description": "Capital of Yamanashi Prefecture, surrounded by vineyards and mountains."},
-    {"word": "名古屋", "readings": ["なごや"], "meaning": "Nagoya", "notes": "city · Aichi", "description": "Major industrial city in central Japan, famous for its castle and miso katsu."},
-    {"word": "津", "readings": ["つ"], "meaning": "Tsu", "notes": "city · Mie", "description": "Capital of Mie Prefecture, on the coast of Ise Bay."},
-    {"word": "大津", "readings": ["おおつ"], "meaning": "Otsu", "notes": "city · Shiga", "description": "Capital of Shiga Prefecture, on the shore of Lake Biwa."},
-    {"word": "神戸", "readings": ["こうべ"], "meaning": "Kobe", "notes": "city · Hyogo", "description": "Port city on the Osaka Bay, known for its harbour and beef."},
-    {"word": "松江", "readings": ["まつえ"], "meaning": "Matsue", "notes": "city · Shimane", "description": "Capital of Shimane Prefecture, known for its castle on the lake shore."},
-    {"word": "高松", "readings": ["たかまつ"], "meaning": "Takamatsu", "notes": "city · Kagawa", "description": "Capital of Kagawa Prefecture, a port city known for its udon noodles."},
-    {"word": "松山", "readings": ["まつやま"], "meaning": "Matsuyama", "notes": "city · Ehime", "description": "Capital of Ehime Prefecture, home to a castle and the Dogo Onsen bathhouse."},
-    {"word": "那覇", "readings": ["なは"], "meaning": "Naha", "notes": "city · Okinawa", "description": "Capital of Okinawa Prefecture and its largest city."},
-    {"word": "広島", "readings": ["ひろしま"], "meaning": "Hiroshima (city)", "notes": "city · Hiroshima", "description": "Major city of western Honshu, rebuilt after the atomic bombing of 1945."},
-    {"word": "福岡", "readings": ["ふくおか"], "meaning": "Fukuoka (city)", "notes": "city · Fukuoka", "description": "Largest city on Kyushu, famous for its street food stalls."},
-    {"word": "奈良", "readings": ["なら"], "meaning": "Nara (city)", "notes": "city · Nara", "description": "Ancient city famous for Todai-ji temple and its wild deer."},
-    {"word": "長崎", "readings": ["ながさき"], "meaning": "Nagasaki (city)", "notes": "city · Nagasaki", "description": "Port city with a history of trade with Europe and China, known for its hillside views."},
-    {"word": "川崎", "readings": ["かわさき"], "meaning": "Kawasaki", "notes": "city · Kanagawa", "description": "Industrial city between Tokyo and Yokohama, home to the Kawasaki Daishi temple."},
-    {"word": "北九州", "readings": ["きたきゅうしゅう"], "meaning": "Kitakyushu", "notes": "city · Fukuoka", "description": "Industrial port city at the northern tip of Kyushu, facing Honshu."},
-    {"word": "浜松", "readings": ["はままつ"], "meaning": "Hamamatsu", "notes": "city · Shizuoka", "description": "Industrial city in Shizuoka known for its musical instruments and motorcycles."},
-    {"word": "鎌倉", "readings": ["かまくら"], "meaning": "Kamakura", "notes": "city · Kanagawa", "description": "Former shogunate capital with the Great Buddha and beaches south of Tokyo."},
-    {"word": "日光", "readings": ["にっこう"], "meaning": "Nikko", "notes": "city · Tochigi", "description": "Mountain town of elaborate shrines and temples, a World Heritage site."},
-    {"word": "箱根", "readings": ["はこね"], "meaning": "Hakone", "notes": "city · Kanagawa", "description": "Mountain resort town famous for hot springs and views of Mount Fuji."},
-    {"word": "伊勢", "readings": ["いせ"], "meaning": "Ise", "notes": "city · Mie", "description": "Town that houses the Ise Grand Shrine, Japan's most sacred Shinto site."},
-    {"word": "堺", "readings": ["さかい"], "meaning": "Sakai", "notes": "city · Osaka", "description": "Historic port city south of Osaka, known for its large burial mounds."},
-    {"word": "豊田", "readings": ["とよた"], "meaning": "Toyota (city)", "notes": "city · Aichi", "description": "City near Nagoya that is home to the headquarters of the Toyota car company."},
-    {"word": "姫路", "readings": ["ひめじ"], "meaning": "Himeji", "notes": "city · Hyogo", "description": "City in Hyogo Prefecture that is home to the White Heron Castle."},
-    {"word": "倉敷", "readings": ["くらしき"], "meaning": "Kurashiki", "notes": "city · Okayama", "description": "Town with a preserved canal district of old merchant houses and willow trees."},
-    {"word": "函館", "readings": ["はこだて"], "meaning": "Hakodate", "notes": "city · Hokkaido", "description": "Port city on southern Hokkaido, known for its night views and seafood."},
-    {"word": "旭川", "readings": ["あさひかわ"], "meaning": "Asahikawa", "notes": "city · Hokkaido", "description": "Second-largest city in Hokkaido, known for its cold winters and zoo."},
-    {"word": "小樽", "readings": ["おたる"], "meaning": "Otaru", "notes": "city · Hokkaido", "description": "Harbour city near Sapporo, known for its old warehouses and glassworks."},
-    {"word": "横須賀", "readings": ["よこすか"], "meaning": "Yokosuka", "notes": "city · Kanagawa", "description": "Naval port city on the Miura Peninsula south of Yokohama."},
-    {"word": "相模原", "readings": ["さがみはら"], "meaning": "Sagamihara", "notes": "city · Kanagawa", "description": "Large suburban city in Kanagawa Prefecture, west of Tokyo."},
-    {"word": "福山", "readings": ["ふくやま"], "meaning": "Fukuyama", "notes": "city · Hiroshima", "description": "Industrial city on the Inland Sea in Hiroshima Prefecture."},
-    {"word": "岡崎", "readings": ["おかざき"], "meaning": "Okazaki", "notes": "city · Aichi", "description": "Castle town in Aichi Prefecture, birthplace of the first Tokugawa shogun."},
-    {"word": "高崎", "readings": ["たかさき"], "meaning": "Takasaki", "notes": "city · Gunma", "description": "Gunma city known for its large Daruma doll and its railway junction."},
-    {"word": "郡山", "readings": ["こおりやま"], "meaning": "Koriyama", "notes": "city · Fukushima", "description": "Largest city in Fukushima Prefecture, on the railway line between Tokyo and Sendai."},
-    {"word": "八王子", "readings": ["はちおうじ"], "meaning": "Hachioji", "notes": "city · Tokyo", "description": "Western Tokyo city in the foothills, known for its university campuses and the Takao mountain nearby."},
-    {"word": "川越", "readings": ["かわごえ"], "meaning": "Kawagoe", "notes": "city · Saitama", "description": "Saitama city known for its Edo-period warehouses, called Little Edo."},
-    {"word": "小田原", "readings": ["おだわら"], "meaning": "Odawara", "notes": "city · Kanagawa", "description": "Castle town on the way to Hakone, known for its fish and kamaboko."},
-    {"word": "別府", "readings": ["べっぷ"], "meaning": "Beppu", "notes": "city · Oita", "description": "Hot spring resort town in Oita, known for its many bubbling springs."},
-    {"word": "下関", "readings": ["しものせき"], "meaning": "Shimonoseki", "notes": "city · Yamaguchi", "description": "Port city at the tip of Honshu, famous for its fugu puffer fish."},
-    {"word": "呉", "readings": ["くれ"], "meaning": "Kure", "notes": "city · Hiroshima", "description": "Naval port city on the Inland Sea, home to a former Japanese navy base."},
-    {"word": "鳥羽", "readings": ["とば"], "meaning": "Toba", "notes": "city · Mie", "description": "Coastal town in Mie known for its pearl farms and aquarium."},
-    {"word": "白浜", "readings": ["しらはま"], "meaning": "Shirahama", "notes": "city · Wakayama", "description": "Seaside hot spring resort in Wakayama, known for its white sand beaches."},
-    {"word": "熱海", "readings": ["あたみ"], "meaning": "Atami", "notes": "city · Shizuoka", "description": "Hot spring resort town on the coast south of Tokyo."},
-    {"word": "草津", "readings": ["くさつ"], "meaning": "Kusatsu", "notes": "city · Gunma", "description": "Mountain hot spring town famous for its large open-air bath."},
-    {"word": "軽井沢", "readings": ["かるいざわ"], "meaning": "Karuizawa", "notes": "city · Nagano", "description": "Mountain resort town in Nagano, a summer retreat for Tokyo residents."},
-    {"word": "那須", "readings": ["なす"], "meaning": "Nasu", "notes": "city · Tochigi", "description": "Highland resort area in Tochigi, known for its hot springs and mountain views."},
-    {"word": "天草", "readings": ["あまくさ"], "meaning": "Amakusa", "notes": "city · Kumamoto", "description": "Group of islands off the west coast of Kyushu, linked by bridges."},
-    {"word": "出雲", "readings": ["いずも"], "meaning": "Izumo", "notes": "city · Shimane", "description": "City in Shimane that is home to the ancient Izumo Taisha shrine."},
-    {"word": "浦安", "readings": ["うらやす"], "meaning": "Urayasu", "notes": "city · Chiba", "description": "Chiba city next to Tokyo, home to Tokyo Disneyland and Tokyo DisneySea."},
-    {"word": "新宿", "readings": ["しんじゅく"], "meaning": "Shinjuku", "notes": "district · Tokyo", "description": "Busy Tokyo district with a major railway station and nightlife."},
-    {"word": "渋谷", "readings": ["しぶや"], "meaning": "Shibuya", "notes": "district · Tokyo", "description": "Tokyo district famous for its scramble crossing and fashion shops."},
-    {"word": "浅草", "readings": ["あさくさ"], "meaning": "Asakusa", "notes": "district · Tokyo", "description": "Old Tokyo district known for the Sensoji temple and its shopping street."},
-    {"word": "秋葉原", "readings": ["あきはばら"], "meaning": "Akihabara", "notes": "district · Tokyo", "description": "Tokyo district known for electronics shops, anime and manga."},
-    {"word": "銀座", "readings": ["ぎんざ"], "meaning": "Ginza", "notes": "district · Tokyo", "description": "Upscale Tokyo shopping district with department stores and galleries."},
-    {"word": "池袋", "readings": ["いけぶくろ"], "meaning": "Ikebukuro", "notes": "district · Tokyo", "description": "Busy Tokyo station district north of Shinjuku, with large department stores."},
-    {"word": "原宿", "readings": ["はらじゅく"], "meaning": "Harajuku", "notes": "district · Tokyo", "description": "Tokyo district known for youth fashion and Takeshita Street."},
-    {"word": "六本木", "readings": ["ろっぽんぎ"], "meaning": "Roppongi", "notes": "district · Tokyo", "description": "Tokyo district known for nightlife, galleries and international restaurants."},
-    {"word": "上野", "readings": ["うえの"], "meaning": "Ueno", "notes": "district · Tokyo", "description": "Tokyo district with a large park, museums and a zoo."},
-    {"word": "梅田", "readings": ["うめだ"], "meaning": "Umeda", "notes": "district · Osaka", "description": "Main business and shopping district of Osaka, around the central station."},
-    {"word": "難波", "readings": ["なんば"], "meaning": "Namba", "notes": "district · Osaka", "description": "Osaka district known for shopping, street food and the Dotonbori canal."},
-    {"word": "心斎橋", "readings": ["しんさいばし"], "meaning": "Shinsaibashi", "notes": "district · Osaka", "description": "Osaka shopping street lined with fashion stores and arcades."},
-    {"word": "道頓堀", "readings": ["どうとんぼり"], "meaning": "Dotonbori", "notes": "district · Osaka", "description": "Canal and entertainment strip in Osaka, famous for its giant neon signs."},
-    {"word": "天王寺", "readings": ["てんのうじ"], "meaning": "Tennoji", "notes": "district · Osaka", "description": "Osaka district around a large temple and a major railway station."},
-    {"word": "本州", "readings": ["ほんしゅう"], "meaning": "Honshu", "notes": "island · Honshu", "description": "Japan's largest island, home to most of its population."},
-    {"word": "沖縄本島", "readings": ["おきなわほんとう"], "meaning": "Okinawa Island", "notes": "island · Okinawa", "description": "Largest island of the Okinawa chain, with the city of Naha."},
-    {"word": "佐渡島", "readings": ["さどがしま"], "meaning": "Sado Island", "notes": "island · Niigata", "description": "Island in the Sea of Japan off Niigata, known for its gold mines and taiko drumming."},
-    {"word": "屋久島", "readings": ["やくしま"], "meaning": "Yakushima", "notes": "island · Kagoshima", "description": "Mountainous island south of Kyushu, known for its ancient cedar forests."},
-    {"word": "淡路島", "readings": ["あわじしま"], "meaning": "Awaji Island", "notes": "island · Hyogo", "description": "Island in the Seto Inland Sea, linked to Honshu by a long bridge."},
-    {"word": "対馬", "readings": ["つしま"], "meaning": "Tsushima", "notes": "island · Nagasaki", "description": "Island in the Korea Strait, closer to Korea than to Japan's main islands."},
-    {"word": "小笠原諸島", "readings": ["おがさわらしょとう"], "meaning": "Ogasawara Islands", "notes": "island · Tokyo", "description": "Remote subtropical islands far south of Tokyo, a World Heritage site."},
-    {"word": "北方領土", "readings": ["ほっぽうりょうど"], "meaning": "Northern Territories", "notes": "island · Hokkaido", "description": "Islands north of Hokkaido that Japan and Russia both claim."},
-    {"word": "奄美大島", "readings": ["あまみおおしま"], "meaning": "Amami Oshima", "notes": "island · Kagoshima", "description": "Large subtropical island in the Ryukyu chain, known for its forests and beaches."},
-    {"word": "石垣島", "readings": ["いしがきじま"], "meaning": "Ishigaki Island", "notes": "island · Okinawa", "description": "Tropical island in the southern Ryukyus, known for its coral reefs."},
-    {"word": "種子島", "readings": ["たねがしま"], "meaning": "Tanegashima", "notes": "island · Kagoshima", "description": "Island south of Kyushu, home to a space launch centre."},
-    {"word": "隠岐", "readings": ["おき"], "meaning": "Oki Islands", "notes": "island · Shimane", "description": "Group of islands in the Sea of Japan off Shimane Prefecture."},
-    {"word": "富士山", "readings": ["ふじさん"], "meaning": "Mount Fuji", "notes": "mountain · Shizuoka / Yamanashi", "description": "Japan's highest mountain (3,776 m), an active volcano and national symbol."},
-    {"word": "阿蘇山", "readings": ["あそさん"], "meaning": "Mount Aso", "notes": "mountain · Kumamoto", "description": "Active volcano with one of the largest calderas in the world."},
-    {"word": "立山", "readings": ["たてやま"], "meaning": "Mount Tate", "notes": "mountain · Toyama", "description": "Mountain range in Toyama with a famous alpine route through snow walls."},
-    {"word": "穂高岳", "readings": ["ほたかだけ"], "meaning": "Mount Hotaka", "notes": "mountain · Nagano / Gifu", "description": "Rugged peak group in the Japanese Alps, popular with climbers."},
-    {"word": "白山", "readings": ["はくさん"], "meaning": "Mount Haku", "notes": "mountain · Ishikawa / Gifu", "description": "Sacred mountain on the border of Ishikawa and Gifu Prefectures."},
-    {"word": "大雪山", "readings": ["たいせつざん"], "meaning": "Daisetsuzan", "notes": "mountain · Hokkaido", "description": "Largest mountain range in Hokkaido, with alpine plants and volcanic peaks."},
-    {"word": "羊蹄山", "readings": ["ようていざん"], "meaning": "Mount Yotei", "notes": "mountain · Hokkaido", "description": "Symmetrical volcanic cone in western Hokkaido, often called Ezo Fuji."},
-    {"word": "御嶽山", "readings": ["おんたけさん"], "meaning": "Mount Ontake", "notes": "mountain · Nagano / Gifu", "description": "Active volcano on the border of Nagano and Gifu Prefectures."},
-    {"word": "大山", "readings": ["だいせん"], "meaning": "Mount Daisen", "notes": "mountain · Tottori", "description": "Mountain in western Honshu, the most prominent peak in the San'in region."},
-    {"word": "桜島", "readings": ["さくらじま"], "meaning": "Sakurajima", "notes": "mountain · Kagoshima", "description": "Active volcano rising from Kagoshima Bay, which often spews ash."},
-    {"word": "信濃川", "readings": ["しなのがわ"], "meaning": "Shinano River", "notes": "river · Niigata", "description": "Japan's longest river, flowing from Nagano to the Sea of Japan."},
-    {"word": "利根川", "readings": ["とねがわ"], "meaning": "Tone River", "notes": "river · Kanto", "description": "Major river of the Kanto plain, flowing east to the Pacific."},
-    {"word": "石狩川", "readings": ["いしかりがわ"], "meaning": "Ishikari River", "notes": "river · Hokkaido", "description": "Longest river in Hokkaido, flowing north through the central plain."},
-    {"word": "北上川", "readings": ["きたかみがわ"], "meaning": "Kitakami River", "notes": "river · Tohoku", "description": "Major river of northern Honshu, flowing through Iwate and Miyagi."},
-    {"word": "淀川", "readings": ["よどがわ"], "meaning": "Yodo River", "notes": "river · Kansai", "description": "River flowing through Kyoto and Osaka into Osaka Bay."},
-    {"word": "大井川", "readings": ["おおいがわ"], "meaning": "Oi River", "notes": "river · Shizuoka", "description": "River in Shizuoka that was once crossed on foot during the Edo period."},
-    {"word": "天竜川", "readings": ["てんりゅうがわ"], "meaning": "Tenryu River", "notes": "river · Nagano / Shizuoka", "description": "Fast river that flows from the Japanese Alps to Hamamatsu Bay."},
-    {"word": "吉野川", "readings": ["よしのがわ"], "meaning": "Yoshino River", "notes": "river · Shikoku", "description": "Longest river on Shikoku, flowing east through Tokushima."},
-    {"word": "四万十川", "readings": ["しまんとがわ"], "meaning": "Shimanto River", "notes": "river · Kochi", "description": "Clear river in Kochi, known as one of Japan's last undammed rivers."},
-    {"word": "最上川", "readings": ["もがみがわ"], "meaning": "Mogami River", "notes": "river · Yamagata", "description": "Major river of Yamagata, flowing through mountains to the Sea of Japan."},
-    {"word": "琵琶湖", "readings": ["びわこ"], "meaning": "Lake Biwa", "notes": "lake · Shiga", "description": "Japan's largest freshwater lake, in Shiga Prefecture."},
-    {"word": "霞ヶ浦", "readings": ["かすみがうら"], "meaning": "Lake Kasumigaura", "notes": "lake · Ibaraki", "description": "Japan's second-largest lake, near Tsukuba in Ibaraki Prefecture."},
-    {"word": "洞爺湖", "readings": ["とうやこ"], "meaning": "Lake Toya", "notes": "lake · Hokkaido", "description": "Caldera lake in southwestern Hokkaido, next to an active volcano."},
-    {"word": "支笏湖", "readings": ["しこつこ"], "meaning": "Lake Shikotsu", "notes": "lake · Hokkaido", "description": "Deep caldera lake near Sapporo, known for its clear water."},
-    {"word": "十和田湖", "readings": ["とわだこ"], "meaning": "Lake Towada", "notes": "lake · Aomori", "description": "Caldera lake on the border of Aomori and Akita Prefectures."},
-    {"word": "諏訪湖", "readings": ["すわこ"], "meaning": "Lake Suwa", "notes": "lake · Nagano", "description": "Lake in Nagano surrounded by hot springs and famous for its winter ice pattern legend."},
-    {"word": "浜名湖", "readings": ["はまなこ"], "meaning": "Lake Hamana", "notes": "lake · Shizuoka", "description": "Brackish lake in Shizuoka, connected to the sea and known for its oysters and eels."},
-    {"word": "摩周湖", "readings": ["ましゅうこ"], "meaning": "Lake Mashu", "notes": "lake · Hokkaido", "description": "Very clear caldera lake in eastern Hokkaido, often shrouded in mist."},
-    {"word": "宍道湖", "readings": ["しんじこ"], "meaning": "Lake Shinji", "notes": "lake · Shimane", "description": "Brackish lake in Shimane, famous for its sunsets and clams."},
-    {"word": "瀬戸内海", "readings": ["せとないかい"], "meaning": "Seto Inland Sea", "notes": "sea · Western Honshu / Shikoku / Kyushu", "description": "Calm sea enclosed by Honshu, Shikoku and Kyushu, dotted with small islands."},
-    {"word": "日本海", "readings": ["にほんかい", "にっぽんかい"], "meaning": "Sea of Japan", "notes": "sea · Western Honshu", "description": "The sea between Japan and the Asian mainland, with a cold, snowy western coast."},
-    {"word": "太平洋", "readings": ["たいへいよう"], "meaning": "Pacific Ocean", "notes": "sea · Eastern Japan", "description": "The large ocean along Japan's eastern and southern coasts."},
-    {"word": "東京湾", "readings": ["とうきょうわん"], "meaning": "Tokyo Bay", "notes": "sea · Kanto", "description": "Bay on which Tokyo and Yokohama lie, opening to the Pacific."},
-    {"word": "相模湾", "readings": ["さがみわん"], "meaning": "Sagami Bay", "notes": "sea · Kanagawa", "description": "Bay south of Tokyo, with the coast of Kamakura and Enoshima."},
-    {"word": "伊勢湾", "readings": ["いせわん"], "meaning": "Ise Bay", "notes": "sea · Chubu / Kansai", "description": "Bay between Nagoya and the Ise peninsula, bordering Mie and Aichi."},
-    {"word": "大阪湾", "readings": ["おおさかわん"], "meaning": "Osaka Bay", "notes": "sea · Kansai", "description": "Bay on which Osaka and Kobe are located, opening to the Seto Inland Sea."},
-    {"word": "有明海", "readings": ["ありあけかい"], "meaning": "Ariake Sea", "notes": "sea · Kyushu", "description": "Shallow inlet of the sea between Saga and Kumamoto, known for its tides."},
-    {"word": "津軽海峡", "readings": ["つがるかいきょう"], "meaning": "Tsugaru Strait", "notes": "sea · Aomori / Hokkaido", "description": "Strait separating Honshu from Hokkaido, linked by the Seikan tunnel."},
-    {"word": "関門海峡", "readings": ["かんもんかいきょう"], "meaning": "Kanmon Strait", "notes": "sea · Yamaguchi / Fukuoka", "description": "Narrow strait separating Honshu from Kyushu, at Shimonoseki."},
-    {"word": "厳島", "readings": ["いつくしま"], "meaning": "Itsukushima (Miyajima)", "notes": "landmark · Hiroshima", "description": "Island with a famous floating torii gate of Itsukushima Shrine."},
-    {"word": "天橋立", "readings": ["あまのはしだて"], "meaning": "Amanohashidate", "notes": "landmark · Kyoto", "description": "Long sandbar in Kyoto Prefecture, counted as one of Japan's three most scenic views."},
-    {"word": "松島", "readings": ["まつしま"], "meaning": "Matsushima", "notes": "landmark · Miyagi", "description": "Bay of pine-covered islands on the Pacific coast, one of Japan's three great views."},
-    {"word": "知床", "readings": ["しれとこ"], "meaning": "Shiretoko", "notes": "landmark · Hokkaido", "description": "Remote peninsula in northeastern Hokkaido, a World Heritage site for its wildlife."},
-    {"word": "白川郷", "readings": ["しらかわごう"], "meaning": "Shirakawa-go", "notes": "landmark · Gifu", "description": "Mountain village known for its thatched gassho-style farmhouses, a World Heritage site."},
-    {"word": "金閣寺", "readings": ["きんかくじ"], "meaning": "Kinkaku-ji (Golden Pavilion)", "notes": "landmark · Kyoto", "description": "Zen temple in Kyoto whose top two floors are covered in gold leaf."},
-    {"word": "清水寺", "readings": ["きよみずでら"], "meaning": "Kiyomizu-dera", "notes": "landmark · Kyoto", "description": "Hillside temple in Kyoto known for its wooden stage that juts out over the valley."},
-    {"word": "伏見稲荷", "readings": ["ふしみいなり"], "meaning": "Fushimi Inari Shrine", "notes": "landmark · Kyoto", "description": "Shrine in Kyoto famous for its thousands of vermilion torii gates."},
-    {"word": "姫路城", "readings": ["ひめじじょう"], "meaning": "Himeji Castle", "notes": "landmark · Hyogo", "description": "Large white castle, one of the finest surviving feudal castles in Japan."},
-    {"word": "首里城", "readings": ["しゅりじょう"], "meaning": "Shuri Castle", "notes": "landmark · Okinawa", "description": "Former royal palace of the Ryukyu Kingdom in Naha, rebuilt after a fire."},
-    {"word": "出雲大社", "readings": ["いずもたいしゃ"], "meaning": "Izumo Grand Shrine", "notes": "landmark · Shimane", "description": "One of Japan's oldest and most important Shinto shrines, dedicated to Okuninushi."},
-    {"word": "東大寺", "readings": ["とうだいじ"], "meaning": "Todai-ji", "notes": "landmark · Nara", "description": "Temple in Nara housing a giant bronze Buddha statue."},
-    {"word": "法隆寺", "readings": ["ほうりゅうじ"], "meaning": "Horyu-ji", "notes": "landmark · Nara", "description": "Temple in Nara with some of the oldest wooden buildings in the world."},
-    {"word": "平等院", "readings": ["びょうどういん"], "meaning": "Byodo-in", "notes": "landmark · Kyoto", "description": "Temple in Uji, Kyoto, whose Phoenix Hall appears on the 10-yen coin."},
-    {"word": "嵐山", "readings": ["あらしやま"], "meaning": "Arashiyama", "notes": "landmark · Kyoto", "description": "Scenic district in western Kyoto with a bamboo grove and a wooden bridge over the river."},
-    {"word": "室戸岬", "readings": ["むろとみさき"], "meaning": "Cape Muroto", "notes": "landmark · Kochi", "description": "Southern cape of Shikoku, known for its rugged coast and sunrise views."}
+    {
+      "word": "北海道",
+      "readings": [
+        "ほっかいどう"
+      ],
+      "meaning": "Hokkaido",
+      "notes": "prefecture · Hokkaido",
+      "description": "Japan's northernmost prefecture, known for cold winters, dairy farming and seafood.",
+      "map": {
+        "prefs": [
+          "北海道"
+        ],
+        "lat": 43.064,
+        "lon": 141.347
+      }
+    },
+    {
+      "word": "青森県",
+      "readings": [
+        "あおもりけん"
+      ],
+      "meaning": "Aomori Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Northern tip of Honshu, famous for apples and the Nebuta festival.",
+      "map": {
+        "prefs": [
+          "青森県"
+        ],
+        "lat": 40.825,
+        "lon": 140.741
+      }
+    },
+    {
+      "word": "岩手県",
+      "readings": [
+        "いわてけん"
+      ],
+      "meaning": "Iwate Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Large northeastern prefecture with mountains and a rugged Pacific coast.",
+      "map": {
+        "prefs": [
+          "岩手県"
+        ],
+        "lat": 39.703,
+        "lon": 141.153
+      }
+    },
+    {
+      "word": "宮城県",
+      "readings": [
+        "みやぎけん"
+      ],
+      "meaning": "Miyagi Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Northeastern prefecture whose capital, Sendai, is the largest city in the Tohoku region.",
+      "map": {
+        "prefs": [
+          "宮城県"
+        ],
+        "lat": 38.269,
+        "lon": 140.872
+      }
+    },
+    {
+      "word": "秋田県",
+      "readings": [
+        "あきたけん"
+      ],
+      "meaning": "Akita Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Northwestern prefecture on the Sea of Japan, known for rice and the Namahage tradition.",
+      "map": {
+        "prefs": [
+          "秋田県"
+        ],
+        "lat": 39.719,
+        "lon": 140.102
+      }
+    },
+    {
+      "word": "山形県",
+      "readings": [
+        "やまがたけん"
+      ],
+      "meaning": "Yamagata Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Inland Tohoku prefecture, known for its cherries and mountain temples.",
+      "map": {
+        "prefs": [
+          "山形県"
+        ],
+        "lat": 38.24,
+        "lon": 140.364
+      }
+    },
+    {
+      "word": "福島県",
+      "readings": [
+        "ふくしまけん"
+      ],
+      "meaning": "Fukushima Prefecture",
+      "notes": "prefecture · Tohoku",
+      "description": "Large Tohoku prefecture with mountains, lakes and a Pacific coast.",
+      "map": {
+        "prefs": [
+          "福島県"
+        ],
+        "lat": 37.75,
+        "lon": 140.468
+      }
+    },
+    {
+      "word": "茨城県",
+      "readings": [
+        "いばらきけん"
+      ],
+      "meaning": "Ibaraki Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Prefecture northeast of Tokyo, home to the science city of Tsukuba.",
+      "map": {
+        "prefs": [
+          "茨城県"
+        ],
+        "lat": 36.342,
+        "lon": 140.447
+      }
+    },
+    {
+      "word": "栃木県",
+      "readings": [
+        "とちぎけん"
+      ],
+      "meaning": "Tochigi Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Prefecture north of Tokyo, known for the shrines of Nikko.",
+      "map": {
+        "prefs": [
+          "栃木県"
+        ],
+        "lat": 36.566,
+        "lon": 139.884
+      }
+    },
+    {
+      "word": "群馬県",
+      "readings": [
+        "ぐんまけん"
+      ],
+      "meaning": "Gunma Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Landlocked prefecture northwest of Tokyo, known for its hot springs such as Kusatsu.",
+      "map": {
+        "prefs": [
+          "群馬県"
+        ],
+        "lat": 36.39,
+        "lon": 139.06
+      }
+    },
+    {
+      "word": "埼玉県",
+      "readings": [
+        "さいたまけん"
+      ],
+      "meaning": "Saitama Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Prefecture north of Tokyo, a large suburban area next to the capital.",
+      "map": {
+        "prefs": [
+          "埼玉県"
+        ],
+        "lat": 35.857,
+        "lon": 139.649
+      }
+    },
+    {
+      "word": "千葉県",
+      "readings": [
+        "ちばけん"
+      ],
+      "meaning": "Chiba Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Prefecture east of Tokyo, home to Narita Airport and Tokyo Disney Resort.",
+      "map": {
+        "prefs": [
+          "千葉県"
+        ],
+        "lat": 35.604,
+        "lon": 140.123
+      }
+    },
+    {
+      "word": "東京都",
+      "readings": [
+        "とうきょうと"
+      ],
+      "meaning": "Tokyo Metropolis",
+      "notes": "prefecture · Kanto",
+      "description": "Japan's capital and its most populous metropolitan area.",
+      "map": {
+        "prefs": [
+          "東京都"
+        ],
+        "lat": 35.689,
+        "lon": 139.692
+      }
+    },
+    {
+      "word": "神奈川県",
+      "readings": [
+        "かながわけん"
+      ],
+      "meaning": "Kanagawa Prefecture",
+      "notes": "prefecture · Kanto",
+      "description": "Prefecture south of Tokyo, home to Yokohama and Kamakura.",
+      "map": {
+        "prefs": [
+          "神奈川県"
+        ],
+        "lat": 35.448,
+        "lon": 139.643
+      }
+    },
+    {
+      "word": "新潟県",
+      "readings": [
+        "にいがたけん"
+      ],
+      "meaning": "Niigata Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Sea of Japan prefecture famous for its rice, especially Koshihikari.",
+      "map": {
+        "prefs": [
+          "新潟県"
+        ],
+        "lat": 37.902,
+        "lon": 139.023
+      }
+    },
+    {
+      "word": "富山県",
+      "readings": [
+        "とやまけん"
+      ],
+      "meaning": "Toyama Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Sea of Japan prefecture backed by the snowy Tateyama mountains.",
+      "map": {
+        "prefs": [
+          "富山県"
+        ],
+        "lat": 36.695,
+        "lon": 137.211
+      }
+    },
+    {
+      "word": "石川県",
+      "readings": [
+        "いしかわけん"
+      ],
+      "meaning": "Ishikawa Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Sea of Japan prefecture whose capital, Kanazawa, is known for its Edo-period gardens.",
+      "map": {
+        "prefs": [
+          "石川県"
+        ],
+        "lat": 36.595,
+        "lon": 136.625
+      }
+    },
+    {
+      "word": "福井県",
+      "readings": [
+        "ふくいけん"
+      ],
+      "meaning": "Fukui Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Sea of Japan prefecture known for its dinosaur fossils and traditional crafts.",
+      "map": {
+        "prefs": [
+          "福井県"
+        ],
+        "lat": 36.065,
+        "lon": 136.222
+      }
+    },
+    {
+      "word": "山梨県",
+      "readings": [
+        "やまなしけん"
+      ],
+      "meaning": "Yamanashi Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Landlocked prefecture beside Mount Fuji, known for wine and grapes.",
+      "map": {
+        "prefs": [
+          "山梨県"
+        ],
+        "lat": 35.664,
+        "lon": 138.568
+      }
+    },
+    {
+      "word": "長野県",
+      "readings": [
+        "ながのけん"
+      ],
+      "meaning": "Nagano Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Mountainous prefecture with the Japanese Alps, host of the 1998 Winter Olympics.",
+      "map": {
+        "prefs": [
+          "長野県"
+        ],
+        "lat": 36.651,
+        "lon": 138.181
+      }
+    },
+    {
+      "word": "岐阜県",
+      "readings": [
+        "ぎふけん"
+      ],
+      "meaning": "Gifu Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Mountainous central prefecture, home to the thatched-roof village of Shirakawa-go.",
+      "map": {
+        "prefs": [
+          "岐阜県"
+        ],
+        "lat": 35.391,
+        "lon": 136.722
+      }
+    },
+    {
+      "word": "静岡県",
+      "readings": [
+        "しずおかけん"
+      ],
+      "meaning": "Shizuoka Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Pacific prefecture between Tokyo and Nagoya, known for green tea and views of Mount Fuji.",
+      "map": {
+        "prefs": [
+          "静岡県"
+        ],
+        "lat": 34.977,
+        "lon": 138.383
+      }
+    },
+    {
+      "word": "愛知県",
+      "readings": [
+        "あいちけん"
+      ],
+      "meaning": "Aichi Prefecture",
+      "notes": "prefecture · Chubu",
+      "description": "Central prefecture whose capital, Nagoya, is a major industrial city.",
+      "map": {
+        "prefs": [
+          "愛知県"
+        ],
+        "lat": 35.18,
+        "lon": 136.906
+      }
+    },
+    {
+      "word": "三重県",
+      "readings": [
+        "みえけん"
+      ],
+      "meaning": "Mie Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Prefecture on Ise Bay, home to the Ise Grand Shrine.",
+      "map": {
+        "prefs": [
+          "三重県"
+        ],
+        "lat": 34.73,
+        "lon": 136.509
+      }
+    },
+    {
+      "word": "滋賀県",
+      "readings": [
+        "しがけん"
+      ],
+      "meaning": "Shiga Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Prefecture surrounding Lake Biwa, Japan's largest lake.",
+      "map": {
+        "prefs": [
+          "滋賀県"
+        ],
+        "lat": 35.004,
+        "lon": 135.869
+      }
+    },
+    {
+      "word": "京都府",
+      "readings": [
+        "きょうとふ"
+      ],
+      "meaning": "Kyoto Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Former imperial capital with many temples, shrines and gardens.",
+      "map": {
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "大阪府",
+      "readings": [
+        "おおさかふ"
+      ],
+      "meaning": "Osaka Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Japan's commercial heart in the west; capital: Osaka city.",
+      "map": {
+        "prefs": [
+          "大阪府"
+        ],
+        "lat": 34.686,
+        "lon": 135.52
+      }
+    },
+    {
+      "word": "兵庫県",
+      "readings": [
+        "ひょうごけん"
+      ],
+      "meaning": "Hyogo Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Prefecture on the Inland Sea, home to Kobe and the White Heron Castle of Himeji.",
+      "map": {
+        "prefs": [
+          "兵庫県"
+        ],
+        "lat": 34.691,
+        "lon": 135.183
+      }
+    },
+    {
+      "word": "奈良県",
+      "readings": [
+        "ならけん"
+      ],
+      "meaning": "Nara Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Prefecture of ancient temples and deer, once the capital of Japan in the 8th century.",
+      "map": {
+        "prefs": [
+          "奈良県"
+        ],
+        "lat": 34.685,
+        "lon": 135.833
+      }
+    },
+    {
+      "word": "和歌山県",
+      "readings": [
+        "わかやまけん"
+      ],
+      "meaning": "Wakayama Prefecture",
+      "notes": "prefecture · Kansai",
+      "description": "Pacific prefecture south of Osaka, with the Kumano sacred mountains and mandarin oranges.",
+      "map": {
+        "prefs": [
+          "和歌山県"
+        ],
+        "lat": 34.226,
+        "lon": 135.167
+      }
+    },
+    {
+      "word": "鳥取県",
+      "readings": [
+        "とっとりけん"
+      ],
+      "meaning": "Tottori Prefecture",
+      "notes": "prefecture · Chugoku",
+      "description": "Sea of Japan prefecture famous for its large sand dunes.",
+      "map": {
+        "prefs": [
+          "鳥取県"
+        ],
+        "lat": 35.504,
+        "lon": 134.238
+      }
+    },
+    {
+      "word": "島根県",
+      "readings": [
+        "しまねけん"
+      ],
+      "meaning": "Shimane Prefecture",
+      "notes": "prefecture · Chugoku",
+      "description": "Sea of Japan prefecture home to the ancient Izumo Taisha shrine.",
+      "map": {
+        "prefs": [
+          "島根県"
+        ],
+        "lat": 35.472,
+        "lon": 133.05
+      }
+    },
+    {
+      "word": "岡山県",
+      "readings": [
+        "おかやまけん"
+      ],
+      "meaning": "Okayama Prefecture",
+      "notes": "prefecture · Chugoku",
+      "description": "Inland Sea prefecture known for the Korakuen garden and its peaches.",
+      "map": {
+        "prefs": [
+          "岡山県"
+        ],
+        "lat": 34.662,
+        "lon": 133.935
+      }
+    },
+    {
+      "word": "広島県",
+      "readings": [
+        "ひろしまけん"
+      ],
+      "meaning": "Hiroshima Prefecture",
+      "notes": "prefecture · Chugoku",
+      "description": "Inland Sea prefecture whose city was the first target of an atomic bomb in 1945.",
+      "map": {
+        "prefs": [
+          "広島県"
+        ],
+        "lat": 34.396,
+        "lon": 132.46
+      }
+    },
+    {
+      "word": "山口県",
+      "readings": [
+        "やまぐちけん"
+      ],
+      "meaning": "Yamaguchi Prefecture",
+      "notes": "prefecture · Chugoku",
+      "description": "Westernmost prefecture of Honshu, facing Kyushu across the Kanmon Strait.",
+      "map": {
+        "prefs": [
+          "山口県"
+        ],
+        "lat": 34.186,
+        "lon": 131.47
+      }
+    },
+    {
+      "word": "徳島県",
+      "readings": [
+        "とくしまけん"
+      ],
+      "meaning": "Tokushima Prefecture",
+      "notes": "prefecture · Shikoku",
+      "description": "Shikoku prefecture known for the Awa Odori dance festival.",
+      "map": {
+        "prefs": [
+          "徳島県"
+        ],
+        "lat": 34.066,
+        "lon": 134.559
+      }
+    },
+    {
+      "word": "香川県",
+      "readings": [
+        "かがわけん"
+      ],
+      "meaning": "Kagawa Prefecture",
+      "notes": "prefecture · Shikoku",
+      "description": "Smallest prefecture by area, on Shikoku, known for its udon noodles.",
+      "map": {
+        "prefs": [
+          "香川県"
+        ],
+        "lat": 34.34,
+        "lon": 134.043
+      }
+    },
+    {
+      "word": "愛媛県",
+      "readings": [
+        "えひめけん"
+      ],
+      "meaning": "Ehime Prefecture",
+      "notes": "prefecture · Shikoku",
+      "description": "Shikoku prefecture facing the Inland Sea, known for citrus fruit and Dogo Onsen.",
+      "map": {
+        "prefs": [
+          "愛媛県"
+        ],
+        "lat": 33.83,
+        "lon": 132.77
+      }
+    },
+    {
+      "word": "高知県",
+      "readings": [
+        "こうちけん"
+      ],
+      "meaning": "Kochi Prefecture",
+      "notes": "prefecture · Shikoku",
+      "description": "Pacific prefecture of Shikoku, known for its rugged coast and bonito dishes.",
+      "map": {
+        "prefs": [
+          "高知県"
+        ],
+        "lat": 33.559,
+        "lon": 133.531
+      }
+    },
+    {
+      "word": "福岡県",
+      "readings": [
+        "ふくおかけん"
+      ],
+      "meaning": "Fukuoka Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Kyushu's most populous prefecture, with Fukuoka city as its capital.",
+      "map": {
+        "prefs": [
+          "福岡県"
+        ],
+        "lat": 33.606,
+        "lon": 130.418
+      }
+    },
+    {
+      "word": "佐賀県",
+      "readings": [
+        "さがけん"
+      ],
+      "meaning": "Saga Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Kyushu prefecture known for its porcelain pottery.",
+      "map": {
+        "prefs": [
+          "佐賀県"
+        ],
+        "lat": 33.249,
+        "lon": 130.299
+      }
+    },
+    {
+      "word": "長崎県",
+      "readings": [
+        "ながさきけん"
+      ],
+      "meaning": "Nagasaki Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Kyushu prefecture with a long history of foreign trade and the atomic bombing of 1945.",
+      "map": {
+        "prefs": [
+          "長崎県"
+        ],
+        "lat": 32.75,
+        "lon": 129.868
+      }
+    },
+    {
+      "word": "熊本県",
+      "readings": [
+        "くまもとけん"
+      ],
+      "meaning": "Kumamoto Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Kyushu prefecture known for Mount Aso and Kumamoto Castle.",
+      "map": {
+        "prefs": [
+          "熊本県"
+        ],
+        "lat": 32.79,
+        "lon": 130.741
+      }
+    },
+    {
+      "word": "大分県",
+      "readings": [
+        "おおいたけん"
+      ],
+      "meaning": "Oita Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Kyushu prefecture famous for its hot springs at Beppu.",
+      "map": {
+        "prefs": [
+          "大分県"
+        ],
+        "lat": 33.238,
+        "lon": 131.613
+      }
+    },
+    {
+      "word": "宮崎県",
+      "readings": [
+        "みやざきけん"
+      ],
+      "meaning": "Miyazaki Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Warm, sunny Pacific prefecture on the southeast coast of Kyushu.",
+      "map": {
+        "prefs": [
+          "宮崎県"
+        ],
+        "lat": 31.911,
+        "lon": 131.424
+      }
+    },
+    {
+      "word": "鹿児島県",
+      "readings": [
+        "かごしまけん"
+      ],
+      "meaning": "Kagoshima Prefecture",
+      "notes": "prefecture · Kyushu",
+      "description": "Southern prefecture of Kyushu, home to the active volcano Sakurajima.",
+      "map": {
+        "prefs": [
+          "鹿児島県"
+        ],
+        "lat": 31.56,
+        "lon": 130.558
+      }
+    },
+    {
+      "word": "沖縄県",
+      "readings": [
+        "おきなわけん"
+      ],
+      "meaning": "Okinawa Prefecture",
+      "notes": "prefecture · Okinawa",
+      "description": "Southernmost prefecture, a chain of subtropical islands.",
+      "map": {
+        "prefs": [
+          "沖縄県"
+        ],
+        "lat": 26.212,
+        "lon": 127.681
+      }
+    },
+    {
+      "word": "関東",
+      "readings": [
+        "かんとう"
+      ],
+      "meaning": "Kanto region",
+      "notes": "region · Honshu",
+      "description": "The eastern Honshu region around Tokyo, including the capital and its neighbouring prefectures.",
+      "map": {
+        "prefs": [
+          "茨城県",
+          "栃木県",
+          "群馬県",
+          "埼玉県",
+          "千葉県",
+          "東京都",
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "東北",
+      "readings": [
+        "とうほく"
+      ],
+      "meaning": "Tohoku region",
+      "notes": "region · Honshu",
+      "description": "The northeastern part of Honshu, known for its rural landscapes and winter festivals.",
+      "map": {
+        "prefs": [
+          "青森県",
+          "岩手県",
+          "宮城県",
+          "秋田県",
+          "山形県",
+          "福島県"
+        ]
+      }
+    },
+    {
+      "word": "中部",
+      "readings": [
+        "ちゅうぶ"
+      ],
+      "meaning": "Chubu region",
+      "notes": "region · Honshu",
+      "description": "The central part of Honshu, with the Japanese Alps and several major industrial areas.",
+      "map": {
+        "prefs": [
+          "新潟県",
+          "富山県",
+          "石川県",
+          "福井県",
+          "山梨県",
+          "長野県",
+          "岐阜県",
+          "静岡県",
+          "愛知県"
+        ]
+      }
+    },
+    {
+      "word": "関西",
+      "readings": [
+        "かんさい"
+      ],
+      "meaning": "Kansai region (Kinki)",
+      "notes": "region · Honshu",
+      "description": "The western Honshu region around Osaka, Kyoto and Kobe, also called Kinki.",
+      "map": {
+        "prefs": [
+          "三重県",
+          "滋賀県",
+          "京都府",
+          "大阪府",
+          "兵庫県",
+          "奈良県",
+          "和歌山県"
+        ]
+      }
+    },
+    {
+      "word": "中国",
+      "readings": [
+        "ちゅうごく"
+      ],
+      "meaning": "Chugoku region",
+      "notes": "region · Honshu",
+      "description": "The western tip of Honshu, between the Sea of Japan and the Inland Sea.",
+      "map": {
+        "prefs": [
+          "鳥取県",
+          "島根県",
+          "岡山県",
+          "広島県",
+          "山口県"
+        ]
+      }
+    },
+    {
+      "word": "四国",
+      "readings": [
+        "しこく"
+      ],
+      "meaning": "Shikoku",
+      "notes": "region · Shikoku",
+      "description": "The smallest of Japan's four main islands, south of Honshu.",
+      "map": {
+        "prefs": [
+          "徳島県",
+          "香川県",
+          "愛媛県",
+          "高知県"
+        ]
+      }
+    },
+    {
+      "word": "九州",
+      "readings": [
+        "きゅうしゅう"
+      ],
+      "meaning": "Kyushu",
+      "notes": "region · Kyushu",
+      "description": "The southwestern main island of Japan, known for its volcanoes and hot springs.",
+      "map": {
+        "prefs": [
+          "福岡県",
+          "佐賀県",
+          "長崎県",
+          "熊本県",
+          "大分県",
+          "宮崎県",
+          "鹿児島県"
+        ]
+      }
+    },
+    {
+      "word": "首都圏",
+      "readings": [
+        "しゅとけん"
+      ],
+      "meaning": "Greater Tokyo area",
+      "notes": "region · Kanto",
+      "description": "The metropolitan area around Tokyo, home to tens of millions of people.",
+      "map": {
+        "prefs": [
+          "東京都",
+          "神奈川県",
+          "埼玉県",
+          "千葉県"
+        ]
+      }
+    },
+    {
+      "word": "北陸",
+      "readings": [
+        "ほくりく"
+      ],
+      "meaning": "Hokuriku region",
+      "notes": "region · Chubu",
+      "description": "The Sea of Japan coast of central Honshu, known for snow and rice.",
+      "map": {
+        "prefs": [
+          "富山県",
+          "石川県",
+          "福井県"
+        ]
+      }
+    },
+    {
+      "word": "山陰",
+      "readings": [
+        "さんいん"
+      ],
+      "meaning": "San'in region",
+      "notes": "region · Chugoku",
+      "description": "The quieter Sea of Japan side of western Honshu, north of the mountains.",
+      "map": {
+        "prefs": [
+          "鳥取県",
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "山陽",
+      "readings": [
+        "さんよう"
+      ],
+      "meaning": "San'yo region",
+      "notes": "region · Chugoku",
+      "description": "The sunnier Inland Sea side of western Honshu, south of the mountains.",
+      "map": {
+        "prefs": [
+          "岡山県",
+          "広島県",
+          "山口県"
+        ]
+      }
+    },
+    {
+      "word": "東海",
+      "readings": [
+        "とうかい"
+      ],
+      "meaning": "Tokai region",
+      "notes": "region · Chubu",
+      "description": "The Pacific coast area between Tokyo and Osaka, centred on Nagoya.",
+      "map": {
+        "prefs": [
+          "愛知県",
+          "岐阜県",
+          "三重県",
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "甲信越",
+      "readings": [
+        "こうしんえつ"
+      ],
+      "meaning": "Koshinetsu region",
+      "notes": "region · Chubu",
+      "description": "The inland area of central Honshu, covering Yamanashi, Nagano and Niigata.",
+      "map": {
+        "prefs": [
+          "山梨県",
+          "長野県",
+          "新潟県"
+        ]
+      }
+    },
+    {
+      "word": "北関東",
+      "readings": [
+        "きたかんとう"
+      ],
+      "meaning": "Northern Kanto",
+      "notes": "region · Kanto",
+      "description": "The northern part of the Kanto region, including Tochigi, Gunma and Ibaraki.",
+      "map": {
+        "prefs": [
+          "茨城県",
+          "栃木県",
+          "群馬県"
+        ]
+      }
+    },
+    {
+      "word": "南西諸島",
+      "readings": [
+        "なんせいしょとう"
+      ],
+      "meaning": "Nansei Islands",
+      "notes": "region · Okinawa",
+      "description": "The long chain of islands stretching southwest from Kyushu toward Taiwan.",
+      "map": {
+        "prefs": [
+          "沖縄県"
+        ]
+      }
+    },
+    {
+      "word": "札幌",
+      "readings": [
+        "さっぽろ"
+      ],
+      "meaning": "Sapporo",
+      "notes": "city · Hokkaido",
+      "description": "Hokkaido's capital and largest city, known for its beer and snow festival.",
+      "map": {
+        "lat": 43.062,
+        "lon": 141.354,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "盛岡",
+      "readings": [
+        "もりおか"
+      ],
+      "meaning": "Morioka",
+      "notes": "city · Iwate",
+      "description": "Capital of Iwate Prefecture, known for its cold noodles and castle ruins.",
+      "map": {
+        "lat": 39.702,
+        "lon": 141.155,
+        "prefs": [
+          "岩手県"
+        ]
+      }
+    },
+    {
+      "word": "仙台",
+      "readings": [
+        "せんだい"
+      ],
+      "meaning": "Sendai",
+      "notes": "city · Miyagi",
+      "description": "Largest city in the Tohoku region, known as the City of Trees.",
+      "map": {
+        "lat": 38.268,
+        "lon": 140.869,
+        "prefs": [
+          "宮城県"
+        ]
+      }
+    },
+    {
+      "word": "水戸",
+      "readings": [
+        "みと"
+      ],
+      "meaning": "Mito",
+      "notes": "city · Ibaraki",
+      "description": "Capital of Ibaraki Prefecture, famous for its plum blossom garden Kairakuen.",
+      "map": {
+        "lat": 36.366,
+        "lon": 140.471,
+        "prefs": [
+          "茨城県"
+        ]
+      }
+    },
+    {
+      "word": "宇都宮",
+      "readings": [
+        "うつのみや"
+      ],
+      "meaning": "Utsunomiya",
+      "notes": "city · Tochigi",
+      "description": "Capital of Tochigi Prefecture, famous for its gyoza dumplings.",
+      "map": {
+        "lat": 36.555,
+        "lon": 139.883,
+        "prefs": [
+          "栃木県"
+        ]
+      }
+    },
+    {
+      "word": "前橋",
+      "readings": [
+        "まえばし"
+      ],
+      "meaning": "Maebashi",
+      "notes": "city · Gunma",
+      "description": "Capital of Gunma Prefecture, on the Tone River.",
+      "map": {
+        "lat": 36.389,
+        "lon": 139.063,
+        "prefs": [
+          "群馬県"
+        ]
+      }
+    },
+    {
+      "word": "さいたま",
+      "readings": [
+        "さいたま"
+      ],
+      "meaning": "Saitama (city)",
+      "notes": "city · Saitama",
+      "description": "Capital of Saitama Prefecture, a city just north of Tokyo.",
+      "map": {
+        "lat": 35.861,
+        "lon": 139.646,
+        "prefs": [
+          "埼玉県"
+        ]
+      }
+    },
+    {
+      "word": "横浜",
+      "readings": [
+        "よこはま"
+      ],
+      "meaning": "Yokohama",
+      "notes": "city · Kanagawa",
+      "description": "Japan's second-largest city, a port city south of Tokyo.",
+      "map": {
+        "lat": 35.45,
+        "lon": 139.634,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "金沢",
+      "readings": [
+        "かなざわ"
+      ],
+      "meaning": "Kanazawa",
+      "notes": "city · Ishikawa",
+      "description": "Capital of Ishikawa Prefecture, known for the Kenrokuen garden and gold leaf crafts.",
+      "map": {
+        "lat": 36.561,
+        "lon": 136.656,
+        "prefs": [
+          "石川県"
+        ]
+      }
+    },
+    {
+      "word": "甲府",
+      "readings": [
+        "こうふ"
+      ],
+      "meaning": "Kofu",
+      "notes": "city · Yamanashi",
+      "description": "Capital of Yamanashi Prefecture, surrounded by vineyards and mountains.",
+      "map": {
+        "lat": 35.662,
+        "lon": 138.568,
+        "prefs": [
+          "山梨県"
+        ]
+      }
+    },
+    {
+      "word": "名古屋",
+      "readings": [
+        "なごや"
+      ],
+      "meaning": "Nagoya",
+      "notes": "city · Aichi",
+      "description": "Major industrial city in central Japan, famous for its castle and miso katsu.",
+      "map": {
+        "lat": 35.181,
+        "lon": 136.906,
+        "prefs": [
+          "愛知県"
+        ]
+      }
+    },
+    {
+      "word": "津",
+      "readings": [
+        "つ"
+      ],
+      "meaning": "Tsu",
+      "notes": "city · Mie",
+      "description": "Capital of Mie Prefecture, on the coast of Ise Bay.",
+      "map": {
+        "lat": 34.718,
+        "lon": 136.506,
+        "prefs": [
+          "三重県"
+        ]
+      }
+    },
+    {
+      "word": "大津",
+      "readings": [
+        "おおつ"
+      ],
+      "meaning": "Otsu",
+      "notes": "city · Shiga",
+      "description": "Capital of Shiga Prefecture, on the shore of Lake Biwa.",
+      "map": {
+        "lat": 35.018,
+        "lon": 135.855,
+        "prefs": [
+          "滋賀県"
+        ]
+      }
+    },
+    {
+      "word": "神戸",
+      "readings": [
+        "こうべ"
+      ],
+      "meaning": "Kobe",
+      "notes": "city · Hyogo",
+      "description": "Port city on the Osaka Bay, known for its harbour and beef.",
+      "map": {
+        "lat": 34.69,
+        "lon": 135.195,
+        "prefs": [
+          "兵庫県"
+        ]
+      }
+    },
+    {
+      "word": "松江",
+      "readings": [
+        "まつえ"
+      ],
+      "meaning": "Matsue",
+      "notes": "city · Shimane",
+      "description": "Capital of Shimane Prefecture, known for its castle on the lake shore.",
+      "map": {
+        "lat": 35.468,
+        "lon": 133.049,
+        "prefs": [
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "高松",
+      "readings": [
+        "たかまつ"
+      ],
+      "meaning": "Takamatsu",
+      "notes": "city · Kagawa",
+      "description": "Capital of Kagawa Prefecture, a port city known for its udon noodles.",
+      "map": {
+        "lat": 34.343,
+        "lon": 134.047,
+        "prefs": [
+          "香川県"
+        ]
+      }
+    },
+    {
+      "word": "松山",
+      "readings": [
+        "まつやま"
+      ],
+      "meaning": "Matsuyama",
+      "notes": "city · Ehime",
+      "description": "Capital of Ehime Prefecture, home to a castle and the Dogo Onsen bathhouse.",
+      "map": {
+        "lat": 33.839,
+        "lon": 132.766,
+        "prefs": [
+          "愛媛県"
+        ]
+      }
+    },
+    {
+      "word": "那覇",
+      "readings": [
+        "なは"
+      ],
+      "meaning": "Naha",
+      "notes": "city · Okinawa",
+      "description": "Capital of Okinawa Prefecture and its largest city.",
+      "map": {
+        "lat": 26.212,
+        "lon": 127.679,
+        "prefs": [
+          "沖縄県"
+        ]
+      }
+    },
+    {
+      "word": "広島",
+      "readings": [
+        "ひろしま"
+      ],
+      "meaning": "Hiroshima (city)",
+      "notes": "city · Hiroshima",
+      "description": "Major city of western Honshu, rebuilt after the atomic bombing of 1945.",
+      "map": {
+        "lat": 34.391,
+        "lon": 132.452,
+        "prefs": [
+          "広島県"
+        ]
+      }
+    },
+    {
+      "word": "福岡",
+      "readings": [
+        "ふくおか"
+      ],
+      "meaning": "Fukuoka (city)",
+      "notes": "city · Fukuoka",
+      "description": "Largest city on Kyushu, famous for its street food stalls.",
+      "map": {
+        "lat": 33.59,
+        "lon": 130.402,
+        "prefs": [
+          "福岡県"
+        ]
+      }
+    },
+    {
+      "word": "奈良",
+      "readings": [
+        "なら"
+      ],
+      "meaning": "Nara (city)",
+      "notes": "city · Nara",
+      "description": "Ancient city famous for Todai-ji temple and its wild deer.",
+      "map": {
+        "lat": 34.685,
+        "lon": 135.805,
+        "prefs": [
+          "奈良県"
+        ]
+      }
+    },
+    {
+      "word": "長崎",
+      "readings": [
+        "ながさき"
+      ],
+      "meaning": "Nagasaki (city)",
+      "notes": "city · Nagasaki",
+      "description": "Port city with a history of trade with Europe and China, known for its hillside views.",
+      "map": {
+        "lat": 32.75,
+        "lon": 129.88,
+        "prefs": [
+          "長崎県"
+        ]
+      }
+    },
+    {
+      "word": "川崎",
+      "readings": [
+        "かわさき"
+      ],
+      "meaning": "Kawasaki",
+      "notes": "city · Kanagawa",
+      "description": "Industrial city between Tokyo and Yokohama, home to the Kawasaki Daishi temple.",
+      "map": {
+        "lat": 35.531,
+        "lon": 139.703,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "北九州",
+      "readings": [
+        "きたきゅうしゅう"
+      ],
+      "meaning": "Kitakyushu",
+      "notes": "city · Fukuoka",
+      "description": "Industrial port city at the northern tip of Kyushu, facing Honshu.",
+      "map": {
+        "lat": 33.883,
+        "lon": 130.875,
+        "prefs": [
+          "福岡県"
+        ]
+      }
+    },
+    {
+      "word": "浜松",
+      "readings": [
+        "はままつ"
+      ],
+      "meaning": "Hamamatsu",
+      "notes": "city · Shizuoka",
+      "description": "Industrial city in Shizuoka known for its musical instruments and motorcycles.",
+      "map": {
+        "lat": 34.711,
+        "lon": 137.726,
+        "prefs": [
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "鎌倉",
+      "readings": [
+        "かまくら"
+      ],
+      "meaning": "Kamakura",
+      "notes": "city · Kanagawa",
+      "description": "Former shogunate capital with the Great Buddha and beaches south of Tokyo.",
+      "map": {
+        "lat": 35.319,
+        "lon": 139.547,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "日光",
+      "readings": [
+        "にっこう"
+      ],
+      "meaning": "Nikko",
+      "notes": "city · Tochigi",
+      "description": "Mountain town of elaborate shrines and temples, a World Heritage site.",
+      "map": {
+        "lat": 36.72,
+        "lon": 139.698,
+        "prefs": [
+          "栃木県"
+        ]
+      }
+    },
+    {
+      "word": "箱根",
+      "readings": [
+        "はこね"
+      ],
+      "meaning": "Hakone",
+      "notes": "city · Kanagawa",
+      "description": "Mountain resort town famous for hot springs and views of Mount Fuji.",
+      "map": {
+        "lat": 35.232,
+        "lon": 139.107,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "伊勢",
+      "readings": [
+        "いせ"
+      ],
+      "meaning": "Ise",
+      "notes": "city · Mie",
+      "description": "Town that houses the Ise Grand Shrine, Japan's most sacred Shinto site.",
+      "map": {
+        "lat": 34.487,
+        "lon": 136.709,
+        "prefs": [
+          "三重県"
+        ]
+      }
+    },
+    {
+      "word": "堺",
+      "readings": [
+        "さかい"
+      ],
+      "meaning": "Sakai",
+      "notes": "city · Osaka",
+      "description": "Historic port city south of Osaka, known for its large burial mounds.",
+      "map": {
+        "lat": 34.573,
+        "lon": 135.483,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "豊田",
+      "readings": [
+        "とよた"
+      ],
+      "meaning": "Toyota (city)",
+      "notes": "city · Aichi",
+      "description": "City near Nagoya that is home to the headquarters of the Toyota car company.",
+      "map": {
+        "lat": 35.082,
+        "lon": 137.156,
+        "prefs": [
+          "愛知県"
+        ]
+      }
+    },
+    {
+      "word": "姫路",
+      "readings": [
+        "ひめじ"
+      ],
+      "meaning": "Himeji",
+      "notes": "city · Hyogo",
+      "description": "City in Hyogo Prefecture that is home to the White Heron Castle.",
+      "map": {
+        "lat": 34.815,
+        "lon": 134.685,
+        "prefs": [
+          "兵庫県"
+        ]
+      }
+    },
+    {
+      "word": "倉敷",
+      "readings": [
+        "くらしき"
+      ],
+      "meaning": "Kurashiki",
+      "notes": "city · Okayama",
+      "description": "Town with a preserved canal district of old merchant houses and willow trees.",
+      "map": {
+        "lat": 34.585,
+        "lon": 133.772,
+        "prefs": [
+          "岡山県"
+        ]
+      }
+    },
+    {
+      "word": "函館",
+      "readings": [
+        "はこだて"
+      ],
+      "meaning": "Hakodate",
+      "notes": "city · Hokkaido",
+      "description": "Port city on southern Hokkaido, known for its night views and seafood.",
+      "map": {
+        "lat": 41.769,
+        "lon": 140.729,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "旭川",
+      "readings": [
+        "あさひかわ"
+      ],
+      "meaning": "Asahikawa",
+      "notes": "city · Hokkaido",
+      "description": "Second-largest city in Hokkaido, known for its cold winters and zoo.",
+      "map": {
+        "lat": 43.771,
+        "lon": 142.365,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "小樽",
+      "readings": [
+        "おたる"
+      ],
+      "meaning": "Otaru",
+      "notes": "city · Hokkaido",
+      "description": "Harbour city near Sapporo, known for its old warehouses and glassworks.",
+      "map": {
+        "lat": 43.191,
+        "lon": 140.994,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "横須賀",
+      "readings": [
+        "よこすか"
+      ],
+      "meaning": "Yokosuka",
+      "notes": "city · Kanagawa",
+      "description": "Naval port city on the Miura Peninsula south of Yokohama.",
+      "map": {
+        "lat": 35.281,
+        "lon": 139.672,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "相模原",
+      "readings": [
+        "さがみはら"
+      ],
+      "meaning": "Sagamihara",
+      "notes": "city · Kanagawa",
+      "description": "Large suburban city in Kanagawa Prefecture, west of Tokyo.",
+      "map": {
+        "lat": 35.571,
+        "lon": 139.373,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "福山",
+      "readings": [
+        "ふくやま"
+      ],
+      "meaning": "Fukuyama",
+      "notes": "city · Hiroshima",
+      "description": "Industrial city on the Inland Sea in Hiroshima Prefecture.",
+      "map": {
+        "lat": 34.486,
+        "lon": 133.362,
+        "prefs": [
+          "広島県"
+        ]
+      }
+    },
+    {
+      "word": "岡崎",
+      "readings": [
+        "おかざき"
+      ],
+      "meaning": "Okazaki",
+      "notes": "city · Aichi",
+      "description": "Castle town in Aichi Prefecture, birthplace of the first Tokugawa shogun.",
+      "map": {
+        "lat": 34.955,
+        "lon": 137.173,
+        "prefs": [
+          "愛知県"
+        ]
+      }
+    },
+    {
+      "word": "高崎",
+      "readings": [
+        "たかさき"
+      ],
+      "meaning": "Takasaki",
+      "notes": "city · Gunma",
+      "description": "Gunma city known for its large Daruma doll and its railway junction.",
+      "map": {
+        "lat": 36.323,
+        "lon": 139.002,
+        "prefs": [
+          "群馬県"
+        ]
+      }
+    },
+    {
+      "word": "郡山",
+      "readings": [
+        "こおりやま"
+      ],
+      "meaning": "Koriyama",
+      "notes": "city · Fukushima",
+      "description": "Largest city in Fukushima Prefecture, on the railway line between Tokyo and Sendai.",
+      "map": {
+        "lat": 37.4,
+        "lon": 140.36,
+        "prefs": [
+          "福島県"
+        ]
+      }
+    },
+    {
+      "word": "八王子",
+      "readings": [
+        "はちおうじ"
+      ],
+      "meaning": "Hachioji",
+      "notes": "city · Tokyo",
+      "description": "Western Tokyo city in the foothills, known for its university campuses and the Takao mountain nearby.",
+      "map": {
+        "lat": 35.666,
+        "lon": 139.316,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "川越",
+      "readings": [
+        "かわごえ"
+      ],
+      "meaning": "Kawagoe",
+      "notes": "city · Saitama",
+      "description": "Saitama city known for its Edo-period warehouses, called Little Edo.",
+      "map": {
+        "lat": 35.925,
+        "lon": 139.486,
+        "prefs": [
+          "埼玉県"
+        ]
+      }
+    },
+    {
+      "word": "小田原",
+      "readings": [
+        "おだわら"
+      ],
+      "meaning": "Odawara",
+      "notes": "city · Kanagawa",
+      "description": "Castle town on the way to Hakone, known for its fish and kamaboko.",
+      "map": {
+        "lat": 35.265,
+        "lon": 139.152,
+        "prefs": [
+          "神奈川県"
+        ]
+      }
+    },
+    {
+      "word": "別府",
+      "readings": [
+        "べっぷ"
+      ],
+      "meaning": "Beppu",
+      "notes": "city · Oita",
+      "description": "Hot spring resort town in Oita, known for its many bubbling springs.",
+      "map": {
+        "lat": 33.285,
+        "lon": 131.491,
+        "prefs": [
+          "大分県"
+        ]
+      }
+    },
+    {
+      "word": "下関",
+      "readings": [
+        "しものせき"
+      ],
+      "meaning": "Shimonoseki",
+      "notes": "city · Yamaguchi",
+      "description": "Port city at the tip of Honshu, famous for its fugu puffer fish.",
+      "map": {
+        "lat": 33.958,
+        "lon": 130.941,
+        "prefs": [
+          "山口県"
+        ]
+      }
+    },
+    {
+      "word": "呉",
+      "readings": [
+        "くれ"
+      ],
+      "meaning": "Kure",
+      "notes": "city · Hiroshima",
+      "description": "Naval port city on the Inland Sea, home to a former Japanese navy base.",
+      "map": {
+        "lat": 34.249,
+        "lon": 132.566,
+        "prefs": [
+          "広島県"
+        ]
+      }
+    },
+    {
+      "word": "鳥羽",
+      "readings": [
+        "とば"
+      ],
+      "meaning": "Toba",
+      "notes": "city · Mie",
+      "description": "Coastal town in Mie known for its pearl farms and aquarium.",
+      "map": {
+        "lat": 34.481,
+        "lon": 136.843,
+        "prefs": [
+          "三重県"
+        ]
+      }
+    },
+    {
+      "word": "白浜",
+      "readings": [
+        "しらはま"
+      ],
+      "meaning": "Shirahama",
+      "notes": "city · Wakayama",
+      "description": "Seaside hot spring resort in Wakayama, known for its white sand beaches.",
+      "map": {
+        "lat": 33.678,
+        "lon": 135.348,
+        "prefs": [
+          "和歌山県"
+        ]
+      }
+    },
+    {
+      "word": "熱海",
+      "readings": [
+        "あたみ"
+      ],
+      "meaning": "Atami",
+      "notes": "city · Shizuoka",
+      "description": "Hot spring resort town on the coast south of Tokyo.",
+      "map": {
+        "lat": 35.096,
+        "lon": 139.072,
+        "prefs": [
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "草津",
+      "readings": [
+        "くさつ"
+      ],
+      "meaning": "Kusatsu",
+      "notes": "city · Gunma",
+      "description": "Mountain hot spring town famous for its large open-air bath.",
+      "map": {
+        "lat": 36.621,
+        "lon": 138.596,
+        "prefs": [
+          "群馬県"
+        ]
+      }
+    },
+    {
+      "word": "軽井沢",
+      "readings": [
+        "かるいざわ"
+      ],
+      "meaning": "Karuizawa",
+      "notes": "city · Nagano",
+      "description": "Mountain resort town in Nagano, a summer retreat for Tokyo residents.",
+      "map": {
+        "lat": 36.348,
+        "lon": 138.597,
+        "prefs": [
+          "長野県"
+        ]
+      }
+    },
+    {
+      "word": "那須",
+      "readings": [
+        "なす"
+      ],
+      "meaning": "Nasu",
+      "notes": "city · Tochigi",
+      "description": "Highland resort area in Tochigi, known for its hot springs and mountain views.",
+      "map": {
+        "lat": 37.02,
+        "lon": 140.121,
+        "prefs": [
+          "栃木県"
+        ]
+      }
+    },
+    {
+      "word": "天草",
+      "readings": [
+        "あまくさ"
+      ],
+      "meaning": "Amakusa",
+      "notes": "city · Kumamoto",
+      "description": "Group of islands off the west coast of Kyushu, linked by bridges.",
+      "map": {
+        "lat": 32.459,
+        "lon": 130.193,
+        "prefs": [
+          "熊本県"
+        ]
+      }
+    },
+    {
+      "word": "出雲",
+      "readings": [
+        "いずも"
+      ],
+      "meaning": "Izumo",
+      "notes": "city · Shimane",
+      "description": "City in Shimane that is home to the ancient Izumo Taisha shrine.",
+      "map": {
+        "lat": 35.367,
+        "lon": 132.755,
+        "prefs": [
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "浦安",
+      "readings": [
+        "うらやす"
+      ],
+      "meaning": "Urayasu",
+      "notes": "city · Chiba",
+      "description": "Chiba city next to Tokyo, home to Tokyo Disneyland and Tokyo DisneySea.",
+      "map": {
+        "lat": 35.653,
+        "lon": 139.902,
+        "prefs": [
+          "千葉県"
+        ]
+      }
+    },
+    {
+      "word": "新宿",
+      "readings": [
+        "しんじゅく"
+      ],
+      "meaning": "Shinjuku",
+      "notes": "district · Tokyo",
+      "description": "Busy Tokyo district with a major railway station and nightlife.",
+      "map": {
+        "lat": 35.69,
+        "lon": 139.7,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "渋谷",
+      "readings": [
+        "しぶや"
+      ],
+      "meaning": "Shibuya",
+      "notes": "district · Tokyo",
+      "description": "Tokyo district famous for its scramble crossing and fashion shops.",
+      "map": {
+        "lat": 35.658,
+        "lon": 139.702,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "浅草",
+      "readings": [
+        "あさくさ"
+      ],
+      "meaning": "Asakusa",
+      "notes": "district · Tokyo",
+      "description": "Old Tokyo district known for the Sensoji temple and its shopping street.",
+      "map": {
+        "lat": 35.712,
+        "lon": 139.797,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "秋葉原",
+      "readings": [
+        "あきはばら"
+      ],
+      "meaning": "Akihabara",
+      "notes": "district · Tokyo",
+      "description": "Tokyo district known for electronics shops, anime and manga.",
+      "map": {
+        "lat": 35.698,
+        "lon": 139.773,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "銀座",
+      "readings": [
+        "ぎんざ"
+      ],
+      "meaning": "Ginza",
+      "notes": "district · Tokyo",
+      "description": "Upscale Tokyo shopping district with department stores and galleries.",
+      "map": {
+        "lat": 35.672,
+        "lon": 139.765,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "池袋",
+      "readings": [
+        "いけぶくろ"
+      ],
+      "meaning": "Ikebukuro",
+      "notes": "district · Tokyo",
+      "description": "Busy Tokyo station district north of Shinjuku, with large department stores.",
+      "map": {
+        "lat": 35.73,
+        "lon": 139.711,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "原宿",
+      "readings": [
+        "はらじゅく"
+      ],
+      "meaning": "Harajuku",
+      "notes": "district · Tokyo",
+      "description": "Tokyo district known for youth fashion and Takeshita Street.",
+      "map": {
+        "lat": 35.67,
+        "lon": 139.703,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "六本木",
+      "readings": [
+        "ろっぽんぎ"
+      ],
+      "meaning": "Roppongi",
+      "notes": "district · Tokyo",
+      "description": "Tokyo district known for nightlife, galleries and international restaurants.",
+      "map": {
+        "lat": 35.663,
+        "lon": 139.731,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "上野",
+      "readings": [
+        "うえの"
+      ],
+      "meaning": "Ueno",
+      "notes": "district · Tokyo",
+      "description": "Tokyo district with a large park, museums and a zoo.",
+      "map": {
+        "lat": 35.711,
+        "lon": 139.776,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "梅田",
+      "readings": [
+        "うめだ"
+      ],
+      "meaning": "Umeda",
+      "notes": "district · Osaka",
+      "description": "Main business and shopping district of Osaka, around the central station.",
+      "map": {
+        "lat": 34.703,
+        "lon": 135.496,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "難波",
+      "readings": [
+        "なんば"
+      ],
+      "meaning": "Namba",
+      "notes": "district · Osaka",
+      "description": "Osaka district known for shopping, street food and the Dotonbori canal.",
+      "map": {
+        "lat": 34.666,
+        "lon": 135.501,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "心斎橋",
+      "readings": [
+        "しんさいばし"
+      ],
+      "meaning": "Shinsaibashi",
+      "notes": "district · Osaka",
+      "description": "Osaka shopping street lined with fashion stores and arcades.",
+      "map": {
+        "lat": 34.673,
+        "lon": 135.501,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "道頓堀",
+      "readings": [
+        "どうとんぼり"
+      ],
+      "meaning": "Dotonbori",
+      "notes": "district · Osaka",
+      "description": "Canal and entertainment strip in Osaka, famous for its giant neon signs.",
+      "map": {
+        "lat": 34.669,
+        "lon": 135.503,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "天王寺",
+      "readings": [
+        "てんのうじ"
+      ],
+      "meaning": "Tennoji",
+      "notes": "district · Osaka",
+      "description": "Osaka district around a large temple and a major railway station.",
+      "map": {
+        "lat": 34.647,
+        "lon": 135.514,
+        "prefs": [
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "本州",
+      "readings": [
+        "ほんしゅう"
+      ],
+      "meaning": "Honshu",
+      "notes": "island · Honshu",
+      "description": "Japan's largest island, home to most of its population.",
+      "map": {
+        "lat": 36.0,
+        "lon": 138.0,
+        "prefs": [
+          "島根県",
+          "山口県",
+          "鳥取県",
+          "兵庫県",
+          "京都府",
+          "福井県",
+          "石川県",
+          "富山県",
+          "新潟県",
+          "山形県",
+          "秋田県",
+          "青森県",
+          "岩手県",
+          "宮城県",
+          "福島県",
+          "茨城県",
+          "千葉県",
+          "東京都",
+          "神奈川県",
+          "静岡県",
+          "愛知県",
+          "三重県",
+          "和歌山県",
+          "大阪府",
+          "岡山県",
+          "広島県",
+          "群馬県",
+          "長野県",
+          "栃木県",
+          "岐阜県",
+          "滋賀県",
+          "埼玉県",
+          "山梨県",
+          "奈良県"
+        ]
+      }
+    },
+    {
+      "word": "沖縄本島",
+      "readings": [
+        "おきなわほんとう"
+      ],
+      "meaning": "Okinawa Island",
+      "notes": "island · Okinawa",
+      "description": "Largest island of the Okinawa chain, with the city of Naha.",
+      "map": {
+        "lat": 26.5,
+        "lon": 127.95,
+        "prefs": [
+          "沖縄県"
+        ]
+      }
+    },
+    {
+      "word": "佐渡島",
+      "readings": [
+        "さどがしま"
+      ],
+      "meaning": "Sado Island",
+      "notes": "island · Niigata",
+      "description": "Island in the Sea of Japan off Niigata, known for its gold mines and taiko drumming.",
+      "map": {
+        "lat": 38.033,
+        "lon": 138.367,
+        "prefs": [
+          "新潟県"
+        ]
+      }
+    },
+    {
+      "word": "屋久島",
+      "readings": [
+        "やくしま"
+      ],
+      "meaning": "Yakushima",
+      "notes": "island · Kagoshima",
+      "description": "Mountainous island south of Kyushu, known for its ancient cedar forests.",
+      "map": {
+        "lat": 30.35,
+        "lon": 130.53,
+        "prefs": [
+          "鹿児島県"
+        ]
+      }
+    },
+    {
+      "word": "淡路島",
+      "readings": [
+        "あわじしま"
+      ],
+      "meaning": "Awaji Island",
+      "notes": "island · Hyogo",
+      "description": "Island in the Seto Inland Sea, linked to Honshu by a long bridge.",
+      "map": {
+        "lat": 34.383,
+        "lon": 134.833,
+        "prefs": [
+          "兵庫県"
+        ]
+      }
+    },
+    {
+      "word": "対馬",
+      "readings": [
+        "つしま"
+      ],
+      "meaning": "Tsushima",
+      "notes": "island · Nagasaki",
+      "description": "Island in the Korea Strait, closer to Korea than to Japan's main islands.",
+      "map": {
+        "lat": 34.417,
+        "lon": 129.333,
+        "prefs": [
+          "長崎県"
+        ]
+      }
+    },
+    {
+      "word": "小笠原諸島",
+      "readings": [
+        "おがさわらしょとう"
+      ],
+      "meaning": "Ogasawara Islands",
+      "notes": "island · Tokyo",
+      "description": "Remote subtropical islands far south of Tokyo, a World Heritage site.",
+      "map": {
+        "lat": 27.078,
+        "lon": 142.217,
+        "prefs": [
+          "東京都"
+        ]
+      }
+    },
+    {
+      "word": "北方領土",
+      "readings": [
+        "ほっぽうりょうど"
+      ],
+      "meaning": "Northern Territories",
+      "notes": "island · Hokkaido",
+      "description": "Islands north of Hokkaido that Japan and Russia both claim.",
+      "map": {
+        "lat": 43.9,
+        "lon": 146.5,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "奄美大島",
+      "readings": [
+        "あまみおおしま"
+      ],
+      "meaning": "Amami Oshima",
+      "notes": "island · Kagoshima",
+      "description": "Large subtropical island in the Ryukyu chain, known for its forests and beaches.",
+      "map": {
+        "lat": 28.326,
+        "lon": 129.374,
+        "prefs": [
+          "鹿児島県"
+        ]
+      }
+    },
+    {
+      "word": "石垣島",
+      "readings": [
+        "いしがきじま"
+      ],
+      "meaning": "Ishigaki Island",
+      "notes": "island · Okinawa",
+      "description": "Tropical island in the southern Ryukyus, known for its coral reefs.",
+      "map": {
+        "lat": 24.334,
+        "lon": 124.156,
+        "prefs": [
+          "沖縄県"
+        ]
+      }
+    },
+    {
+      "word": "種子島",
+      "readings": [
+        "たねがしま"
+      ],
+      "meaning": "Tanegashima",
+      "notes": "island · Kagoshima",
+      "description": "Island south of Kyushu, home to a space launch centre.",
+      "map": {
+        "lat": 30.583,
+        "lon": 130.983,
+        "prefs": [
+          "鹿児島県"
+        ]
+      }
+    },
+    {
+      "word": "隠岐",
+      "readings": [
+        "おき"
+      ],
+      "meaning": "Oki Islands",
+      "notes": "island · Shimane",
+      "description": "Group of islands in the Sea of Japan off Shimane Prefecture.",
+      "map": {
+        "lat": 36.2,
+        "lon": 133.167,
+        "prefs": [
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "富士山",
+      "readings": [
+        "ふじさん"
+      ],
+      "meaning": "Mount Fuji",
+      "notes": "mountain · Shizuoka / Yamanashi",
+      "description": "Japan's highest mountain (3,776 m), an active volcano and national symbol.",
+      "map": {
+        "lat": 35.361,
+        "lon": 138.727,
+        "prefs": [
+          "静岡県",
+          "山梨県"
+        ]
+      }
+    },
+    {
+      "word": "阿蘇山",
+      "readings": [
+        "あそさん"
+      ],
+      "meaning": "Mount Aso",
+      "notes": "mountain · Kumamoto",
+      "description": "Active volcano with one of the largest calderas in the world.",
+      "map": {
+        "lat": 32.884,
+        "lon": 131.104,
+        "prefs": [
+          "熊本県"
+        ]
+      }
+    },
+    {
+      "word": "立山",
+      "readings": [
+        "たてやま"
+      ],
+      "meaning": "Mount Tate",
+      "notes": "mountain · Toyama",
+      "description": "Mountain range in Toyama with a famous alpine route through snow walls.",
+      "map": {
+        "lat": 36.576,
+        "lon": 137.62,
+        "prefs": [
+          "富山県"
+        ]
+      }
+    },
+    {
+      "word": "穂高岳",
+      "readings": [
+        "ほたかだけ"
+      ],
+      "meaning": "Mount Hotaka",
+      "notes": "mountain · Nagano / Gifu",
+      "description": "Rugged peak group in the Japanese Alps, popular with climbers.",
+      "map": {
+        "lat": 36.289,
+        "lon": 137.648,
+        "prefs": [
+          "長野県",
+          "岐阜県"
+        ]
+      }
+    },
+    {
+      "word": "白山",
+      "readings": [
+        "はくさん"
+      ],
+      "meaning": "Mount Haku",
+      "notes": "mountain · Ishikawa / Gifu",
+      "description": "Sacred mountain on the border of Ishikawa and Gifu Prefectures.",
+      "map": {
+        "lat": 36.155,
+        "lon": 136.771,
+        "prefs": [
+          "石川県",
+          "岐阜県"
+        ]
+      }
+    },
+    {
+      "word": "大雪山",
+      "readings": [
+        "たいせつざん"
+      ],
+      "meaning": "Daisetsuzan",
+      "notes": "mountain · Hokkaido",
+      "description": "Largest mountain range in Hokkaido, with alpine plants and volcanic peaks.",
+      "map": {
+        "lat": 43.664,
+        "lon": 142.854,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "羊蹄山",
+      "readings": [
+        "ようていざん"
+      ],
+      "meaning": "Mount Yotei",
+      "notes": "mountain · Hokkaido",
+      "description": "Symmetrical volcanic cone in western Hokkaido, often called Ezo Fuji.",
+      "map": {
+        "lat": 42.827,
+        "lon": 140.811,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "御嶽山",
+      "readings": [
+        "おんたけさん"
+      ],
+      "meaning": "Mount Ontake",
+      "notes": "mountain · Nagano / Gifu",
+      "description": "Active volcano on the border of Nagano and Gifu Prefectures.",
+      "map": {
+        "lat": 35.893,
+        "lon": 137.48,
+        "prefs": [
+          "長野県",
+          "岐阜県"
+        ]
+      }
+    },
+    {
+      "word": "大山",
+      "readings": [
+        "だいせん"
+      ],
+      "meaning": "Mount Daisen",
+      "notes": "mountain · Tottori",
+      "description": "Mountain in western Honshu, the most prominent peak in the San'in region.",
+      "map": {
+        "lat": 35.371,
+        "lon": 133.546,
+        "prefs": [
+          "鳥取県"
+        ]
+      }
+    },
+    {
+      "word": "桜島",
+      "readings": [
+        "さくらじま"
+      ],
+      "meaning": "Sakurajima",
+      "notes": "mountain · Kagoshima",
+      "description": "Active volcano rising from Kagoshima Bay, which often spews ash.",
+      "map": {
+        "lat": 31.581,
+        "lon": 130.658,
+        "prefs": [
+          "鹿児島県"
+        ]
+      }
+    },
+    {
+      "word": "信濃川",
+      "readings": [
+        "しなのがわ"
+      ],
+      "meaning": "Shinano River",
+      "notes": "river · Niigata",
+      "description": "Japan's longest river, flowing from Nagano to the Sea of Japan.",
+      "map": {
+        "lat": 37.4,
+        "lon": 138.85,
+        "prefs": [
+          "長野県",
+          "新潟県"
+        ]
+      }
+    },
+    {
+      "word": "利根川",
+      "readings": [
+        "とねがわ"
+      ],
+      "meaning": "Tone River",
+      "notes": "river · Kanto",
+      "description": "Major river of the Kanto plain, flowing east to the Pacific.",
+      "map": {
+        "lat": 36.05,
+        "lon": 139.95,
+        "prefs": [
+          "群馬県",
+          "埼玉県",
+          "茨城県",
+          "千葉県"
+        ]
+      }
+    },
+    {
+      "word": "石狩川",
+      "readings": [
+        "いしかりがわ"
+      ],
+      "meaning": "Ishikari River",
+      "notes": "river · Hokkaido",
+      "description": "Longest river in Hokkaido, flowing north through the central plain.",
+      "map": {
+        "lat": 43.3,
+        "lon": 141.6,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "北上川",
+      "readings": [
+        "きたかみがわ"
+      ],
+      "meaning": "Kitakami River",
+      "notes": "river · Tohoku",
+      "description": "Major river of northern Honshu, flowing through Iwate and Miyagi.",
+      "map": {
+        "lat": 39.2,
+        "lon": 141.15,
+        "prefs": [
+          "岩手県",
+          "宮城県"
+        ]
+      }
+    },
+    {
+      "word": "淀川",
+      "readings": [
+        "よどがわ"
+      ],
+      "meaning": "Yodo River",
+      "notes": "river · Kansai",
+      "description": "River flowing through Kyoto and Osaka into Osaka Bay.",
+      "map": {
+        "lat": 34.8,
+        "lon": 135.6,
+        "prefs": [
+          "京都府",
+          "大阪府"
+        ]
+      }
+    },
+    {
+      "word": "大井川",
+      "readings": [
+        "おおいがわ"
+      ],
+      "meaning": "Oi River",
+      "notes": "river · Shizuoka",
+      "description": "River in Shizuoka that was once crossed on foot during the Edo period.",
+      "map": {
+        "lat": 35.0,
+        "lon": 138.1,
+        "prefs": [
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "天竜川",
+      "readings": [
+        "てんりゅうがわ"
+      ],
+      "meaning": "Tenryu River",
+      "notes": "river · Nagano / Shizuoka",
+      "description": "Fast river that flows from the Japanese Alps to Hamamatsu Bay.",
+      "map": {
+        "lat": 35.3,
+        "lon": 137.85,
+        "prefs": [
+          "長野県",
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "吉野川",
+      "readings": [
+        "よしのがわ"
+      ],
+      "meaning": "Yoshino River",
+      "notes": "river · Shikoku",
+      "description": "Longest river on Shikoku, flowing east through Tokushima.",
+      "map": {
+        "lat": 34.05,
+        "lon": 134.2,
+        "prefs": [
+          "徳島県"
+        ]
+      }
+    },
+    {
+      "word": "四万十川",
+      "readings": [
+        "しまんとがわ"
+      ],
+      "meaning": "Shimanto River",
+      "notes": "river · Kochi",
+      "description": "Clear river in Kochi, known as one of Japan's last undammed rivers.",
+      "map": {
+        "lat": 32.934,
+        "lon": 132.996,
+        "prefs": [
+          "高知県"
+        ]
+      }
+    },
+    {
+      "word": "最上川",
+      "readings": [
+        "もがみがわ"
+      ],
+      "meaning": "Mogami River",
+      "notes": "river · Yamagata",
+      "description": "Major river of Yamagata, flowing through mountains to the Sea of Japan.",
+      "map": {
+        "lat": 38.6,
+        "lon": 140.1,
+        "prefs": [
+          "山形県"
+        ]
+      }
+    },
+    {
+      "word": "琵琶湖",
+      "readings": [
+        "びわこ"
+      ],
+      "meaning": "Lake Biwa",
+      "notes": "lake · Shiga",
+      "description": "Japan's largest freshwater lake, in Shiga Prefecture.",
+      "map": {
+        "lat": 35.333,
+        "lon": 136.167,
+        "prefs": [
+          "滋賀県"
+        ]
+      }
+    },
+    {
+      "word": "霞ヶ浦",
+      "readings": [
+        "かすみがうら"
+      ],
+      "meaning": "Lake Kasumigaura",
+      "notes": "lake · Ibaraki",
+      "description": "Japan's second-largest lake, near Tsukuba in Ibaraki Prefecture.",
+      "map": {
+        "lat": 36,
+        "lon": 140.417,
+        "prefs": [
+          "茨城県"
+        ]
+      }
+    },
+    {
+      "word": "洞爺湖",
+      "readings": [
+        "とうやこ"
+      ],
+      "meaning": "Lake Toya",
+      "notes": "lake · Hokkaido",
+      "description": "Caldera lake in southwestern Hokkaido, next to an active volcano.",
+      "map": {
+        "lat": 42.583,
+        "lon": 140.85,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "支笏湖",
+      "readings": [
+        "しこつこ"
+      ],
+      "meaning": "Lake Shikotsu",
+      "notes": "lake · Hokkaido",
+      "description": "Deep caldera lake near Sapporo, known for its clear water.",
+      "map": {
+        "lat": 42.75,
+        "lon": 141.333,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "十和田湖",
+      "readings": [
+        "とわだこ"
+      ],
+      "meaning": "Lake Towada",
+      "notes": "lake · Aomori",
+      "description": "Caldera lake on the border of Aomori and Akita Prefectures.",
+      "map": {
+        "lat": 40.465,
+        "lon": 140.877,
+        "prefs": [
+          "青森県",
+          "秋田県"
+        ]
+      }
+    },
+    {
+      "word": "諏訪湖",
+      "readings": [
+        "すわこ"
+      ],
+      "meaning": "Lake Suwa",
+      "notes": "lake · Nagano",
+      "description": "Lake in Nagano surrounded by hot springs and famous for its winter ice pattern legend.",
+      "map": {
+        "lat": 36.049,
+        "lon": 138.085,
+        "prefs": [
+          "長野県"
+        ]
+      }
+    },
+    {
+      "word": "浜名湖",
+      "readings": [
+        "はまなこ"
+      ],
+      "meaning": "Lake Hamana",
+      "notes": "lake · Shizuoka",
+      "description": "Brackish lake in Shizuoka, connected to the sea and known for its oysters and eels.",
+      "map": {
+        "lat": 34.741,
+        "lon": 137.57,
+        "prefs": [
+          "静岡県"
+        ]
+      }
+    },
+    {
+      "word": "摩周湖",
+      "readings": [
+        "ましゅうこ"
+      ],
+      "meaning": "Lake Mashu",
+      "notes": "lake · Hokkaido",
+      "description": "Very clear caldera lake in eastern Hokkaido, often shrouded in mist.",
+      "map": {
+        "lat": 43.583,
+        "lon": 144.533,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "宍道湖",
+      "readings": [
+        "しんじこ"
+      ],
+      "meaning": "Lake Shinji",
+      "notes": "lake · Shimane",
+      "description": "Brackish lake in Shimane, famous for its sunsets and clams.",
+      "map": {
+        "lat": 35.45,
+        "lon": 132.97,
+        "prefs": [
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "瀬戸内海",
+      "readings": [
+        "せとないかい"
+      ],
+      "meaning": "Seto Inland Sea",
+      "notes": "sea · Western Honshu / Shikoku / Kyushu",
+      "description": "Calm sea enclosed by Honshu, Shikoku and Kyushu, dotted with small islands.",
+      "map": {
+        "lat": 34.167,
+        "lon": 133.333
+      }
+    },
+    {
+      "word": "日本海",
+      "readings": [
+        "にほんかい",
+        "にっぽんかい"
+      ],
+      "meaning": "Sea of Japan",
+      "notes": "sea · Western Honshu",
+      "description": "The sea between Japan and the Asian mainland, with a cold, snowy western coast.",
+      "map": {
+        "lat": 40.0,
+        "lon": 135.0
+      }
+    },
+    {
+      "word": "太平洋",
+      "readings": [
+        "たいへいよう"
+      ],
+      "meaning": "Pacific Ocean",
+      "notes": "sea · Eastern Japan",
+      "description": "The large ocean along Japan's eastern and southern coasts.",
+      "map": {
+        "lat": 33.0,
+        "lon": 143.0
+      }
+    },
+    {
+      "word": "東京湾",
+      "readings": [
+        "とうきょうわん"
+      ],
+      "meaning": "Tokyo Bay",
+      "notes": "sea · Kanto",
+      "description": "Bay on which Tokyo and Yokohama lie, opening to the Pacific.",
+      "map": {
+        "lat": 35.417,
+        "lon": 139.783
+      }
+    },
+    {
+      "word": "相模湾",
+      "readings": [
+        "さがみわん"
+      ],
+      "meaning": "Sagami Bay",
+      "notes": "sea · Kanagawa",
+      "description": "Bay south of Tokyo, with the coast of Kamakura and Enoshima.",
+      "map": {
+        "lat": 35.2,
+        "lon": 139.4
+      }
+    },
+    {
+      "word": "伊勢湾",
+      "readings": [
+        "いせわん"
+      ],
+      "meaning": "Ise Bay",
+      "notes": "sea · Chubu / Kansai",
+      "description": "Bay between Nagoya and the Ise peninsula, bordering Mie and Aichi.",
+      "map": {
+        "lat": 34.85,
+        "lon": 136.75
+      }
+    },
+    {
+      "word": "大阪湾",
+      "readings": [
+        "おおさかわん"
+      ],
+      "meaning": "Osaka Bay",
+      "notes": "sea · Kansai",
+      "description": "Bay on which Osaka and Kobe are located, opening to the Seto Inland Sea.",
+      "map": {
+        "lat": 34.5,
+        "lon": 135.25
+      }
+    },
+    {
+      "word": "有明海",
+      "readings": [
+        "ありあけかい"
+      ],
+      "meaning": "Ariake Sea",
+      "notes": "sea · Kyushu",
+      "description": "Shallow inlet of the sea between Saga and Kumamoto, known for its tides.",
+      "map": {
+        "lat": 32.907,
+        "lon": 130.372
+      }
+    },
+    {
+      "word": "津軽海峡",
+      "readings": [
+        "つがるかいきょう"
+      ],
+      "meaning": "Tsugaru Strait",
+      "notes": "sea · Aomori / Hokkaido",
+      "description": "Strait separating Honshu from Hokkaido, linked by the Seikan tunnel.",
+      "map": {
+        "lat": 41.508,
+        "lon": 140.667
+      }
+    },
+    {
+      "word": "関門海峡",
+      "readings": [
+        "かんもんかいきょう"
+      ],
+      "meaning": "Kanmon Strait",
+      "notes": "sea · Yamaguchi / Fukuoka",
+      "description": "Narrow strait separating Honshu from Kyushu, at Shimonoseki.",
+      "map": {
+        "lat": 33.947,
+        "lon": 130.947
+      }
+    },
+    {
+      "word": "厳島",
+      "readings": [
+        "いつくしま"
+      ],
+      "meaning": "Itsukushima (Miyajima)",
+      "notes": "landmark · Hiroshima",
+      "description": "Island with a famous floating torii gate of Itsukushima Shrine.",
+      "map": {
+        "lat": 34.267,
+        "lon": 132.3,
+        "prefs": [
+          "広島県"
+        ]
+      }
+    },
+    {
+      "word": "天橋立",
+      "readings": [
+        "あまのはしだて"
+      ],
+      "meaning": "Amanohashidate",
+      "notes": "landmark · Kyoto",
+      "description": "Long sandbar in Kyoto Prefecture, counted as one of Japan's three most scenic views.",
+      "map": {
+        "lat": 35.569,
+        "lon": 135.192,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "松島",
+      "readings": [
+        "まつしま"
+      ],
+      "meaning": "Matsushima",
+      "notes": "landmark · Miyagi",
+      "description": "Bay of pine-covered islands on the Pacific coast, one of Japan's three great views.",
+      "map": {
+        "lat": 38.356,
+        "lon": 141.076,
+        "prefs": [
+          "宮城県"
+        ]
+      }
+    },
+    {
+      "word": "知床",
+      "readings": [
+        "しれとこ"
+      ],
+      "meaning": "Shiretoko",
+      "notes": "landmark · Hokkaido",
+      "description": "Remote peninsula in northeastern Hokkaido, a World Heritage site for its wildlife.",
+      "map": {
+        "lat": 44.1,
+        "lon": 145.1,
+        "prefs": [
+          "北海道"
+        ]
+      }
+    },
+    {
+      "word": "白川郷",
+      "readings": [
+        "しらかわごう"
+      ],
+      "meaning": "Shirakawa-go",
+      "notes": "landmark · Gifu",
+      "description": "Mountain village known for its thatched gassho-style farmhouses, a World Heritage site.",
+      "map": {
+        "lat": 36.258,
+        "lon": 136.906,
+        "prefs": [
+          "岐阜県"
+        ]
+      }
+    },
+    {
+      "word": "金閣寺",
+      "readings": [
+        "きんかくじ"
+      ],
+      "meaning": "Kinkaku-ji (Golden Pavilion)",
+      "notes": "landmark · Kyoto",
+      "description": "Zen temple in Kyoto whose top two floors are covered in gold leaf.",
+      "map": {
+        "lat": 35.039,
+        "lon": 135.729,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "清水寺",
+      "readings": [
+        "きよみずでら"
+      ],
+      "meaning": "Kiyomizu-dera",
+      "notes": "landmark · Kyoto",
+      "description": "Hillside temple in Kyoto known for its wooden stage that juts out over the valley.",
+      "map": {
+        "lat": 34.995,
+        "lon": 135.785,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "伏見稲荷",
+      "readings": [
+        "ふしみいなり"
+      ],
+      "meaning": "Fushimi Inari Shrine",
+      "notes": "landmark · Kyoto",
+      "description": "Shrine in Kyoto famous for its thousands of vermilion torii gates.",
+      "map": {
+        "lat": 34.967,
+        "lon": 135.773,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "姫路城",
+      "readings": [
+        "ひめじじょう"
+      ],
+      "meaning": "Himeji Castle",
+      "notes": "landmark · Hyogo",
+      "description": "Large white castle, one of the finest surviving feudal castles in Japan.",
+      "map": {
+        "lat": 34.839,
+        "lon": 134.694,
+        "prefs": [
+          "兵庫県"
+        ]
+      }
+    },
+    {
+      "word": "首里城",
+      "readings": [
+        "しゅりじょう"
+      ],
+      "meaning": "Shuri Castle",
+      "notes": "landmark · Okinawa",
+      "description": "Former royal palace of the Ryukyu Kingdom in Naha, rebuilt after a fire.",
+      "map": {
+        "lat": 26.217,
+        "lon": 127.719,
+        "prefs": [
+          "沖縄県"
+        ]
+      }
+    },
+    {
+      "word": "出雲大社",
+      "readings": [
+        "いずもたいしゃ"
+      ],
+      "meaning": "Izumo Grand Shrine",
+      "notes": "landmark · Shimane",
+      "description": "One of Japan's oldest and most important Shinto shrines, dedicated to Okuninushi.",
+      "map": {
+        "lat": 35.402,
+        "lon": 132.685,
+        "prefs": [
+          "島根県"
+        ]
+      }
+    },
+    {
+      "word": "東大寺",
+      "readings": [
+        "とうだいじ"
+      ],
+      "meaning": "Todai-ji",
+      "notes": "landmark · Nara",
+      "description": "Temple in Nara housing a giant bronze Buddha statue.",
+      "map": {
+        "lat": 34.689,
+        "lon": 135.84,
+        "prefs": [
+          "奈良県"
+        ]
+      }
+    },
+    {
+      "word": "法隆寺",
+      "readings": [
+        "ほうりゅうじ"
+      ],
+      "meaning": "Horyu-ji",
+      "notes": "landmark · Nara",
+      "description": "Temple in Nara with some of the oldest wooden buildings in the world.",
+      "map": {
+        "lat": 34.615,
+        "lon": 135.734,
+        "prefs": [
+          "奈良県"
+        ]
+      }
+    },
+    {
+      "word": "平等院",
+      "readings": [
+        "びょうどういん"
+      ],
+      "meaning": "Byodo-in",
+      "notes": "landmark · Kyoto",
+      "description": "Temple in Uji, Kyoto, whose Phoenix Hall appears on the 10-yen coin.",
+      "map": {
+        "lat": 34.889,
+        "lon": 135.808,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "嵐山",
+      "readings": [
+        "あらしやま"
+      ],
+      "meaning": "Arashiyama",
+      "notes": "landmark · Kyoto",
+      "description": "Scenic district in western Kyoto with a bamboo grove and a wooden bridge over the river.",
+      "map": {
+        "lat": 35.009,
+        "lon": 135.677,
+        "prefs": [
+          "京都府"
+        ]
+      }
+    },
+    {
+      "word": "室戸岬",
+      "readings": [
+        "むろとみさき"
+      ],
+      "meaning": "Cape Muroto",
+      "notes": "landmark · Kochi",
+      "description": "Southern cape of Shikoku, known for its rugged coast and sunrise views.",
+      "map": {
+        "lat": 33.243,
+        "lon": 134.176,
+        "prefs": [
+          "高知県"
+        ]
+      }
+    }
   ]
 }

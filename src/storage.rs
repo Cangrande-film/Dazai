@@ -35,6 +35,33 @@ struct DeckCard {
     /// Custom decks: the Wikimedia Commons file the bundled portrait comes from.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     image: String,
+    /// Places deck: where it is, for the locator map.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    map: Option<MapSpot>,
+}
+
+/// A place on the map of Japan: a point and/or prefectures to shade.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct MapSpot {
+    #[serde(default)]
+    pub lat: Option<f32>,
+    #[serde(default)]
+    pub lon: Option<f32>,
+    #[serde(default)]
+    pub prefs: Vec<String>,
+}
+
+/// One prefecture's outline: rings of lon/lat pairs, and triangles (indices into each ring).
+#[derive(Deserialize)]
+pub struct Prefecture {
+    pub rings: Vec<Vec<f32>>,
+    pub tris: Vec<Vec<u32>>,
+}
+
+/// Prefecture outlines (Natural Earth, public domain), simplified and triangulated at build time.
+pub fn japan_map() -> &'static HashMap<String, Prefecture> {
+    static MAP: std::sync::OnceLock<HashMap<String, Prefecture>> = std::sync::OnceLock::new();
+    MAP.get_or_init(|| serde_json::from_str(include_str!("../assets/japan_map.json")).unwrap_or_default())
 }
 
 #[derive(Clone, Debug)]
@@ -52,6 +79,8 @@ pub struct Card {
     pub description: String,
     /// Commons file name of the portrait (custom decks), for the credit line.
     pub image: String,
+    /// Places deck: location for the map.
+    pub map: Option<MapSpot>,
 }
 
 /// One graded answer, for the stats screen.
@@ -202,6 +231,7 @@ pub fn load_decks() -> (Vec<Card>, Vec<String>) {
                             deck: None,
                             description: String::new(),
                             image: String::new(),
+                            map: None,
                         });
                     }
                 }
@@ -231,6 +261,7 @@ pub fn load_decks() -> (Vec<Card>, Vec<String>) {
                             deck: Some(n),
                             description: c.description,
                             image: c.image,
+                            map: c.map,
                         });
                     }
                 }
@@ -273,6 +304,7 @@ pub fn add_user_card(word: &str, readings: &[String], meaning: &str, notes: &str
         priority,
         description: String::new(),
         image: String::new(),
+        map: None,
     });
     fs::create_dir_all(path.parent().unwrap()).map_err(|e| e.to_string())?;
     let json = serde_json::to_string_pretty(&deck).map_err(|e| e.to_string())?;
@@ -288,6 +320,7 @@ pub fn add_user_card(word: &str, readings: &[String], meaning: &str, notes: &str
         deck: None,
         description: String::new(),
         image: String::new(),
+        map: None,
     })
 }
 
@@ -402,5 +435,15 @@ mod custom_tests {
         let jpg = portrait("徳川家康").expect("portrait");
         assert!(jpg.starts_with(&[0xFF, 0xD8]));
         assert_eq!(cards.iter().filter(|c| c.deck == Some(1) && portrait(&c.word).is_some()).count(), 98);
+        // Every place has a spot on the map, and every shaded prefecture exists in the outlines.
+        let map = japan_map();
+        assert_eq!(map.len(), 47);
+        for c in cards.iter().filter(|c| c.deck == Some(2)) {
+            let m = c.map.as_ref().unwrap_or_else(|| panic!("{} has no map", c.word));
+            assert!(m.lat.is_some() || !m.prefs.is_empty(), "{}", c.word);
+            for p in &m.prefs {
+                assert!(map.contains_key(p), "{}: {p}", c.word);
+            }
+        }
     }
 }

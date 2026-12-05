@@ -92,6 +92,10 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   cards don't use the daily new-word count. Answer screen shows description + portrait and the kanji block,
   no example sentences. Portraits: `assets/portraits.zip` (`<word>.jpg`, 300 px), credits in
   `assets/PORTRAITS-CREDITS.txt`; 卑弥呼 and 世阿弥 have none.
+  Places have a locator map (`japan_map_ui`): `map: {lat, lon, prefs}` per card (coordinates from
+  ja.wikipedia + hand fixes, prefecture by point-in-polygon; regions/rivers list their prefectures),
+  outlines `assets/japan_map.json` = Natural Earth admin-1 (public domain), simplified to 0.015° and
+  ear-clip triangulated at build time (scratch scripts, not in the repo).
   **The user may ask for more names later**: append to names.json keeping the frequency order
   (check readings; notes one of male/female/unisex/surname).
 - **Ghost reviews** (Bunpro): a miss in a normal review leaves `CardState.ghost`; ghosts come

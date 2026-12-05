@@ -2666,6 +2666,10 @@ impl DazaiApp {
                 ui.add(egui::Image::new(&tex).fit_to_exact_size(size * scale).corner_radius(4.0))
                     .on_hover_text(format!("Portrait: Wikimedia Commons, {}", card.image.trim_start_matches("File:")));
             }
+            if let Some(spot) = &card.map {
+                ui.add_space(8.0);
+                japan_map_ui(ui, spot);
+            }
             if !card.description.is_empty() {
                 ui.add_space(6.0);
                 ui.scope(|ui| {
@@ -3275,7 +3279,7 @@ impl DazaiApp {
                     ui.separator();
                 }
                 ui.label(
-                    RichText::new("Dictionary: JMdict (EDRDG, CC BY-SA 4.0), offline · audio: JapanesePod101 · pitch: Kanjium · portraits: Wikimedia Commons")
+                    RichText::new("Dictionary: JMdict (EDRDG, CC BY-SA 4.0), offline · audio: JapanesePod101 · pitch: Kanjium · portraits: Wikimedia Commons · map: Natural Earth")
                         .small()
                         .color(MUTED.gamma_multiply(0.7)),
                 );
@@ -5342,6 +5346,48 @@ fn field<R>(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui) -> R
         ui.vertical(|ui| ui.horizontal_wrapped(|ui| add(ui)).inner).inner
     })
     .inner
+}
+
+/// A small map of Japan: prefecture outlines, the place's prefectures shaded amber and a dot
+/// where it is (places deck).
+fn japan_map_ui(ui: &mut egui::Ui, spot: &storage::MapSpot) {
+    // Equirectangular, squeezed by cos(36°) so Japan keeps its shape; Okinawa to the Kurils.
+    const LON0: f32 = 122.5;
+    const LON1: f32 = 149.0;
+    const LAT0: f32 = 24.0;
+    const LAT1: f32 = 46.0;
+    let k = 36f32.to_radians().cos();
+    let (wx, wy) = ((LON1 - LON0) * k, LAT1 - LAT0);
+    let size = egui::vec2(300.0, 300.0 * wy / wx);
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::hover());
+    let scale = (size.x / wx).min(size.y / wy);
+    let to = |lon: f32, lat: f32| egui::pos2(rect.left() + (lon - LON0) * k * scale, rect.top() + (LAT1 - lat) * scale);
+    let painter = ui.painter_at(rect);
+    let map = storage::japan_map();
+    let line = egui::Stroke::new(0.6_f32, MUTED.gamma_multiply(0.7));
+    let fill = AMBER.gamma_multiply(0.55);
+    for (name, pref) in map {
+        let shaded = spot.prefs.iter().any(|p| p == name);
+        for (ring, tris) in pref.rings.iter().zip(&pref.tris) {
+            let pts: Vec<egui::Pos2> = ring.chunks(2).map(|c| to(c[0], c[1])).collect();
+            if shaded {
+                let mut mesh = egui::Mesh::default();
+                for p in &pts {
+                    mesh.colored_vertex(*p, fill);
+                }
+                mesh.indices = tris.clone();
+                painter.add(egui::Shape::mesh(mesh));
+            }
+            painter.add(egui::Shape::closed_line(pts, line));
+        }
+    }
+    if let (Some(lat), Some(lon)) = (spot.lat, spot.lon) {
+        let p = to(lon, lat);
+        painter.circle(p, 4.5, RED, egui::Stroke::new(1.5_f32, TEXT));
+    }
+    if !spot.prefs.is_empty() {
+        resp.on_hover_text(spot.prefs.join("・"));
+    }
 }
 
 /// Hover card for a grammar point.
