@@ -3461,16 +3461,40 @@ impl DazaiApp {
         let mut next = false;
         let mut replay = space;
 
-        ui.add_space(40.0);
+        ui.add_space(16.0);
+        egui::ScrollArea::vertical().id_salt("pitch").auto_shrink([false, true]).max_height((ui.available_height() - 30.0).max(100.0)).show(ui, |ui| {
         ui.vertical_centered(|ui| {
+            // Play and Next on top, so they're never pushed off screen.
             let loading = matches!(self.audio.get(&key), Some(Remote::Loading));
-            if ui.add(egui::Button::new(RichText::new(if loading { "…" } else { "▶  Play again" }).size(18.0)).min_size(egui::vec2(160.0, 40.0))).clicked() {
-                replay = true;
+            let w = if q.picked.is_some() { 160.0 * 2.0 + 8.0 } else { 160.0 };
+            ui.allocate_ui_with_layout(egui::vec2(w, 40.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                if ui.add(egui::Button::new(RichText::new(if loading { "…" } else { "▶  Play again" }).size(18.0)).min_size(egui::vec2(160.0, 40.0))).clicked() {
+                    replay = true;
+                }
+                if q.picked.is_some() && ui.add(egui::Button::new(RichText::new("Next  ›").size(18.0)).min_size(egui::vec2(160.0, 40.0))).clicked() {
+                    next = true;
+                }
+            });
+            if q.picked.is_some() && enter {
+                next = true;
             }
             if !self.last_audio.is_empty() {
                 ui.label(RichText::new(&self.last_audio).small().color(MUTED));
             }
-            ui.add_space(24.0);
+            if let Some(p) = q.picked {
+                let right = q.accents.contains(&p);
+                let alike = !right && (p == 0 || p == n) && q.accents.iter().any(|&a| a == 0 || a == n);
+                let (msg, c) = if right {
+                    ("Right".to_string(), GREEN)
+                } else if alike {
+                    ("Counted as right: heiban and odaka sound the same said alone (the difference shows on a following particle).".to_string(), AMBER)
+                } else {
+                    (format!("It was {}", pitch::pattern_name(&q.reading, q.accents[0])), RED)
+                };
+                ui.add_space(6.0);
+                ui.add(egui::Label::new(RichText::new(msg).color(c)).wrap());
+            }
+            ui.add_space(16.0);
             for (k, &a) in q.options.iter().enumerate() {
                 let color = match q.picked {
                     None => SOFT,
@@ -3504,19 +3528,8 @@ impl DazaiApp {
                 r.on_hover_text(pitch::pattern_name(&q.reading, a));
                 ui.add_space(6.0);
             }
-            if let Some(p) = q.picked {
-                ui.add_space(16.0);
-                let right = q.accents.contains(&p);
-                let alike = !right && (p == 0 || p == n) && q.accents.iter().any(|&a| a == 0 || a == n);
-                let (msg, c) = if right {
-                    ("Right".to_string(), GREEN)
-                } else if alike {
-                    ("Counted as right: heiban and odaka sound the same said alone (the difference shows on a following particle).".to_string(), AMBER)
-                } else {
-                    (format!("It was {}", pitch::pattern_name(&q.reading, q.accents[0])), RED)
-                };
-                ui.add(egui::Label::new(RichText::new(msg).color(c)).wrap());
-                ui.add_space(8.0);
+            if q.picked.is_some() {
+                ui.add_space(12.0);
                 ui.label(RichText::new(&card.word).font(display_font(40.0)));
                 let est = q.reading.chars().count() as f32 * 26.0 + 30.0;
                 ui.horizontal(|ui| {
@@ -3526,13 +3539,10 @@ impl DazaiApp {
                     }
                 });
                 ui.label(RichText::new(&card.meaning).color(MUTED));
-                ui.add_space(12.0);
-                if ui.add(egui::Button::new("Next").min_size(egui::vec2(140.0, 36.0))).clicked() || enter {
-                    next = true;
-                }
             } else if let Some(k) = nums {
                 pick = q.options.get(k).copied();
             }
+        });
         });
 
         if replay {
