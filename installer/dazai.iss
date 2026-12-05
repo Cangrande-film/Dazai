@@ -10,7 +10,7 @@
 ; As a precaution, setup copies progress.json to progress.before-install.json first.
 
 #define AppName "Dazai"
-#define AppVersion "0.4.1"
+#define AppVersion "0.4.2"
 
 [Setup]
 AppId={{6B0E3D52-6F0B-4C3A-9C6E-DA2A1D0A7E11}

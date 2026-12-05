@@ -515,6 +515,8 @@ pub struct DazaiApp {
     related: HashMap<char, Remote<Vec<Entry>>>,
     audio: HashMap<String, Remote<Option<Vec<u8>>>>,
     play_when_ready: Option<String>,
+    /// What happened to the last recording played (shown in the Pitch tab).
+    last_audio: String,
     player: Player,
 
     browse: BrowseState,
@@ -592,6 +594,7 @@ impl DazaiApp {
             related: HashMap::new(),
             audio: HashMap::new(),
             play_when_ready: None,
+            last_audio: String::new(),
             player: Player::default(),
             browse: BrowseState::default(),
             add: AddForm::default(),
@@ -855,10 +858,16 @@ impl DazaiApp {
     fn play_bytes(&mut self, bytes: Vec<u8>) {
         let volume = self.data.settings.volume.min(100) as f32 / 100.0;
         if volume <= 0.0 {
+            self.last_audio = "not played: the volume is at 0".into();
             return; // silent
         }
-        if let Err(e) = self.player.play(bytes, volume) {
-            self.messages.push(format!("Audio: {e}"));
+        let len = bytes.len();
+        match self.player.play(bytes, volume) {
+            Ok(()) => self.last_audio = format!("played a {:.1} KB recording at {}%", len as f32 / 1024.0, (volume * 100.0) as u32),
+            Err(e) => {
+                self.last_audio = format!("couldn't play: {e}");
+                self.messages.push(format!("Audio: {e}"));
+            }
         }
     }
 
@@ -3457,6 +3466,9 @@ impl DazaiApp {
             let loading = matches!(self.audio.get(&key), Some(Remote::Loading));
             if ui.add(egui::Button::new(RichText::new(if loading { "…" } else { "▶  Play again" }).size(18.0)).min_size(egui::vec2(160.0, 40.0))).clicked() {
                 replay = true;
+            }
+            if !self.last_audio.is_empty() {
+                ui.label(RichText::new(&self.last_audio).small().color(MUTED));
             }
             ui.add_space(24.0);
             for (k, &a) in q.options.iter().enumerate() {
