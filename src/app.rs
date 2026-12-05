@@ -3493,8 +3493,27 @@ impl DazaiApp {
                 };
                 ui.add_space(6.0);
                 ui.add(egui::Label::new(RichText::new(msg).color(c)).wrap());
+                // The word: kanji, pitch, meaning and where it stands in your reviews.
+                ui.add_space(6.0);
+                let stage = srs::stage_of(&self.state(q.idx), &self.data.settings);
+                let g = stage_group(stage);
+                let est = q.reading.chars().count() as f32 * 24.0 * q.accents.len() as f32 + 30.0;
+                ui.label(RichText::new(&card.word).font(display_font(36.0)));
+                ui.horizontal(|ui| {
+                    ui.add_space(((ui.available_width() - est) / 2.0).max(0.0));
+                    for &a in &q.accents {
+                        pitch::show(ui, &q.reading, a, 24.0, SOFT);
+                        ui.add_space(10.0);
+                    }
+                });
+                ui.add(egui::Label::new(RichText::new(&card.meaning).size(18.0)).wrap());
+                ui.label(
+                    RichText::new(format!("stage {stage} · {}", srs::STAGE_GROUPS[g].0))
+                        .small()
+                        .color(STAGE_SHADES[g]),
+                );
             }
-            ui.add_space(16.0);
+            ui.add_space(12.0);
             for (k, &a) in q.options.iter().enumerate() {
                 let color = match q.picked {
                     None => SOFT,
@@ -3504,13 +3523,13 @@ impl DazaiApp {
                 };
                 // A row: number + the reading with its pitch line (high/low per kana).
                 let row = ui
-                    .allocate_ui_with_layout(egui::vec2(260.0, 64.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                    .allocate_ui_with_layout(egui::vec2(260.0, 56.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
                         egui::Frame::new()
                             .fill(ui.visuals().widgets.inactive.weak_bg_fill)
                             .corner_radius(4.0)
                             .inner_margin(egui::Margin::symmetric(16, 6))
                             .show(ui, |ui| {
-                                ui.set_min_size(egui::vec2(228.0, 52.0));
+                                ui.set_min_size(egui::vec2(228.0, 44.0));
                                 ui.label(RichText::new(format!("{}", k + 1)).size(22.0).color(MUTED));
                                 ui.add_space(18.0);
                                 pitch::show(ui, &q.reading, a, 26.0, color);
@@ -3529,16 +3548,6 @@ impl DazaiApp {
                 ui.add_space(6.0);
             }
             if q.picked.is_some() {
-                ui.add_space(12.0);
-                ui.label(RichText::new(&card.word).font(display_font(40.0)));
-                let est = q.reading.chars().count() as f32 * 26.0 + 30.0;
-                ui.horizontal(|ui| {
-                    ui.add_space(((ui.available_width() - est) / 2.0).max(0.0));
-                    for &a in &q.accents {
-                        pitch::show(ui, &q.reading, a, 26.0, SOFT);
-                    }
-                });
-                ui.label(RichText::new(&card.meaning).color(MUTED));
             } else if let Some(k) = nums {
                 pick = q.options.get(k).copied();
             }

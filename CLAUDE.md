@@ -99,7 +99,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   Enter next). "All words" offers every position; "Minimal pairs" only words whose reading has other
   accents in Kanjium (`by_reading`), offering just those. Heiban/odaka confusion counts as right
   (they sound the same in isolation). Words without a recording are skipped. Tally per pattern; no
-  scheduling.
+  scheduling. After answering, Play/Next, the verdict and the word (kanji, pitch, meaning, stage) sit
+  above the options, which scroll.
 - **English → Japanese**: `choose_reverse` asks a review the other way (meaning shown, type the
   word in kana or kanji) for `reverse_percent` (learning) / `drill_reverse_percent` (drilling),
   sliders on the Study page (default 30%), of words at `reverse_min_stage`
