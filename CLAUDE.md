@@ -95,7 +95,7 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 - **Conjugate tab**: drill like wkdonc.github.io/conjugation/drill.html, built only from passed
   words: given form → target form, typed in kanji or kana, no effect on scheduling.
 - **Pitch tab** (`pitch_ui`, like kotu.io's minimal-pairs test): a passed word's JapanesePod101
-  recording plays, you pick its accent from the kana with ꜜ at the drop (number keys, Space replays,
+  recording plays, you pick its accent from the reading drawn with each pitch line (number keys, Space replays,
   Enter next). "All words" offers every position; "Minimal pairs" only words whose reading has other
   accents in Kanjium (`by_reading`), offering just those. Heiban/odaka confusion counts as right
   (they sound the same in isolation). Words without a recording are skipped. Tally per pattern; no

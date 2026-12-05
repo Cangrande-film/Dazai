@@ -3395,7 +3395,7 @@ impl DazaiApp {
         });
         ui.label(
             RichText::new(
-                "Listen and pick the accent: ꜜ marks where the pitch drops, none = flat (heiban). Your passed words only; nothing is scheduled. \
+                "Listen and pick the pitch pattern: the line shows high and low per kana, and the short tail is a following particle (が). Your passed words only; nothing is scheduled. \
                  Number keys pick · Space replays · Enter next.",
             )
             .small()
@@ -3460,21 +3460,37 @@ impl DazaiApp {
             }
             ui.add_space(24.0);
             for (k, &a) in q.options.iter().enumerate() {
-                let morae = pitch::morae(&q.reading);
-                let label: String = morae.iter().enumerate().map(|(i, m)| if a as usize == i + 1 { format!("{m}ꜜ") } else { m.clone() }).collect();
                 let color = match q.picked {
                     None => SOFT,
                     Some(_) if q.accents.contains(&a) => GREEN,
                     Some(p) if p == a => RED,
                     Some(_) => MUTED,
                 };
-                let text = RichText::new(format!("{}   {label}", k + 1)).font(display_font(28.0)).color(color);
-                let r = ui.add(egui::Button::new(text).min_size(egui::vec2(260.0, 48.0)));
+                // A row: number + the reading with its pitch line (high/low per kana).
+                let row = ui
+                    .allocate_ui_with_layout(egui::vec2(260.0, 64.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        egui::Frame::new()
+                            .fill(ui.visuals().widgets.inactive.weak_bg_fill)
+                            .corner_radius(4.0)
+                            .inner_margin(egui::Margin::symmetric(16, 6))
+                            .show(ui, |ui| {
+                                ui.set_min_size(egui::vec2(228.0, 52.0));
+                                ui.label(RichText::new(format!("{}", k + 1)).size(22.0).color(MUTED));
+                                ui.add_space(18.0);
+                                pitch::show(ui, &q.reading, a, 26.0, color);
+                            })
+                            .response
+                    })
+                    .inner;
+                let r = ui.interact(row.rect, ui.id().with(("pitch-opt", k)), egui::Sense::click());
+                if r.hovered() && q.picked.is_none() {
+                    ui.painter().rect_stroke(row.rect, 4.0, egui::Stroke::new(1.0_f32, MUTED), egui::StrokeKind::Inside);
+                }
                 if r.clicked() && q.picked.is_none() {
                     pick = Some(a);
                 }
                 r.on_hover_text(pitch::pattern_name(&q.reading, a));
-                ui.add_space(4.0);
+                ui.add_space(6.0);
             }
             if let Some(p) = q.picked {
                 ui.add_space(16.0);
