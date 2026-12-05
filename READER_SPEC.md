@@ -1,4 +1,8 @@
-# Reader tab: plan (not started)
+# Reader tab: plan
+
+**Status (2026-12-05): built (v0.3.0).** Not done yet: furigana for unknown words, a "words on this page"
+side list, line-spacing control, ruby kept as furigana. NHK Easy needs JavaScript and a consent page, so
+it's paste-only.
 
 The user's idea (2026-12-04): turn Add › From text into a full **Reader** tab. Add › From text is
 already good for reading: words coloured red (new) / yellow (in deck), hover summaries, related

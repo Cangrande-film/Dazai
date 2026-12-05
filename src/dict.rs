@@ -18,7 +18,7 @@ const JPOD_MISSING_LEN: usize = 52_288;
 
 /// Uses Windows' own TLS stack (schannel) so certificates trusted by the OS, including
 /// those injected by antivirus HTTPS scanning, are accepted.
-fn agent() -> ureq::Agent {
+pub fn agent() -> ureq::Agent {
     let mut builder = ureq::AgentBuilder::new();
     if let Ok(tls) = native_tls::TlsConnector::new() {
         builder = builder.tls_connector(std::sync::Arc::new(tls));

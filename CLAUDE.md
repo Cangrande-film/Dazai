@@ -40,6 +40,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 | `src/dict.rs` | Data sources: `search`/`words_with_kanji` wrap jmdict.rs; network (blocking, worker threads): kanjiapi.dev, JapanesePod101 audio, Kanjium pitch data, Tatoeba sentences, frequency list; `generate_session` (frequency order, JMdict headwords only). |
 | `src/extract.rs` | Splits pasted text and example sentences into words: longest match (up to 12 chars) against every spelling and reading in the bundled JMdict (`jmdict::is_key`) plus a deinflection table; a trailing は/を glued on by a set phrase (今日は) is split off; also katakana words and reduplicated onomatopoeia. ~0.15 ms/sentence. |
 | `src/conjugate.rs` | Verb/adjective conjugation on (surface, reading) pairs: `classify` (from card notes POS), `conjugate(word, Form)` → accepted answers (canonical first). Forms: plain/polite × negative × past, て, progressive, desire, volitional, potential, imperative, passive, causative. Test `whole_known_deck` conjugates every known word. |
+| `src/reader.rs` | Reader tab data: fetch a page (`fetch`: syosetu / Aozora Bunko / NHK containers or a prose-line fallback, Shift_JIS/EUC-JP decoding, next-chapter link, page links for index pages), paste, EPUB (zip: container → opf → spine) / PDF (pdf-extract) / TXT; library in `%APPDATA%\Dazaieader` (`library.json` + `<id>.txt`, one paragraph per line, position = paragraph index); `paginate`. NHK Easy can't be fetched (JS + consent page): the app says to paste instead. |
+| `src/grammar.rs` | Grammar pattern spotting: ~85 N5–N2 points (name, level, meaning, form, example, regex); `find(text)` returns char ranges, longest match wins. Our own short explanations. |
 | `src/pitch.rs` | Draws readings with their pitch-accent line. |
 | `src/graph.rs` | Force-directed word graph (spatial-grid repulsion) used by the per-word graph overlay. |
 | `src/levels.rs` | JLPT word/kanji level table compiled in from `data/jlpt.json`. |
@@ -112,6 +114,11 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 - **Examples on the answer screen**: split into words once per card (`extract::tokenize_with`, ~0.3 ms/sentence, cached in `example_tokens`); words the user has studied are underlined with a hover summary and click-for-graph; the tested word is amber.
 - **Add › From text**: pasted text is shown with words in red (can add) or yellow (in deck);
   hover for a summary, click red to add, click yellow for its graph.
+- **Reader tab**: library (fetch URL, open EPUB/PDF/TXT or drop a file, paste), then pages sized to
+  the window (`reader_font` A−/A+, ←/→/PageUp/PageDown, page number box, "Next chapter ›" on
+  syosetu). Same word view as From text (`word_text_ui`, shared), plus grammar patterns in blue
+  with a hover card and a "Grammar:" chip row per page. Tokens/words/marks cached per page.
+- `DAZAI_DATA` env var overrides the data folder (testing a build without touching real progress).
 - **Networking** uses native-tls (schannel): rustls failed because antivirus HTTPS scanning
   re-signs certificates.
 

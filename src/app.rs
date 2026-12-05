@@ -8,6 +8,7 @@ use crate::graph::{self, Graph, GraphWord};
 use crate::pitch;
 use crate::srs::{self, CardState, CheckMode, Grade, Leniency, NewOrder, NewSource, Phase, Scheduler, Settings};
 use crate::storage::{self, Card, ReviewLog, SaveData};
+use crate::{grammar, reader};
 use chrono::{Duration as ChronoDuration, Local, TimeZone};
 use eframe::egui::{self, Color32, FontFamily, FontId, Key, RichText};
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -36,6 +37,7 @@ enum Screen {
     Study,
     Browse,
     Add,
+    Reader,
     Conjugate,
     Stats,
     Settings,
@@ -69,6 +71,8 @@ enum Msg {
     GenProgress(String),
     Generated(Result<Vec<Entry>, String>),
     TextMeaning(String, Result<Option<Entry>, String>),
+    /// A fetched page or opened file for the Reader; `true` = it's the next chapter of the open one.
+    Reader(Result<reader::Loaded, String>, bool),
 }
 
 /// Why the card on screen is being asked.
@@ -217,6 +221,23 @@ struct BrowseState {
     searched: String,
     results: Option<Remote<Vec<Entry>>>,
     status: Option<(bool, String)>,
+}
+
+/// The Reader tab: library, the open document and its current page.
+#[derive(Default)]
+struct ReaderState {
+    lib: Vec<reader::DocMeta>,
+    lib_loaded: bool,
+    /// Library index and paragraphs of the open document.
+    open: Option<(usize, Vec<String>)>,
+    url: String,
+    paste: String,
+    status: Option<(bool, String)>,
+    loading: bool,
+    /// Links from the last fetched page (for index pages like rankings or article lists).
+    links: Vec<(String, String)>,
+    /// (doc id, first paragraph, end paragraph) → tokens, words and grammar marks of that page.
+    page: Option<((String, usize, usize), Vec<Token>, Vec<Found>, Vec<grammar::Mark>)>,
 }
 
 #[derive(Default)]
@@ -471,6 +492,7 @@ pub struct DazaiApp {
 
     browse: BrowseState,
     add: AddForm,
+    reader: ReaderState,
     word_graph: Option<WordGraph>,
     /// The progress file exists but couldn't be read: never save over it.
     save_blocked: bool,
@@ -543,6 +565,7 @@ impl DazaiApp {
             player: Player::default(),
             browse: BrowseState::default(),
             add: AddForm::default(),
+            reader: ReaderState::default(),
             word_graph: None,
             save_blocked,
             summary_since: None,
@@ -731,6 +754,7 @@ impl DazaiApp {
                         Err(e) => Remote::Failed(e),
                     });
                 }
+                Msg::Reader(r, _next) => self.reader_loaded(r),
             }
         }
         if self.kanji_dirty && self.kanji_pending.is_empty() {
@@ -1800,6 +1824,7 @@ impl DazaiApp {
                         (Screen::Study, "Study"),
                         (Screen::Browse, "Browse"),
                         (Screen::Add, "Add"),
+                        (Screen::Reader, "Reader"),
                         (Screen::Conjugate, "Conjugate"),
                         (Screen::Stats, "Stats"),
                     ] {
@@ -3088,27 +3113,44 @@ impl DazaiApp {
 
         let tokens = self.add.tokens.clone();
         let found = self.add.found.clone();
+        self.word_text_ui(ui, &tokens, &found, 22.0, 10.0, &[], "text-words");
+    }
+
+    /// Text split into words: red = can add, yellow = in your decks (hover for a summary, click
+    /// to add / see the graph); characters of grammar patterns (`marks`) are blue with the
+    /// grammar point on hover. Used by Add › From text and the Reader.
+    #[allow(clippy::too_many_arguments)]
+    fn word_text_ui(&mut self, ui: &mut egui::Ui, tokens: &[Token], found: &[Found], size: f32, gap: f32, marks: &[grammar::Mark], salt: &str) {
         let show_pitch = self.data.settings.show_pitch;
         let mut add: Option<Entry> = None;
         let mut graph: Option<usize> = None;
         let mut pending: Option<String> = None;
-        let font = FontId::new(22.0, FontFamily::Proportional);
-        egui::ScrollArea::vertical().id_salt("text-words").auto_shrink([false, false]).show(ui, |ui| {
+        let in_deck: HashSet<String> = found.iter().filter(|f| self.in_deck(&f.word)).map(|f| f.word.clone()).collect();
+        let font = FontId::new(size, FontFamily::Proportional);
+        egui::ScrollArea::vertical().id_salt(salt).auto_shrink([false, false]).show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.spacing_mut().item_spacing = egui::vec2(0.0, 10.0);
-                for t in &tokens {
+                ui.spacing_mut().item_spacing = egui::vec2(0.0, gap);
+                let mut pos = 0usize;
+                for t in tokens {
                     let Some(base) = &t.base else {
                         // Plain text, one character at a time so lines wrap anywhere.
                         for c in t.text.chars() {
+                            let mark = marks.iter().find(|m| m.start <= pos && pos < m.end).copied();
+                            pos += 1;
                             if c == '\n' {
                                 ui.end_row();
+                            } else if let Some(m) = mark {
+                                // Part of a grammar pattern: blue, hover for the grammar point.
+                                let r = ui.label(RichText::new(c.to_string()).font(font.clone()).color(BLUE));
+                                grammar_hover(r, m.point);
                             } else {
                                 ui.label(RichText::new(c.to_string()).font(font.clone()).color(SOFT));
                             }
                         }
                         continue;
                     };
-                    let known = in_deck.contains(base);
+                    pos += t.text.chars().count();
+                    let known = in_deck.contains(base.as_str());
                     let entry = match self.add.meanings.get(base) {
                         Some(Remote::Ready(e)) => Some(e.clone()),
                         _ => None,
@@ -3222,13 +3264,314 @@ impl DazaiApp {
         }
     }
 
+    // ---------------------------------------------------------- reader
+
+    fn reader_ui(&mut self, ui: &mut egui::Ui) {
+        if !self.reader.lib_loaded {
+            self.reader.lib = reader::load_library();
+            self.reader.lib_loaded = true;
+        }
+        // Files dropped on the window open in the Reader.
+        let dropped: Vec<std::path::PathBuf> = ui.ctx().input(|i| i.raw.dropped_files.iter().filter_map(|f| f.path.clone()).collect());
+        for path in dropped {
+            self.reader_open_file(path);
+        }
+        if self.reader.open.is_some() {
+            self.reader_page_ui(ui);
+        } else {
+            self.reader_library_ui(ui);
+        }
+    }
+
+    fn reader_fetch(&mut self, url: String, next_chapter: bool) {
+        if url.trim().is_empty() {
+            return;
+        }
+        self.reader.loading = true;
+        self.reader.status = None;
+        self.spawn(move || Msg::Reader(reader::fetch(&url), next_chapter));
+    }
+
+    fn reader_open_file(&mut self, path: std::path::PathBuf) {
+        self.reader.loading = true;
+        self.reader.status = None;
+        self.spawn(move || Msg::Reader(reader::open_file(&path), false));
+    }
+
+    fn reader_loaded(&mut self, r: Result<reader::Loaded, String>) {
+        self.reader.loading = false;
+        match r {
+            Err(e) => self.reader.status = Some((false, e)),
+            Ok(l) => {
+                self.reader.links = l.links.clone();
+                let chars: usize = l.paras.iter().map(|p| p.chars().count()).sum();
+                if chars < 80 {
+                    self.reader.status = Some((
+                        false,
+                        if l.links.is_empty() {
+                            "No Japanese text found on that page.".into()
+                        } else {
+                            "That looks like an index page: pick a link below.".into()
+                        },
+                    ));
+                    self.reader.open = None;
+                    return;
+                }
+                let meta = reader::store(&l);
+                self.reader.lib.insert(0, meta);
+                reader::save_library(&self.reader.lib);
+                self.reader.open = Some((0, l.paras));
+                self.reader.page = None;
+            }
+        }
+    }
+
+    fn reader_library_ui(&mut self, ui: &mut egui::Ui) {
+        ui.add_space(8.0);
+        ui.heading("Reader");
+        ui.label(
+            RichText::new("Read anything with your words marked: red = new, yellow = in your decks, blue = a grammar pattern. Hover for details.")
+                .small()
+                .color(MUTED),
+        );
+        ui.add_space(8.0);
+        let mut fetch = false;
+        ui.horizontal(|ui| {
+            let r = ui.add(
+                egui::TextEdit::singleline(&mut self.reader.url)
+                    .desired_width((ui.available_width() - 90.0).max(200.0))
+                    .hint_text("https://ncode.syosetu.com/…  ·  https://news.web.nhk/news/easy/  ·  any article"),
+            );
+            if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+                fetch = true;
+            }
+            if ui.button("Fetch").clicked() {
+                fetch = true;
+            }
+        });
+        if fetch {
+            let url = self.reader.url.clone();
+            self.reader_fetch(url, false);
+        }
+        ui.horizontal(|ui| {
+            if ui.button("Open file…").clicked() {
+                if let Some(path) = rfd::FileDialog::new().add_filter("Books and text", &["epub", "pdf", "txt"]).pick_file() {
+                    self.reader_open_file(path);
+                }
+            }
+            ui.label(RichText::new("EPUB, PDF or TXT, or drop a file on the window").small().color(MUTED));
+        });
+        egui::CollapsingHeader::new("Paste text").show(ui, |ui| {
+            egui::ScrollArea::vertical().id_salt("reader-paste").max_height(140.0).show(ui, |ui| {
+                ui.add(egui::TextEdit::multiline(&mut self.reader.paste).desired_rows(4).desired_width(f32::INFINITY));
+            });
+            if ui.button("Read it").clicked() && !self.reader.paste.trim().is_empty() {
+                let l = reader::from_paste(&self.reader.paste);
+                self.reader.paste.clear();
+                self.reader_loaded(Ok(l));
+            }
+        });
+        if self.reader.loading {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(RichText::new("Loading…").color(MUTED));
+            });
+        }
+        let status = self.reader.status.clone();
+        Self::status_line(ui, &status);
+        ui.add_space(8.0);
+
+        egui::ScrollArea::vertical().id_salt("reader-lib").auto_shrink([false, false]).show(ui, |ui| {
+            // Links from an index page (a ranking, a table of contents, a news list).
+            let mut go: Option<String> = None;
+            if !self.reader.links.is_empty() {
+                ui.label(RichText::new(format!("Links on that page ({})", self.reader.links.len())).color(MUTED));
+                for (text, href) in self.reader.links.iter().take(150) {
+                    if ui
+                        .add(egui::Label::new(RichText::new(text).size(16.0).color(SOFT)).sense(egui::Sense::click()))
+                        .on_hover_text(href)
+                        .clicked()
+                    {
+                        go = Some(href.clone());
+                    }
+                }
+                ui.add_space(12.0);
+            }
+            if let Some(u) = go {
+                self.reader.url = u.clone();
+                self.reader_fetch(u, false);
+            }
+
+            ui.label(RichText::new(format!("Library ({})", self.reader.lib.len())).color(MUTED));
+            if self.reader.lib.is_empty() {
+                ui.label(RichText::new("Nothing yet: fetch a page, open a file or paste a text.").small().color(MUTED));
+            }
+            let mut open = None;
+            let mut delete = None;
+            for (i, d) in self.reader.lib.iter().enumerate() {
+                row(ui, |ui| {
+                    if ui
+                        .add(egui::Label::new(RichText::new(&d.title).size(17.0)).sense(egui::Sense::click()))
+                        .on_hover_text(if d.source.is_empty() { "pasted text" } else { d.source.as_str() })
+                        .clicked()
+                    {
+                        open = Some(i);
+                    }
+                    ui.label(RichText::new(format!("{} characters", d.chars)).small().color(MUTED));
+                    if ui.add(egui::Button::new(RichText::new("remove").small().color(MUTED)).frame(false)).clicked() {
+                        delete = Some(i);
+                    }
+                });
+            }
+            if let Some(i) = open {
+                let paras = reader::load_text(&self.reader.lib[i].id);
+                self.reader.open = Some((i, paras));
+                self.reader.page = None;
+            }
+            if let Some(i) = delete {
+                let d = self.reader.lib.remove(i);
+                reader::delete(&d.id);
+                reader::save_library(&self.reader.lib);
+            }
+        });
+    }
+
+    fn reader_page_ui(&mut self, ui: &mut egui::Ui) {
+        let Some((i, paras)) = self.reader.open.take() else { return };
+        let Some(meta) = self.reader.lib.get(i).cloned() else { return };
+        let size = self.data.settings.reader_font.clamp(14.0, 40.0);
+        let gap = (size * 0.6).round();
+
+        // Header: back, title, text size.
+        let mut back = false;
+        ui.horizontal(|ui| {
+            if ui.add(egui::Button::new(RichText::new("‹ Library").color(MUTED)).frame(false)).clicked() {
+                back = true;
+            }
+            ui.label(RichText::new(&meta.title).size(16.0));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let st = &mut self.data.settings;
+                if ui.add(egui::Button::new(RichText::new("A+").color(MUTED)).frame(false)).clicked() {
+                    st.reader_font = (st.reader_font + 2.0).min(40.0);
+                }
+                if ui.add(egui::Button::new(RichText::new("A−").color(MUTED)).frame(false)).clicked() {
+                    st.reader_font = (st.reader_font - 2.0).max(14.0);
+                }
+            });
+        });
+        let status = self.add.status.clone();
+        Self::status_line(ui, &status);
+
+        // Pages sized to the space left (above the bottom bar).
+        let avail = ui.available_size();
+        let text_h = (avail.y - 96.0).max(120.0);
+        let cols = ((avail.x - 30.0) / size) as usize;
+        let rows = (text_h / (size + gap)) as usize;
+        let starts = reader::paginate(&paras, cols, rows);
+        let mut page = starts.iter().rposition(|&s| s <= meta.pos).unwrap_or(0);
+        let pages = starts.len();
+        let focus_free = ui.ctx().memory(|m| m.focused().is_none());
+        if focus_free {
+            ui.input(|inp| {
+                if (inp.key_pressed(Key::ArrowRight) || inp.key_pressed(Key::PageDown)) && page + 1 < pages {
+                    page += 1;
+                }
+                if (inp.key_pressed(Key::ArrowLeft) || inp.key_pressed(Key::PageUp)) && page > 0 {
+                    page -= 1;
+                }
+            });
+        }
+        let (s0, e0) = (starts[page], starts.get(page + 1).copied().unwrap_or(paras.len()));
+
+        // Tokens, words and grammar of this page, computed once per page.
+        let key = (meta.id.clone(), s0, e0);
+        if self.reader.page.as_ref().is_none_or(|p| p.0 != key) {
+            let text = paras[s0..e0].iter().map(|p| format!("　{p}")).collect::<Vec<_>>().join("\n");
+            let tokens = extract::tokenize(&text);
+            let found = extract::words_of(&tokens);
+            let marks = grammar::find(&text);
+            self.fetch_meanings(found.iter().map(|f| f.word.clone()).collect());
+            self.reader.page = Some((key, tokens, found, marks));
+        }
+        let (tokens, found, marks) = match &self.reader.page {
+            Some((_, t, f, m)) => (t.clone(), f.clone(), m.clone()),
+            None => Default::default(),
+        };
+        ui.allocate_ui(egui::vec2(avail.x, text_h), |ui| {
+            ui.set_min_height(text_h);
+            self.word_text_ui(ui, &tokens, &found, size, gap, &marks, &format!("reader-{}-{s0}", meta.id));
+        });
+
+        // Grammar points on this page.
+        let mut seen: Vec<usize> = Vec::new();
+        for m in &marks {
+            if !seen.contains(&m.point) {
+                seen.push(m.point);
+            }
+        }
+        ui.horizontal_wrapped(|ui| {
+            if !seen.is_empty() {
+                ui.label(RichText::new("Grammar:").small().color(MUTED));
+            }
+            for p in seen {
+                let r = ui.label(RichText::new(grammar::points()[p].name).size(14.0).color(BLUE));
+                grammar_hover(r, p);
+                ui.add_space(8.0);
+            }
+        });
+
+        // Page bar.
+        ui.horizontal(|ui| {
+            if ui.add_enabled(page > 0, egui::Button::new("‹ Previous")).clicked() {
+                page -= 1;
+            }
+            let mut shown = page + 1;
+            ui.add(egui::DragValue::new(&mut shown).range(1..=pages));
+            page = shown.clamp(1, pages) - 1;
+            ui.label(RichText::new(format!("/ {pages}")).color(MUTED));
+            if ui.add_enabled(page + 1 < pages, egui::Button::new("Next ›")).clicked() {
+                page += 1;
+            }
+            if page + 1 == pages {
+                if let Some(next) = meta.next.clone() {
+                    if ui.button("Next chapter ›").on_hover_text(&next).clicked() {
+                        self.reader_fetch(next, true);
+                    }
+                }
+            }
+            if self.reader.loading {
+                ui.spinner();
+            }
+            ui.label(RichText::new("← → turn pages").small().color(MUTED));
+        });
+
+        // Remember the position.
+        let pos = starts[page];
+        if let Some(d) = self.reader.lib.get_mut(i) {
+            if d.pos != pos {
+                d.pos = pos;
+                reader::save_library(&self.reader.lib);
+            }
+        }
+        if back {
+            self.reader.page = None;
+            self.save(); // text size
+        } else if self.reader.open.is_none() {
+            // (a fetch may have opened something new meanwhile)
+            self.reader.open = Some((i, paras));
+        }
+    }
+
     /// Looks up the found words in the bundled dictionary, for meanings.
     fn fetch_text_meanings(&mut self) {
-        let words: Vec<String> = self
-            .add
-            .found
-            .iter()
-            .map(|f| f.word.clone())
+        let words: Vec<String> = self.add.found.iter().map(|f| f.word.clone()).collect();
+        self.fetch_meanings(words);
+    }
+
+    /// Looks up these words' meanings (on a worker thread), skipping ones already known.
+    fn fetch_meanings(&mut self, words: Vec<String>) {
+        let words: Vec<String> = words
+            .into_iter()
             // No cap: a whole short story has hundreds of words, and each lookup is a hash hit.
             .filter(|w| !self.add.meanings.contains_key(w) && !self.in_deck(w))
             .collect();
@@ -4362,6 +4705,7 @@ impl eframe::App for DazaiApp {
                     Screen::Study => self.study_ui(ui, enter, esc),
                     Screen::Browse => self.browse_ui(ui, enter),
                     Screen::Add => self.add_ui(ui),
+                    Screen::Reader => self.reader_ui(ui),
                     Screen::Stats => self.stats_ui(ui),
                     Screen::Conjugate => self.drill_ui(ui, enter, esc),
                     Screen::Settings => self.settings_ui(ui),
@@ -4475,6 +4819,21 @@ fn field<R>(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui) -> R
         ui.vertical(|ui| ui.horizontal_wrapped(|ui| add(ui)).inner).inner
     })
     .inner
+}
+
+/// Hover card for a grammar point.
+fn grammar_hover(r: egui::Response, point: usize) {
+    let p = &grammar::points()[point];
+    r.on_hover_ui(|ui| {
+        ui.set_max_width(320.0);
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(p.name).font(display_font(22.0)));
+            ui.label(RichText::new(p.level).small().color(BLUE));
+        });
+        ui.add(egui::Label::new(RichText::new(p.meaning).size(15.0)).wrap());
+        ui.label(RichText::new(p.form).small().color(MUTED));
+        ui.label(RichText::new(p.example).size(16.0).color(SOFT));
+    });
 }
 
 /// Thin full-width bar of how far the session is.

@@ -9,8 +9,10 @@ mod examples;
 mod extract;
 mod jmdict;
 mod levels;
+mod grammar;
 mod graph;
 mod pitch;
+mod reader;
 mod srs;
 mod storage;
 

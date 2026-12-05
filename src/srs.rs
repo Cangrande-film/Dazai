@@ -133,6 +133,8 @@ pub struct Settings {
     pub casual_count: u32,
     /// Words per leech practice (the most-missed first).
     pub leech_count: u32,
+    /// Reader text size.
+    pub reader_font: f32,
     /// Random study: which levels to draw from (N5, N4, N3, N2, N1, outside JLPT).
     pub casual_levels: [bool; 6],
     pub new_source: NewSource,
@@ -173,6 +175,7 @@ impl Default for Settings {
             gen_known: 7,
             casual_count: 20,
             leech_count: 10,
+            reader_font: 22.0,
             casual_levels: [true; 6],
             new_source: NewSource::None,
             casual_timed: false,

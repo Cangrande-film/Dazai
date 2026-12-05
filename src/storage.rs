@@ -71,8 +71,11 @@ pub struct SaveData {
     pub pending_log: Vec<ReviewLog>,
 }
 
-/// `%APPDATA%\Dazai` on Windows.
+/// `%APPDATA%\Dazai` on Windows (or `DAZAI_DATA`, for testing on a throwaway folder).
 pub fn data_dir() -> PathBuf {
+    if let Some(d) = std::env::var_os("DAZAI_DATA") {
+        return PathBuf::from(d);
+    }
     dirs::data_dir()
         .map(|d| d.join("Dazai"))
         .unwrap_or_else(|| PathBuf::from("."))
