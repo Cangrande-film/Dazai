@@ -89,8 +89,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   Own sessions (`Session::Srs.custom`, `scope()`/`in_scope()`), same stages but scheduled by day
   (`round_to_day` in `grade`: due → start of its study day, never before tomorrow); never in vocab
   counts, stats, drilling, leeches, graphs, word underlining; no English → Japanese; new custom
-  cards don't use the daily new-word count. Answer screen shows description + portrait instead of
-  sentences/kanji. Portraits: `assets/portraits.zip` (`<word>.jpg`, 300 px), credits in
+  cards don't use the daily new-word count. Answer screen shows description + portrait and the kanji block,
+  no example sentences. Portraits: `assets/portraits.zip` (`<word>.jpg`, 300 px), credits in
   `assets/PORTRAITS-CREDITS.txt`; 卑弥呼 and 世阿弥 have none.
   **The user may ask for more names later**: append to names.json keeping the frequency order
   (check readings; notes one of male/female/unisex/surname).

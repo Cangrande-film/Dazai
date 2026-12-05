@@ -2248,12 +2248,13 @@ impl DazaiApp {
                         ui.add_space(24.0);
                         self.revealed_ui(ui, idx, &typed, verdict, enter);
                     });
+                    // Custom cards (names, history, places) skip example sentences but keep the kanji.
                     if self.is_vocab(idx) {
                         ui.add_space(20.0);
                         self.sentences_ui(ui, idx);
-                        ui.add_space(20.0);
-                        self.kanji_section(ui, idx);
                     }
+                    ui.add_space(20.0);
+                    self.kanji_section(ui, idx);
                 });
             }
         }
