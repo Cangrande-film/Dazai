@@ -1663,7 +1663,8 @@ impl DazaiApp {
             self.summary_since = None;
             self.summary_end = None;
         }
-        if let Some(list) = again {
+        if let Some(mut list) = again {
+            self.shuffle(&mut list);
             let total = list.len();
             self.session_label = format!("Missed words · {total}");
             self.begin_session();

@@ -120,6 +120,11 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   the window (`reader_font` A−/A+, ←/→/PageUp/PageDown, page number box, "Next chapter ›" on
   syosetu). Same word view as From text (`word_text_ui`, shared), plus grammar patterns in blue
   with a hover card and a "Grammar:" chip row per page. Tokens/words/marks cached per page.
+- **The Claude desktop app is sandboxed (MSIX):** files the agent writes under `%APPDATA%\Dazai` go to
+  `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Dazai`, and from then on the
+  agent sees that stale private copy instead of the real file (a 2026-12-04 progress.json shadows the
+  real one). Don't trust the agent's view of the user's data files or write them; ask the user, or
+  use Settings › "Copy my data files to the clipboard".
 - `DAZAI_DATA` env var overrides the data folder (testing a build without touching real progress).
 - **Networking** uses native-tls (schannel): rustls failed because antivirus HTTPS scanning
   re-signs certificates.
