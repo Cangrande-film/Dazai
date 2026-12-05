@@ -135,6 +135,8 @@ pub struct Settings {
     pub leech_count: u32,
     /// Reader text size.
     pub reader_font: f32,
+    /// After a miss, type the answer out (with it shown) before continuing.
+    pub retype_misses: bool,
     /// Random study: which levels to draw from (N5, N4, N3, N2, N1, outside JLPT).
     pub casual_levels: [bool; 6],
     pub new_source: NewSource,
@@ -176,6 +178,7 @@ impl Default for Settings {
             casual_count: 20,
             leech_count: 10,
             reader_font: 22.0,
+            retype_misses: false,
             casual_levels: [true; 6],
             new_source: NewSource::None,
             casual_timed: false,

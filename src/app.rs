@@ -493,6 +493,8 @@ pub struct DazaiApp {
     browse: BrowseState,
     add: AddForm,
     reader: ReaderState,
+    /// What's typed in the "type it out" box after a miss (`settings.retype_misses`).
+    retype: String,
     word_graph: Option<WordGraph>,
     /// The progress file exists but couldn't be read: never save over it.
     save_blocked: bool,
@@ -566,6 +568,7 @@ impl DazaiApp {
             browse: BrowseState::default(),
             add: AddForm::default(),
             reader: ReaderState::default(),
+            retype: String::new(),
             word_graph: None,
             save_blocked,
             summary_since: None,
@@ -1296,6 +1299,7 @@ impl DazaiApp {
             }
             self.grade(idx, false);
         }
+        self.retype.clear();
         self.study = Study::Revealed { idx, typed, verdict };
         self.on_reveal(idx);
     }
@@ -1332,6 +1336,7 @@ impl DazaiApp {
         if verdict == Verdict::Wrong {
             self.grade(idx, false);
         }
+        self.retype.clear();
         self.study = Study::Revealed { idx, typed, verdict };
         self.on_reveal(idx);
     }
@@ -1513,6 +1518,7 @@ impl DazaiApp {
         let Study::Asking { idx, .. } = &self.study else { return };
         let idx = *idx;
         self.grade(idx, false);
+        self.retype.clear();
         self.study = Study::Revealed { idx, typed: String::new(), verdict: Verdict::Wrong };
         self.on_reveal(idx);
     }
@@ -2469,6 +2475,34 @@ impl DazaiApp {
         });
         let (space, k1, k2) = (space && !overlay, k1 && !overlay, k2 && !overlay);
         let casual = self.is_casual();
+
+        let timed = matches!(self.session, Some(Session::Casual { deadline: Some(_), .. }));
+        if verdict == Verdict::Wrong && self.data.settings.retype_misses && !timed {
+            // Type the answer out once, with it on screen, before moving on.
+            let reverse = self.directions.get(&idx).copied().unwrap_or(false) && card.word.chars().any(dict::is_kanji);
+            ui.add(
+                egui::TextEdit::singleline(&mut self.retype)
+                    .font(FontId::new(28.0, FontFamily::Proportional))
+                    .horizontal_align(egui::Align::Center)
+                    .desired_width(300.0)
+                    .hint_text(RichText::new(if reverse { "日本語" } else { "よみかた" }).color(MUTED.gamma_multiply(0.6)))
+                    .margin(egui::Margin::symmetric(8, 8)),
+            )
+            .request_focus();
+            let typed = check::normalize(&self.retype);
+            let right = card.readings.iter().any(|r| check::normalize(r) == typed)
+                || (!typed.is_empty() && typed == check::normalize(&card.word));
+            let msg = if reverse { "type the word out to continue · Enter" } else { "type the reading out to continue · Enter" };
+            if enter && right {
+                self.retype.clear();
+                self.study = Study::Pick;
+            } else if enter && !self.retype.is_empty() {
+                ui.label(RichText::new("not quite: copy it from above").small().color(AMBER));
+            } else {
+                ui.label(RichText::new(msg).small().color(MUTED));
+            }
+            return;
+        }
 
         if verdict == Verdict::Wrong {
             let cont = ui.add(egui::Button::new("Continue").min_size(egui::vec2(140.0, 36.0)));
@@ -4486,6 +4520,7 @@ impl DazaiApp {
             ui.checkbox(&mut d.settings.autoplay_audio, "Play native audio when the answer is shown");
             ui.checkbox(&mut d.settings.show_pitch, "Show pitch accent");
             ui.checkbox(&mut d.settings.show_sentences, "Show example sentences (Tatoeba)");
+            ui.checkbox(&mut d.settings.retype_misses, "After a miss, type the answer out (shown on screen) to continue");
             ui.add_space(16.0);
             ui.label(RichText::new("English → Japanese").color(MUTED));
             row(ui, |ui| {

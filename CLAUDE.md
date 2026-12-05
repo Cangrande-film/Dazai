@@ -108,6 +108,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 - **Answering**: Enter submits. The IME uses Enter to commit, so an Enter that ends a composition
   is ignored. Esc = "don't know" (reveals, counts as wrong); a 2+ kana composition wiped without a
   commit is also treated as Esc. Kana-only words have no typing step: reveal, then self-grade.
+- **Type it out** (`retype_misses`, Settings, off by default): after a miss the answer screen
+  asks you to type the shown reading (or the word) before continuing; Space doesn't skip it. Not in timed drilling.
 - **Answer screen**: reading with pitch and audio, meaning, Tatoeba examples, per-kanji block
   ("You've studied" with hover summaries, "More words" from Jisho with Add). Clicking the word
   opens its graph, with a Distance slider for how many shared-kanji steps to show.
