@@ -89,7 +89,8 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   10) and in Stats ("forgive" resets lapses).
   Redemption (`redeem_leech`): each first-try right answer (not a session retry; in casual
   sessions, the word's first answer that session) takes one off `lapses`; `CardState.leech` keeps
-  it a leech below the threshold until lapses reach 0.
+  it a leech below the threshold until lapses reach 0. Clearing one shows a green "Leech cleared!" banner for 4 s
+  (`leech_cleared`).
 - **Stats › JLPT**: per-level word bars coloured by stage group, kanji bars amber, a Total row,
   and an "Other" row counting known words outside the JLPT lists (`card_level == 5`).
 - **Conjugate tab**: drill like wkdonc.github.io/conjugation/drill.html, built only from passed

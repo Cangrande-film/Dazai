@@ -517,6 +517,8 @@ pub struct DazaiApp {
     play_when_ready: Option<String>,
     /// What happened to the last recording played (shown in the Pitch tab).
     last_audio: String,
+    /// A leech just paid off (word, when), shown for a few seconds.
+    leech_cleared: Option<(String, i64)>,
     player: Player,
 
     browse: BrowseState,
@@ -595,6 +597,7 @@ impl DazaiApp {
             audio: HashMap::new(),
             play_when_ready: None,
             last_audio: String::new(),
+            leech_cleared: None,
             player: Player::default(),
             browse: BrowseState::default(),
             add: AddForm::default(),
@@ -1403,6 +1406,9 @@ impl DazaiApp {
         let mut st = self.state(idx);
         st.lapses = st.lapses.saturating_sub(1);
         st.leech = st.lapses > 0;
+        if !st.leech {
+            self.leech_cleared = Some((self.cards[idx].word.clone(), Self::now()));
+        }
         self.data.states.insert(self.cards[idx].id.clone(), st);
     }
 
@@ -5034,6 +5040,16 @@ impl eframe::App for DazaiApp {
             .show(ctx, |ui| {
                 for m in &self.messages {
                     ui.label(RichText::new(m).small().color(AMBER));
+                }
+                if let Some((w, t)) = &self.leech_cleared {
+                    if Self::now() - t < 4 {
+                        ui.vertical_centered(|ui| {
+                            ui.label(RichText::new(format!("Leech cleared!  {w}")).size(20.0).color(GREEN));
+                        });
+                        ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+                    } else {
+                        self.leech_cleared = None;
+                    }
                 }
                 match self.screen {
                     Screen::Study => self.study_ui(ui, enter, esc),
