@@ -365,90 +365,9 @@ fn shares_gloss(a: &str, b: &str) -> bool {
     glosses(a).iter().any(|g| gb.contains(g))
 }
 
-/// Same main meaning: the first senses (up to the first ";") share a gloss. Used for honorific
-/// pairs, so 皿/お皿 ("plate") match but 釣り/お釣り (fishing / change) don't.
-fn same_main_meaning(a: &str, b: &str) -> bool {
-    let first = |m: &str| m.split(';').next().unwrap_or("").to_string();
-    shares_gloss(&first(a), &first(b))
-}
-
-/// The word without, or with, the polite prefix お/ご: 皿 → [お皿, ご皿], お皿 → [皿].
-fn honorific_variants(word: &str) -> Vec<String> {
-    match word.strip_prefix('お').or_else(|| word.strip_prefix('ご')) {
-        Some(rest) if !rest.is_empty() => vec![rest.to_string()],
-        _ => vec![format!("お{word}"), format!("ご{word}")],
-    }
-}
-
-/// Fuses cards that are the same word with and without お/ご (皿 / お皿) when they mean the same
-/// thing. The card with more progress stays (the plain one on a tie) and takes the other's
-/// reading as an accepted one, so either form is right.
-fn merge_honorifics(cards: &mut Vec<Card>, data: &storage::SaveData) {
-    let by_word: HashMap<String, usize> = cards.iter().enumerate().map(|(i, c)| (c.word.clone(), i)).collect();
-    let stage = |c: &Card| data.states.get(&c.id).map(|st| srs::stage_of(st, &data.settings)).unwrap_or(0);
-    let mut drop: HashSet<usize> = HashSet::new();
-    for b in 0..cards.len() {
-        let Some(plain) = cards[b].word.strip_prefix('お').or_else(|| cards[b].word.strip_prefix('ご')) else { continue };
-        let Some(&a) = by_word.get(plain) else { continue };
-        if a == b || drop.contains(&a) || drop.contains(&b) {
-            continue;
-        }
-        let (ra, rb) = (cards[a].readings[0].clone(), cards[b].readings[0].clone());
-        let prefix_ok = rb.strip_prefix('お').or_else(|| rb.strip_prefix('ご')) == Some(ra.as_str());
-        if !prefix_ok || !same_main_meaning(&cards[a].meaning, &cards[b].meaning) {
-            continue;
-        }
-        let (keep, gone) = if stage(&cards[b]) > stage(&cards[a]) { (b, a) } else { (a, b) };
-        let other_word = cards[gone].word.clone();
-        for r in cards[gone].readings.clone() {
-            if !cards[keep].readings.contains(&r) {
-                cards[keep].readings.push(r);
-            }
-        }
-        if !cards[keep].notes.contains(&other_word) {
-            let n = &mut cards[keep].notes;
-            *n = if n.is_empty() { format!("also {other_word}") } else { format!("{n} · also {other_word}") };
-        }
-        drop.insert(gone);
-    }
-    let mut i = 0;
-    cards.retain(|_| {
-        i += 1;
-        !drop.contains(&(i - 1))
-    });
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn honorific_pairs() {
-        assert!(same_main_meaning("plate; dish", "plate; dish; platter"));
-        assert!(!same_main_meaning("fishing; angling", "change (money); balance"));
-        assert!(!same_main_meaning("hand washing", "toilet; lavatory"));
-        assert_eq!(honorific_variants("お皿"), vec!["皿"]);
-        assert_eq!(honorific_variants("皿"), vec!["お皿", "ご皿"]);
-        let card = |w: &str, r: &str, m: &str| Card {
-            id: storage::card_id(w, r),
-            word: w.into(),
-            readings: vec![r.into()],
-            meaning: m.into(),
-            notes: String::new(),
-            known: true,
-            priority: false,
-        };
-        let mut cards = vec![
-            card("皿", "さら", "plate; dish"),
-            card("お皿", "おさら", "plate; dish"),
-            card("釣り", "つり", "fishing"),
-            card("お釣り", "おつり", "change (money)"),
-        ];
-        merge_honorifics(&mut cards, &storage::SaveData::default());
-        let words: Vec<&str> = cards.iter().map(|c| c.word.as_str()).collect();
-        assert_eq!(words, vec!["皿", "釣り", "お釣り"]);
-        assert_eq!(cards[0].readings, vec!["さら", "おさら"]);
-    }
 
     #[test]
     fn synonyms_share_a_gloss() {
@@ -645,7 +564,7 @@ pub struct DazaiApp {
 
 impl DazaiApp {
     pub fn new(ctx: &egui::Context) -> Self {
-        let (mut cards, mut messages) = storage::load_decks();
+        let (cards, mut messages) = storage::load_decks();
         if cards.is_empty() {
             messages.push(format!(
                 "No cards found. Put deck .json files in a \"decks\" folder here or in {}",
@@ -654,7 +573,6 @@ impl DazaiApp {
         }
         let (tx, rx) = channel();
         let (data, progress_error) = storage::load_progress();
-        merge_honorifics(&mut cards, &data);
         let save_blocked = progress_error.is_some();
         messages.extend(progress_error);
         let mut app = Self {
@@ -1382,12 +1300,6 @@ impl DazaiApp {
                 .iter()
                 .filter(|s| !needs_kanji || s.chars().any(dict::is_kanji))
                 .any(|s| check::normalize(s) == n);
-        // The same word with or without お/ご counts, when the meaning doesn't change.
-        let own_spelling = own_spelling
-            || honorific_variants(&typed).iter().any(|v| {
-                check::normalize(v) == check::normalize(&card.word)
-                    && crate::jmdict::lookup(&typed, None).is_some_and(|e| same_main_meaning(&e.meaning, &card.meaning))
-            });
         if !own_spelling && check::looks_like_romaji(&typed) {
             *hint = Some("That's romaji. Switch the keyboard to hiragana (Alt + `).".into());
             return;
@@ -5290,4 +5202,3 @@ fn row<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     let w = ui.available_width();
     ui.allocate_ui_with_layout(egui::vec2(w, 40.0), egui::Layout::left_to_right(egui::Align::Center), add).inner
 }
-
