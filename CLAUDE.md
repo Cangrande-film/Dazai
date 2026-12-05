@@ -109,6 +109,11 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   (`shares_gloss`) gets a "different word, try again" hint instead of a miss. Words with kanji must be
   answered with kanji (any kanji spelling from JMdict counts); the right reading typed in kana
   only gets a "now write it with kanji" hint, never a miss.
+- **Honorific pairs** (`merge_honorifics`, at startup): a card X and a card お/ごX whose readings differ
+  only by the prefix and whose first senses share a gloss (`same_main_meaning`) become one card: the
+  one with more progress stays (plain on a tie) and takes the other's reading ("also お金" in notes).
+  釣り/お釣り, 手洗い/お手洗い stay apart. In English → Japanese, X or お/ごX is accepted on the same
+  meaning test (`honorific_variants` + JMdict). Bundled decks: 金, 腹, 風呂, 酒, 願い.
 - **Session progress**: while asking, a thin bar and a percentage show how far the session is
   (`session_progress`: words finished / finished + still to do; a missed word stays "to do" until
   answered right; timed drilling shows elapsed time).
