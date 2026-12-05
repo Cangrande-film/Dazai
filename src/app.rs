@@ -39,6 +39,7 @@ enum Screen {
     Add,
     Reader,
     Conjugate,
+    Pitch,
     Stats,
     Settings,
 }
@@ -221,6 +222,32 @@ struct BrowseState {
     searched: String,
     results: Option<Remote<Vec<Entry>>>,
     status: Option<(bool, String)>,
+}
+
+/// One question of the pitch drill: hear a word, pick its accent.
+#[derive(Clone)]
+struct PitchQ {
+    idx: usize,
+    reading: String,
+    /// Kanjium accents of this word (any counts as right).
+    accents: Vec<u8>,
+    /// Accents offered as answers.
+    options: Vec<u8>,
+    picked: Option<u8>,
+}
+
+/// The Pitch tab (perception drill like kotu.io's minimal pairs), built from passed words.
+#[derive(Default)]
+struct PitchState {
+    /// Only words whose reading has other accents in Kanjium (橋/箸/端), answers limited to those.
+    pairs_only: bool,
+    queue: Vec<usize>,
+    q: Option<PitchQ>,
+    /// reading → every accent Kanjium has for it (any word), built once.
+    by_reading: Option<HashMap<String, Vec<u8>>>,
+    /// Right / asked per pattern: heiban, atamadaka, nakadaka, odaka.
+    tally: [(u32, u32); 4],
+    streak: u32,
 }
 
 /// The Reader tab: library, the open document and its current page.
@@ -493,6 +520,7 @@ pub struct DazaiApp {
     browse: BrowseState,
     add: AddForm,
     reader: ReaderState,
+    pitch: PitchState,
     /// What's typed in the "type it out" box after a miss (`settings.retype_misses`).
     retype: String,
     word_graph: Option<WordGraph>,
@@ -568,6 +596,7 @@ impl DazaiApp {
             browse: BrowseState::default(),
             add: AddForm::default(),
             reader: ReaderState::default(),
+            pitch: PitchState::default(),
             retype: String::new(),
             word_graph: None,
             save_blocked,
@@ -1833,6 +1862,7 @@ impl DazaiApp {
                         (Screen::Add, "Add"),
                         (Screen::Reader, "Reader"),
                         (Screen::Conjugate, "Conjugate"),
+                        (Screen::Pitch, "Pitch"),
                         (Screen::Stats, "Stats"),
                     ] {
                         let active = self.screen == screen;
@@ -3299,6 +3329,227 @@ impl DazaiApp {
         }
     }
 
+    // ---------------------------------------------------------- pitch drill
+
+    /// Next pitch question (skips words with no pitch data); `None` if nothing qualifies.
+    fn pitch_next(&mut self) -> Option<PitchQ> {
+        if self.pitch.by_reading.is_none() {
+            let Remote::Ready(db) = &self.pitch_db else { return None };
+            let mut m: HashMap<String, Vec<u8>> = HashMap::new();
+            for list in db.values() {
+                for (r, acc) in list {
+                    let v = m.entry(r.clone()).or_default();
+                    for &a in acc {
+                        if !v.contains(&a) {
+                            v.push(a);
+                        }
+                    }
+                }
+            }
+            self.pitch.by_reading = Some(m);
+        }
+        for _ in 0..2 {
+            while let Some(idx) = self.pitch.queue.pop() {
+                let card = &self.cards[idx];
+                let reading = card.readings[0].clone();
+                let n = pitch::morae(&reading).len();
+                if n < 2 {
+                    continue;
+                }
+                let Some(accents) = self.pitch_for(&card.word, &reading) else { continue };
+                let all = self.pitch.by_reading.as_ref().and_then(|m| m.get(&reading)).cloned().unwrap_or_default();
+                let mut options: Vec<u8> = if self.pitch.pairs_only {
+                    let mut o = all.clone();
+                    o.extend(accents.iter().copied());
+                    o
+                } else {
+                    (0..=n as u8).collect()
+                };
+                options.sort_unstable();
+                options.dedup();
+                if options.len() < 2 || (self.pitch.pairs_only && options.iter().all(|a| accents.contains(a))) {
+                    continue;
+                }
+                return Some(PitchQ { idx, reading, accents, options, picked: None });
+            }
+            // Refill with passed words in random order.
+            let mut pool = self.passed();
+            self.shuffle(&mut pool);
+            self.pitch.queue = pool;
+        }
+        None
+    }
+
+    fn pitch_ui(&mut self, ui: &mut egui::Ui, enter: bool) {
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            ui.heading("Pitch");
+            ui.add_space(16.0);
+            let mut pairs = self.pitch.pairs_only;
+            ui.radio_value(&mut pairs, false, "All words");
+            ui.radio_value(&mut pairs, true, "Minimal pairs");
+            if pairs != self.pitch.pairs_only {
+                self.pitch.pairs_only = pairs;
+                self.pitch.q = None;
+            }
+        });
+        ui.label(
+            RichText::new(
+                "Listen and pick the accent: ꜜ marks where the pitch drops, none = flat (heiban). Your passed words only; nothing is scheduled. \
+                 Number keys pick · Space replays · Enter next.",
+            )
+            .small()
+            .color(MUTED),
+        );
+        if !matches!(self.pitch_db, Remote::Ready(_)) {
+            ui.add_space(20.0);
+            ui.label(RichText::new("Loading pitch data…").color(MUTED));
+            return;
+        }
+        if self.data.settings.volume == 0 {
+            ui.label(RichText::new("The volume (top bar) is at 0: turn it up to hear the words.").color(AMBER));
+        }
+
+        // A new question plays its word; words without a recording are skipped.
+        if self.pitch.q.is_none() {
+            self.pitch.q = self.pitch_next();
+            if let Some(q) = &self.pitch.q {
+                let (w, r) = (self.cards[q.idx].word.clone(), q.reading.clone());
+                self.request_audio(&w, &r, true);
+            }
+        }
+        let Some(q) = self.pitch.q.clone() else {
+            ui.add_space(20.0);
+            ui.label(RichText::new("No passed words with pitch data yet.").color(MUTED));
+            return;
+        };
+        let card = self.cards[q.idx].clone();
+        let key = Self::audio_key(&card.word, &q.reading);
+        match self.audio.get(&key) {
+            Some(Remote::Ready(None)) => {
+                self.pitch.q = None; // no recording: next word
+                ui.ctx().request_repaint();
+                return;
+            }
+            Some(Remote::Failed(e)) => {
+                ui.add_space(20.0);
+                ui.label(RichText::new(format!("Couldn't get the recording ({e}). Audio needs the internet the first time.")).color(AMBER));
+                if ui.button("Try another word").clicked() {
+                    self.audio.remove(&key);
+                    self.pitch.q = None;
+                }
+                return;
+            }
+            _ => {}
+        }
+
+        let (space, nums) = ui.input(|i| {
+            let keys = [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9];
+            (i.key_pressed(Key::Space), keys.iter().position(|k| i.key_pressed(*k)))
+        });
+        let n = pitch::morae(&q.reading).len() as u8;
+        let mut pick: Option<u8> = None;
+        let mut next = false;
+        let mut replay = space;
+
+        ui.add_space(40.0);
+        ui.vertical_centered(|ui| {
+            let loading = matches!(self.audio.get(&key), Some(Remote::Loading));
+            if ui.add(egui::Button::new(RichText::new(if loading { "…" } else { "▶  Play again" }).size(18.0)).min_size(egui::vec2(160.0, 40.0))).clicked() {
+                replay = true;
+            }
+            ui.add_space(24.0);
+            for (k, &a) in q.options.iter().enumerate() {
+                let morae = pitch::morae(&q.reading);
+                let label: String = morae.iter().enumerate().map(|(i, m)| if a as usize == i + 1 { format!("{m}ꜜ") } else { m.clone() }).collect();
+                let color = match q.picked {
+                    None => SOFT,
+                    Some(_) if q.accents.contains(&a) => GREEN,
+                    Some(p) if p == a => RED,
+                    Some(_) => MUTED,
+                };
+                let text = RichText::new(format!("{}   {label}", k + 1)).font(display_font(28.0)).color(color);
+                let r = ui.add(egui::Button::new(text).min_size(egui::vec2(260.0, 48.0)));
+                if r.clicked() && q.picked.is_none() {
+                    pick = Some(a);
+                }
+                r.on_hover_text(pitch::pattern_name(&q.reading, a));
+                ui.add_space(4.0);
+            }
+            if let Some(p) = q.picked {
+                ui.add_space(16.0);
+                let right = q.accents.contains(&p);
+                let alike = !right && (p == 0 || p == n) && q.accents.iter().any(|&a| a == 0 || a == n);
+                let (msg, c) = if right {
+                    ("Right".to_string(), GREEN)
+                } else if alike {
+                    ("Counted as right: heiban and odaka sound the same said alone (the difference shows on a following particle).".to_string(), AMBER)
+                } else {
+                    (format!("It was {}", pitch::pattern_name(&q.reading, q.accents[0])), RED)
+                };
+                ui.add(egui::Label::new(RichText::new(msg).color(c)).wrap());
+                ui.add_space(8.0);
+                ui.label(RichText::new(&card.word).font(display_font(40.0)));
+                let est = q.reading.chars().count() as f32 * 26.0 + 30.0;
+                ui.horizontal(|ui| {
+                    ui.add_space(((ui.available_width() - est) / 2.0).max(0.0));
+                    for &a in &q.accents {
+                        pitch::show(ui, &q.reading, a, 26.0, SOFT);
+                    }
+                });
+                ui.label(RichText::new(&card.meaning).color(MUTED));
+                ui.add_space(12.0);
+                if ui.add(egui::Button::new("Next").min_size(egui::vec2(140.0, 36.0))).clicked() || enter {
+                    next = true;
+                }
+            } else if let Some(k) = nums {
+                pick = q.options.get(k).copied();
+            }
+        });
+
+        if replay {
+            self.request_audio(&card.word, &q.reading, true);
+        }
+        if let Some(p) = pick {
+            let right = q.accents.contains(&p) || ((p == 0 || p == n) && q.accents.iter().any(|&a| a == 0 || a == n));
+            let kind = match q.accents[0] {
+                0 => 0,
+                1 => 1,
+                a if a == n => 3,
+                _ => 2,
+            };
+            let t = &mut self.pitch.tally[kind];
+            t.1 += 1;
+            if right {
+                t.0 += 1;
+                self.pitch.streak += 1;
+            } else {
+                self.pitch.streak = 0;
+            }
+            if let Some(cur) = &mut self.pitch.q {
+                cur.picked = Some(p);
+            }
+        }
+        if next {
+            self.pitch.q = None;
+        }
+
+        // Score by pattern.
+        ui.add_space(24.0);
+        ui.horizontal(|ui| {
+            for (k, name) in ["heiban", "atamadaka", "nakadaka", "odaka"].iter().enumerate() {
+                let (r, t) = self.pitch.tally[k];
+                if t > 0 {
+                    ui.label(RichText::new(format!("{name} {r}/{t}")).small().color(MUTED));
+                    ui.add_space(12.0);
+                }
+            }
+            if self.pitch.streak > 1 {
+                ui.label(RichText::new(format!("streak {}", self.pitch.streak)).small().color(GREEN));
+            }
+        });
+    }
+
     // ---------------------------------------------------------- reader
 
     fn reader_ui(&mut self, ui: &mut egui::Ui) {
@@ -4744,6 +4995,7 @@ impl eframe::App for DazaiApp {
                     Screen::Reader => self.reader_ui(ui),
                     Screen::Stats => self.stats_ui(ui),
                     Screen::Conjugate => self.drill_ui(ui, enter, esc),
+                    Screen::Pitch => self.pitch_ui(ui, enter),
                     Screen::Settings => self.settings_ui(ui),
                 }
             });

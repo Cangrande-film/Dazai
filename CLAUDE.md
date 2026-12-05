@@ -31,7 +31,7 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
 | File | What it does |
 |---|---|
 | `src/main.rs` | Window setup, fonts (EB Garamond for Latin, Klee One for Japanese, Yu Gothic fallback; `KLEE_Y_OFFSET` aligns baselines), dark style. `max_passes = 1` is required: egui multipass replayed key input and one Enter answered many cards. |
-| `src/app.rs` | All UI and app state (big file). Screens: Study (session menu → asking → revealed), Browse, Add (single word / from text), Stats, Settings, plus the word-graph overlay window. |
+| `src/app.rs` | All UI and app state (big file). Screens: Study (session menu → asking → revealed), Browse, Add (single word / from text), Reader, Conjugate, Pitch, Stats, Settings, plus the word-graph overlay window. |
 | `src/srs.rs` | Settings and scheduling. Default is Bunpro-style: SRS stages with fixed hour intervals (`DEFAULT_STAGE_HOURS`: 4h…1y), due times rounded up to the hour (`ceil_hour`), +1 stage when right, -1 when wrong (-2 from stage 7). Anki-style SM-2 is the alternative (`Scheduler::Anki`). Cards from the Anki scheduler get a stage derived from their interval (`stage_of`). |
 | `src/check.rs` | Answer checking with a `Leniency` (srs.rs): `Exact`, `SoundAlike` (compares how readings sound, `sound`: voicing か/が, long vowels, っ, small kana ignored; any other sound difference is wrong) or `OneKana` (also one wrong/missing/extra kana, readings of 3+ kana). Settings: Strict (always exact) or Graduated (default; old "Relaxed" saves map to it): `Leniency::for_stage`: Beginner stages 0–3 OneKana, Adept/Seasoned 4–9 SoundAlike, Expert/Mastered 10+ Exact. A forgiven slip that is another JMdict word is wrong. |
 | `src/storage.rs` | Deck loading (bundled decks + `decks/` folders), card ids (`word|first reading`), progress file, user cards. |
@@ -94,6 +94,12 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   and an "Other" row counting known words outside the JLPT lists (`card_level == 5`).
 - **Conjugate tab**: drill like wkdonc.github.io/conjugation/drill.html, built only from passed
   words: given form → target form, typed in kanji or kana, no effect on scheduling.
+- **Pitch tab** (`pitch_ui`, like kotu.io's minimal-pairs test): a passed word's JapanesePod101
+  recording plays, you pick its accent from the kana with ꜜ at the drop (number keys, Space replays,
+  Enter next). "All words" offers every position; "Minimal pairs" only words whose reading has other
+  accents in Kanjium (`by_reading`), offering just those. Heiban/odaka confusion counts as right
+  (they sound the same in isolation). Words without a recording are skipped. Tally per pattern; no
+  scheduling.
 - **English → Japanese**: `choose_reverse` asks a review the other way (meaning shown, type the
   word in kana or kanji) for `reverse_percent` (learning) / `drill_reverse_percent` (drilling),
   sliders on the Study page (default 30%), of words at `reverse_min_stage`
