@@ -1,0 +1,1006 @@
+{
+  "name": "Historical figures",
+  "custom": true,
+  "cards": [
+    {
+      "word": "織田信長",
+      "readings": [
+        "おだのぶなが"
+      ],
+      "meaning": "Oda Nobunaga (1534–1582)",
+      "notes": "Sengoku · warlord",
+      "description": "The first of the three great unifiers of Japan, he broke the power of rival daimyō and militant Buddhist armies in central Japan. His use of firearms and bold tactics paved the way for Hideyoshi and Ieyasu. He was attacked and died at Honnō-ji in Kyoto in 1582.",
+      "image": "File:Odanobunaga.jpg"
+    },
+    {
+      "word": "豊臣秀吉",
+      "readings": [
+        "とよとみひでよし"
+      ],
+      "meaning": "Toyotomi Hideyoshi (1537–1598)",
+      "notes": "Sengoku · warlord",
+      "description": "A general born into a peasant family who rose to rule all of Japan after Nobunaga's death. He completed the unification, carried out nationwide land surveys, and launched two failed invasions of Korea. His death in 1598 left his young heir vulnerable to Ieyasu.",
+      "image": "File:Toyotomi Hideyoshi c1598 Kodai-ji Temple.png"
+    },
+    {
+      "word": "徳川家康",
+      "readings": [
+        "とくがわいえやす"
+      ],
+      "meaning": "Tokugawa Ieyasu (1543–1616)",
+      "notes": "Sengoku–Edo · shogun",
+      "description": "Founder of the Tokugawa shogunate, which governed Japan from 1603 to 1868. He won the decisive Battle of Sekigahara in 1600 and then built a long peace by strictly controlling the daimyō. He made Edo, today's Tokyo, the seat of national power.",
+      "image": "File:Tokugawa Ieyasu2.JPG"
+    },
+    {
+      "word": "紫式部",
+      "readings": [
+        "むらさきしきぶ"
+      ],
+      "meaning": "Murasaki Shikibu (c. 973–c. 1014/1031)",
+      "notes": "Heian · novelist",
+      "description": "Author of The Tale of Genji, often called the world's first novel, written at the Heian court in Kyoto. Her psychological portrait of courtly love shaped Japanese literature for centuries. Her diary also offers a rare personal view of court life.",
+      "image": "File:Murasaki-Shikibu-composing-Genji-Monogatari.png"
+    },
+    {
+      "word": "聖徳太子",
+      "readings": [
+        "しょうとくたいし"
+      ],
+      "meaning": "Prince Shōtoku (574–622)",
+      "notes": "Asuka · regent",
+      "description": "Regent for Empress Suiko who promoted Buddhism and tried to centralise government along Chinese lines. He is traditionally credited with the Seventeen-Article Constitution and with sending envoys to the Sui court. Many early temples are linked with his name.",
+      "image": "File:Shōtoku Taishi Shōmankyō Kōsan.jpg"
+    },
+    {
+      "word": "坂本龍馬",
+      "readings": [
+        "さかもとりょうま"
+      ],
+      "meaning": "Sakamoto Ryōma (1836–1867)",
+      "notes": "Bakumatsu · samurai",
+      "description": "A low-ranking samurai from Tosa who helped broker the alliance between Satsuma and Chōshū against the shogunate. He sketched a plan for a new national government under the emperor and was assassinated in Kyoto in 1867. He is now a popular symbol of reform and daring.",
+      "image": "File:Sakamoto Ryoma.jpg"
+    },
+    {
+      "word": "西郷隆盛",
+      "readings": [
+        "さいごうたかもり"
+      ],
+      "meaning": "Saigō Takamori (1828–1877)",
+      "notes": "Bakumatsu–Meiji · samurai",
+      "description": "The leading samurai figure of the Meiji Restoration, he helped overthrow the Tokugawa shogunate. He later turned against the new government's reforms and led the Satsuma Rebellion, dying in 1877. He is admired as an emblem of traditional samurai honour.",
+      "image": "File:Saigo Takamori (b).jpg"
+    },
+    {
+      "word": "葛飾北斎",
+      "readings": [
+        "かつしかほくさい"
+      ],
+      "meaning": "Katsushika Hokusai (1760–1849)",
+      "notes": "Edo · painter",
+      "description": "Painter and printmaker famous for The Great Wave off Kanagawa and the series Thirty-six Views of Mount Fuji. He lifted ukiyo-e to new heights and later influenced European artists, including the Impressionists. He kept changing his artist names throughout his long career.",
+      "image": "File:Hokusai as an old man.jpg"
+    },
+    {
+      "word": "松尾芭蕉",
+      "readings": [
+        "まつおばしょう"
+      ],
+      "meaning": "Matsuo Bashō (1644–1694)",
+      "notes": "Edo · poet",
+      "description": "The greatest master of haiku, who turned a playful verse form into serious art. His travel journal The Narrow Road to the Deep North is one of the most celebrated works of Japanese literature. His ideal of simplicity and close observation of nature still shapes Japanese poetry.",
+      "image": "File:Basho by Morikawa Kyoriku (1656-1715).jpg"
+    },
+    {
+      "word": "夏目漱石",
+      "readings": [
+        "なつめそうせき"
+      ],
+      "meaning": "Natsume Sōseki (1867–1916)",
+      "notes": "Meiji · novelist",
+      "description": "Novelist and scholar who taught English literature at Tokyo Imperial University before becoming a full-time writer. Works such as I Am a Cat and Kokoro explore modern individualism and the strains of Westernisation. He is one of the most widely read authors in modern Japan.",
+      "image": "File:Natsume Soseki photo.jpg"
+    },
+    {
+      "word": "福沢諭吉",
+      "readings": [
+        "ふくざわゆきち"
+      ],
+      "meaning": "Fukuzawa Yukichi (1835–1901)",
+      "notes": "Meiji · educator",
+      "description": "Writer and educator who introduced Western ideas to Japan through translations and essays. He founded Keiō University and argued that individuals must be independent and learn for themselves. His writings helped shape the public debate on modernisation.",
+      "image": "File:Fukuzawa Yukichi 1891 (cropped).jpg"
+    },
+    {
+      "word": "宮本武蔵",
+      "readings": [
+        "みやもとむさし"
+      ],
+      "meaning": "Miyamoto Musashi (c. 1584–1645)",
+      "notes": "Edo · swordsman",
+      "description": "Legendary swordsman and author of The Book of Five Rings, a treatise on strategy and swordsmanship. He is said to have fought dozens of duels, including the famous one on Ganryū Island. His life has inspired countless novels, films and manga.",
+      "image": "File:Portrait of Miyamoto Musashi (detail).webp"
+    },
+    {
+      "word": "源義経",
+      "readings": [
+        "みなもとのよしつね"
+      ],
+      "meaning": "Minamoto no Yoshitsune (1159–1189)",
+      "notes": "Heian–Kamakura · general",
+      "description": "The younger half-brother of Minamoto no Yoritomo, he won key battles against the Taira in the Genpei War, including the naval victory at Dan-no-ura. He later fell out with his brother and was hunted down and killed in 1189. His tragic story became a favourite of drama and legend.",
+      "image": "File:Minamoto no Yoshitsune.jpg"
+    },
+    {
+      "word": "平清盛",
+      "readings": [
+        "たいらのきよもり"
+      ],
+      "meaning": "Taira no Kiyomori (1118–1181)",
+      "notes": "Heian · warlord",
+      "description": "Head of the Taira clan who became the first samurai to dominate the court, serving as chancellor and controlling government from Kyoto. His rise and fall form the backbone of The Tale of the Heike. He died in 1181, as the Genpei War was turning against his family.",
+      "image": "File:Taira no Kiyomori,TenshiSekkanMiei.jpg"
+    },
+    {
+      "word": "源頼朝",
+      "readings": [
+        "みなもとのよりとも"
+      ],
+      "meaning": "Minamoto no Yoritomo (1147–1199)",
+      "notes": "Kamakura · shogun",
+      "description": "Founder of the Kamakura shogunate, which established warrior rule separate from the imperial court in Kyoto. After defeating the Taira he set up his government in Kamakura and became Japan's first lasting military ruler. He shaped the system of samurai power that lasted for centuries.",
+      "image": "File:Minamoto no Yoritomo.jpg"
+    },
+    {
+      "word": "卑弥呼",
+      "readings": [
+        "ひみこ"
+      ],
+      "meaning": "Himiko (c. 170–c. 248)",
+      "notes": "Yayoi · queen",
+      "description": "According to Chinese records, she was a queen who led a federation of states called Wa in the third century. She used shamanic ritual and sent diplomatic missions to the Wei court. Her real identity and the location of her kingdom are still debated by historians.",
+      "image": ""
+    },
+    {
+      "word": "芥川龍之介",
+      "readings": [
+        "あくたがわりゅうのすけ"
+      ],
+      "meaning": "Akutagawa Ryūnosuke (1892–1927)",
+      "notes": "Taishō · writer",
+      "description": "Short-story writer celebrated for works like Rashōmon and In a Grove, which reshape classical sources with modern psychological insight. He was one of the leading writers of the Taishō period. He died at 35, and the Akutagawa Prize was named after him.",
+      "image": "File:Akutagawa portrait Akutagawa Sakuhinshu 6.jpg"
+    },
+    {
+      "word": "太宰治",
+      "readings": [
+        "だざいおさむ"
+      ],
+      "meaning": "Dazai Osamu (1909–1948)",
+      "notes": "Shōwa · writer",
+      "description": "Novelist known for The Setting Sun and No Longer Human, which portray alienation and despair in postwar Japan. He was a central figure of the decadent literary movement. He died by suicide in 1948 at the age of 38.",
+      "image": "File:Osamu Dazai.jpg"
+    },
+    {
+      "word": "手塚治虫",
+      "readings": [
+        "てづかおさむ"
+      ],
+      "meaning": "Tezuka Osamu (1928–1989)",
+      "notes": "Shōwa · manga artist",
+      "description": "Pioneer of modern manga, creator of Astro Boy and Black Jack, and often called the god of manga. He brought cinematic techniques and long, serialised storytelling to comics. His work shaped generations of artists in Japan and abroad.",
+      "image": "File:Osamu Tezuka 1951 Scan10008-2.JPG"
+    },
+    {
+      "word": "黒澤明",
+      "readings": [
+        "くろさわあきら"
+      ],
+      "meaning": "Kurosawa Akira (1910–1998)",
+      "notes": "Shōwa · film director",
+      "description": "Film director whose works include Rashōmon, Seven Samurai and Ran. His films introduced Japanese cinema to audiences worldwide and influenced directors in Hollywood and Europe. He is among the most celebrated filmmakers in history.",
+      "image": "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg"
+    },
+    {
+      "word": "湯川秀樹",
+      "readings": [
+        "ゆかわひでき"
+      ],
+      "meaning": "Yukawa Hideki (1907–1981)",
+      "notes": "Shōwa · physicist",
+      "description": "Theoretical physicist who in the mid-1930s predicted the meson, a particle that helps hold atomic nuclei together. In 1949 he became the first Japanese Nobel laureate, in Physics. His success gave postwar Japan a new confidence in science.",
+      "image": "File:Yukawa.jpg"
+    },
+    {
+      "word": "野口英世",
+      "readings": [
+        "のぐちひでよ"
+      ],
+      "meaning": "Noguchi Hideyo (1876–1928)",
+      "notes": "Meiji–Taishō · bacteriologist",
+      "description": "Bacteriologist who made important discoveries about syphilis, rabies and yellow fever, and worked for many years in the United States. Born into poverty in Fukushima, he rose through self-study and the help of patrons. He died of yellow fever in Accra, Ghana, in 1928.",
+      "image": "File:Noguchi Hideyo.jpg"
+    },
+    {
+      "word": "武田信玄",
+      "readings": [
+        "たけだしんげん"
+      ],
+      "meaning": "Takeda Shingen (1521–1573)",
+      "notes": "Sengoku · warlord",
+      "description": "Daimyō of Kai province and one of the most formidable warlords of the Sengoku period. He is famous for his long rivalry with Uesugi Kenshin at Kawanakajima and for his strong cavalry. He is also remembered for his law codes and flood-control works.",
+      "image": "File:Takeda Harunobu.jpg"
+    },
+    {
+      "word": "上杉謙信",
+      "readings": [
+        "うえすぎけんしん"
+      ],
+      "meaning": "Uesugi Kenshin (1530–1578)",
+      "notes": "Sengoku · warlord",
+      "description": "Daimyō of Echigo who fought Takeda Shingen for many years, most famously at Kawanakajima. He was a devout Buddhist and admired for his military discipline and chivalry. His campaigns made him one of the great commanders of his age.",
+      "image": "File:Uesugi Kenshin Portrait from Uesugi Shrine.png"
+    },
+    {
+      "word": "伊達政宗",
+      "readings": [
+        "だてまさむね"
+      ],
+      "meaning": "Date Masamune (1567–1636)",
+      "notes": "Sengoku–Edo · daimyō",
+      "description": "Daimyō of Sendai, known as the One-Eyed Dragon, who founded the city of Sendai. He sided with Ieyasu at Sekigahara and kept his domain under the new order. In 1613 he sent an embassy, the Keichō mission, to Europe.",
+      "image": "File:Portrait of DATE Masamune.jpg"
+    },
+    {
+      "word": "千利休",
+      "readings": [
+        "せんのりきゅう"
+      ],
+      "meaning": "Sen no Rikyū (1522–1591)",
+      "notes": "Sengoku · tea master",
+      "description": "Master of the tea ceremony who defined wabi-cha, a simple and austere style of tea. He served Oda Nobunaga and Toyotomi Hideyoshi, but fell out with Hideyoshi and was ordered to commit suicide in 1591. His aesthetic still underlies the Japanese tea ceremony.",
+      "image": "File:Sen no Rikyu JPN (cropped).jpg"
+    },
+    {
+      "word": "清少納言",
+      "readings": [
+        "せいしょうなごん"
+      ],
+      "meaning": "Sei Shōnagon (c. 966–c. 1025)",
+      "notes": "Heian · court lady",
+      "description": "Court lady and author of The Pillow Book, a collection of lists, observations and anecdotes about life at the Heian court. Her witty and sharp writing gives a vivid picture of aristocratic culture. It is a classic of Japanese prose.",
+      "image": "File:Hyakuninisshu 062.jpg"
+    },
+    {
+      "word": "藤原道長",
+      "readings": [
+        "ふじわらのみちなが"
+      ],
+      "meaning": "Fujiwara no Michinaga (966–1027)",
+      "notes": "Heian · regent",
+      "description": "The most powerful man of the Heian court, who ran the government by marrying his daughters to emperors. The Fujiwara family reached the height of its power in his time. His diary is an important source for the history of the period.",
+      "image": "File:Fujiwara no Michinaga 2.jpg"
+    },
+    {
+      "word": "菅原道真",
+      "readings": [
+        "すがわらのみちざね"
+      ],
+      "meaning": "Sugawara no Michizane (845–903)",
+      "notes": "Heian · scholar",
+      "description": "Scholar and poet who rose to high office under Emperor Uda but was exiled to Dazaifu in 901 after rivals turned the court against him. He is now worshipped as Tenjin, the god of learning. Students still pray at Tenmangū shrines before exams.",
+      "image": "File:束帯天神像.png"
+    },
+    {
+      "word": "空海",
+      "readings": [
+        "くうかい"
+      ],
+      "meaning": "Kūkai (774–835)",
+      "notes": "Heian · monk",
+      "description": "Monk who founded the Shingon school of Esoteric Buddhism after studying in Tang China. He established the monastic centre of Mount Kōya and was also a renowned calligrapher and poet. He is still honoured as Kōbō Daishi.",
+      "image": "File:Eight Patriarchs of the Shingon Sect of Buddhism Kukai Cropped.jpg"
+    },
+    {
+      "word": "最澄",
+      "readings": [
+        "さいちょう"
+      ],
+      "meaning": "Saichō (767–822)",
+      "notes": "Heian · monk",
+      "description": "Monk who founded the Tendai school of Buddhism on Mount Hiei near Kyoto. He studied in China and brought back new teachings, turning his temple into a major centre of learning. He was posthumously honoured as Dengyō Daishi.",
+      "image": "File:最澄像 一乗寺蔵 平安時代.jpg"
+    },
+    {
+      "word": "足利尊氏",
+      "readings": [
+        "あしかがたかうじ"
+      ],
+      "meaning": "Ashikaga Takauji (1305–1358)",
+      "notes": "Kamakura–Muromachi · shogun",
+      "description": "Founder of the Ashikaga shogunate, which ruled Japan from Kyoto. He first supported Emperor Go-Daigo's restoration, then turned against him, and the court split into Northern and Southern Courts. He is a central figure of the early Muromachi period.",
+      "image": "File:Ashikaga Takauji Jōdo-ji.jpg"
+    },
+    {
+      "word": "足利義満",
+      "readings": [
+        "あしかがよしみつ"
+      ],
+      "meaning": "Ashikaga Yoshimitsu (1358–1408)",
+      "notes": "Muromachi · shogun",
+      "description": "Third Ashikaga shogun, who reunited the Northern and Southern Courts in 1392. He built the Golden Pavilion, Kinkaku-ji, and pursued trade with Ming China. He raised shogunal power to its height.",
+      "image": "File:Yoshimitsu Ashikaga cropped.jpg"
+    },
+    {
+      "word": "世阿弥",
+      "readings": [
+        "ぜあみ"
+      ],
+      "meaning": "Zeami (c. 1363–1443)",
+      "notes": "Muromachi · playwright",
+      "description": "Actor and playwright who perfected Noh theatre and wrote treatises on performance such as the Fūshikaden. He turned Noh into an elegant art favoured by the shogun. His theories on acting are still studied today.",
+      "image": ""
+    },
+    {
+      "word": "雪舟",
+      "readings": [
+        "せっしゅう"
+      ],
+      "meaning": "Sesshū Tōyō (1420–1506)",
+      "notes": "Muromachi · painter",
+      "description": "Zen monk and painter, regarded as the greatest ink painter of the Muromachi period. He studied in Ming China and developed a bold, structural style. His landscapes are treasured as national heritage.",
+      "image": "File:Portrait of Sesshu.jpg"
+    },
+    {
+      "word": "北条時宗",
+      "readings": [
+        "ほうじょうときむね"
+      ],
+      "meaning": "Hōjō Tokimune (1251–1284)",
+      "notes": "Kamakura · regent",
+      "description": "Regent of the Kamakura shogunate who led Japan's defence against the Mongol invasions of 1274 and 1281. He refused Kublai Khan's demands for submission and organised the samurai to resist. Storms that destroyed the Mongol fleets were later called kamikaze, or divine wind.",
+      "image": "File:Hōjō Tokimune.jpg"
+    },
+    {
+      "word": "北条政子",
+      "readings": [
+        "ほうじょうまさこ"
+      ],
+      "meaning": "Hōjō Masako (1157–1225)",
+      "notes": "Kamakura · shogun's widow",
+      "description": "Wife of Minamoto no Yoritomo and mother of the second shogun. After her husband's death she became a powerful political figure in the Kamakura shogunate. She is known as the Nun Shogun for her role in shaping its policies.",
+      "image": "File:Hojo Masako.jpg"
+    },
+    {
+      "word": "日蓮",
+      "readings": [
+        "にちれん"
+      ],
+      "meaning": "Nichiren (1222–1282)",
+      "notes": "Kamakura · monk",
+      "description": "Buddhist monk who founded the Nichiren school, centred on the Lotus Sutra. He preached in turbulent times and was exiled for his harsh criticism of rival sects. His followers remain active in Japan and around the world.",
+      "image": "File:Nichiren Daishonin Hakii Portrait.jpg"
+    },
+    {
+      "word": "道元",
+      "readings": [
+        "どうげん"
+      ],
+      "meaning": "Dōgen (1200–1253)",
+      "notes": "Kamakura · Zen monk",
+      "description": "Zen master who founded the Sōtō school in Japan after studying in China. He taught that seated meditation, zazen, is itself enlightenment. His major work, the Shōbōgenzō, is a landmark of Japanese religious thought.",
+      "image": "File:Soto-Zen-Master-Dogen-Zenji-Portrait.png"
+    },
+    {
+      "word": "親鸞",
+      "readings": [
+        "しんらん"
+      ],
+      "meaning": "Shinran (1173–1263)",
+      "notes": "Kamakura · monk",
+      "description": "Monk who founded the Jōdo Shinshū, the True Pure Land school. He taught that faith in Amida Buddha alone brings rebirth in the Pure Land, opening salvation to ordinary people. The school became one of the largest Buddhist groups in Japan.",
+      "image": "File:Shinran (Nara National Museum).jpg"
+    },
+    {
+      "word": "吉田兼好",
+      "readings": [
+        "よしだけんこう"
+      ],
+      "meaning": "Yoshida Kenkō (c. 1283–c. 1352)",
+      "notes": "Kamakura · essayist",
+      "description": "Former courtier turned Buddhist monk whose book Essays in Idleness (Tsurezuregusa) is a classic of Japanese literature. Its short reflections on impermanence, nature and human nature are still widely read. The book is a key text of the Japanese aesthetic of transience.",
+      "image": "File:Yoshida Kenko.jpg"
+    },
+    {
+      "word": "鴨長明",
+      "readings": [
+        "かものちょうめい"
+      ],
+      "meaning": "Kamo no Chōmei (1155–1216)",
+      "notes": "Heian–Kamakura · essayist",
+      "description": "Poet and author of An Account of My Hut (Hōjōki), a short essay on the impermanence of life after fires, famines and earthquakes in Kyoto. He lived as a hermit in a small hut outside the city. His work is central to Japanese ideas of transience.",
+      "image": "File:Kamo no Chomei.jpg"
+    },
+    {
+      "word": "西行",
+      "readings": [
+        "さいぎょう"
+      ],
+      "meaning": "Saigyō (1118–1190)",
+      "notes": "Heian · poet",
+      "description": "Poet and monk who left his life as a warrior at about 23 to wander as a hermit. His waka on nature, travel and faith are among the most admired in the imperial anthologies. The poet Bashō later followed in his footsteps.",
+      "image": "File:Hyakuninisshu 086.jpg"
+    },
+    {
+      "word": "小野小町",
+      "readings": [
+        "おののこまち"
+      ],
+      "meaning": "Ono no Komachi (c. 825–900)",
+      "notes": "Heian · poet",
+      "description": "Poet of the early Heian court and the only woman among the Six Immortal Poets of waka. Her poems on love, beauty and the passing of time are still remembered. Her legendary life inspired many later works and Noh plays.",
+      "image": "File:Suzuki Harunobu - The Poetess Ono no Komachi - 1925.2046 - Art Institute of Chicago.jpg"
+    },
+    {
+      "word": "紀貫之",
+      "readings": [
+        "きのつらゆき"
+      ],
+      "meaning": "Ki no Tsurayuki (c. 872–945)",
+      "notes": "Heian · poet",
+      "description": "Poet who compiled the Kokinshū, the first imperial anthology of waka. He also wrote the Tosa Diary, one of the earliest diaries in kana. His prose preface to the anthology is a key text of Japanese poetics.",
+      "image": "File:Ki no Tsurayuki.jpg"
+    },
+    {
+      "word": "後醍醐天皇",
+      "readings": [
+        "ごだいごてんのう"
+      ],
+      "meaning": "Emperor Go-Daigo (1288–1339)",
+      "notes": "Kamakura–Nanboku-chō · emperor",
+      "description": "Emperor who tried to restore direct imperial rule in the 1330s in the Kenmu Restoration. His reforms failed, and his conflict with Ashikaga Takauji split the court into Northern and Southern Courts. He is a central figure of the Nanboku-chō period.",
+      "image": "File:Emperor Godaigo (cropped).jpg"
+    },
+    {
+      "word": "楠木正成",
+      "readings": [
+        "くすのきまさしげ"
+      ],
+      "meaning": "Kusunoki Masashige (c. 1294–1336)",
+      "notes": "Kamakura · samurai",
+      "description": "Samurai who supported Emperor Go-Daigo and fought the Ashikaga in the wars of the 1330s. He died at the Battle of Minatogawa in 1336. Later centuries celebrated him as the ideal of loyalty and devotion.",
+      "image": "File:Kusunoki Masashige.JPG"
+    },
+    {
+      "word": "一休宗純",
+      "readings": [
+        "いっきゅうそうじゅん"
+      ],
+      "meaning": "Ikkyū Sōjun (1394–1481)",
+      "notes": "Muromachi · Zen monk",
+      "description": "Zen monk famous for his unconventional behaviour and witty poems. He criticised corruption in the Buddhist establishment and wrote frankly about desire and mortality. He later helped restore the temple Daitoku-ji in Kyoto.",
+      "image": "File:Portrait of Ikkyū by Bokusai.jpg"
+    },
+    {
+      "word": "藤原定家",
+      "readings": [
+        "ふじわらのていか"
+      ],
+      "meaning": "Fujiwara no Teika (1162–1241)",
+      "notes": "Kamakura · poet",
+      "description": "Poet and critic who compiled the Shin Kokinshū and an influential edition of the Hyakunin Isshu, a collection of one hundred poems by one hundred poets. His ideal of refined, subtle poetry shaped later waka. His critical writings remain central to the study of classical literature.",
+      "image": "File:Teika(3).jpg"
+    },
+    {
+      "word": "坂上田村麻呂",
+      "readings": [
+        "さかのうえのたむらまろ"
+      ],
+      "meaning": "Sakanoue no Tamuramaro (758–811)",
+      "notes": "Heian · general",
+      "description": "Military commander named seii taishōgun, 'great general who subdues the barbarians', for his campaigns against the Emishi in northern Japan. He founded a fortress at Morioka. He is remembered as a hero of early frontier expansion.",
+      "image": "File:Sakanoue Tamuramaro sw.jpg"
+    },
+    {
+      "word": "平将門",
+      "readings": [
+        "たいらのまさかど"
+      ],
+      "meaning": "Taira no Masakado (c. 903–940)",
+      "notes": "Heian · rebel",
+      "description": "Provincial warrior who rebelled against the court in the Kantō region in 939 and declared himself a new emperor. He was defeated and killed in 940. His revolt is often cited as an early sign of the rise of the warrior class.",
+      "image": "File:Taira no Masakado 01.jpg"
+    },
+    {
+      "word": "推古天皇",
+      "readings": [
+        "すいこてんのう"
+      ],
+      "meaning": "Empress Suiko (554–628)",
+      "notes": "Asuka · empress",
+      "description": "The first woman to rule Japan as empress, reigning from 592 to 628. Her reign saw the rise of Prince Shōtoku, the spread of Buddhism and diplomatic contact with the Sui court in China. She is an important figure in the history of women rulers.",
+      "image": "File:Empress Suiko by Tosa Mitsuyoshi 1726 Eifukuji Osaka.png"
+    },
+    {
+      "word": "小野妹子",
+      "readings": [
+        "おののいもこ"
+      ],
+      "meaning": "Ono no Imoko (7th century)",
+      "notes": "Asuka · envoy",
+      "description": "Diplomat sent to the Sui court in China in 607 with a letter from Japan's court. His mission is recorded in the Chinese histories and in the Nihon Shoki. It marked a step in Japan's direct contact with the continent.",
+      "image": "File:Ono no Imoko.jpg"
+    },
+    {
+      "word": "鑑真",
+      "readings": [
+        "がんじん"
+      ],
+      "meaning": "Ganjin (688–763)",
+      "notes": "Nara · monk",
+      "description": "Chinese monk who, after several failed attempts, reached Japan in 753 despite losing his sight. He established the formal ordination system and founded Tōshōdai-ji temple in Nara. His dry lacquer statue there is a national treasure.",
+      "image": "File:Ganjin wajyo portrait.JPG"
+    },
+    {
+      "word": "光明皇后",
+      "readings": [
+        "こうみょうこうごう"
+      ],
+      "meaning": "Empress Kōmyō (701–760)",
+      "notes": "Nara · empress",
+      "description": "Empress of Emperor Shōmu and a devoted Buddhist. She supported the building of Tōdai-ji and its great Buddha, and set up charity hospitals. Many of her treasures are preserved at the Shōsō-in in Nara.",
+      "image": "File:Empress Kōmyō by simomura kanzan.jpg"
+    },
+    {
+      "word": "明智光秀",
+      "readings": [
+        "あけちみつひで"
+      ],
+      "meaning": "Akechi Mitsuhide (1528–1582)",
+      "notes": "Sengoku · warlord",
+      "description": "General who served Oda Nobunaga and then turned against him in 1582, attacking him at Honnō-ji. He was defeated by Toyotomi Hideyoshi about two weeks later at the Battle of Yamazaki. He is remembered as the man who betrayed Nobunaga.",
+      "image": "File:Akechi Mitsuhide2.jpg"
+    },
+    {
+      "word": "石田三成",
+      "readings": [
+        "いしだみつなり"
+      ],
+      "meaning": "Ishida Mitsunari (1560–1600)",
+      "notes": "Sengoku · administrator",
+      "description": "Administrator who served Toyotomi Hideyoshi and was one of the Five Elders. He led the Western army against Tokugawa Ieyasu at the Battle of Sekigahara in 1600 and was defeated. He was executed in Kyoto after the battle.",
+      "image": "File:Ishida Mitsunari.jpg"
+    },
+    {
+      "word": "毛利元就",
+      "readings": [
+        "もうりもとなり"
+      ],
+      "meaning": "Mōri Motonari (1497–1571)",
+      "notes": "Sengoku · daimyō",
+      "description": "Daimyō who extended his control over most of western Honshū in the mid-sixteenth century. He is famous for the parable of the three arrows, a lesson on the strength of family unity. He skilfully navigated rival clans around him.",
+      "image": "File:Mori Motonari.jpg"
+    },
+    {
+      "word": "真田幸村",
+      "readings": [
+        "さなだゆきむら"
+      ],
+      "meaning": "Sanada Yukimura (1567–1615)",
+      "notes": "Sengoku–Edo · samurai",
+      "description": "Samurai general who defended Osaka Castle against the Tokugawa in the Siege of Osaka in 1614–1615. He fought with great courage and was killed in the final battle in 1615. His reputation for bravery made him a hero in later stories.",
+      "image": "File:Sanada Yukimura.jpg"
+    },
+    {
+      "word": "淀殿",
+      "readings": [
+        "よどどの"
+      ],
+      "meaning": "Yodo-dono (1567–1615)",
+      "notes": "Sengoku–Edo · noblewoman",
+      "description": "Mother of Toyotomi Hideyori and a concubine of Hideyoshi, she was central to the last years of the Toyotomi family. She remained in Osaka Castle during the sieges of 1614–1615 and died when it fell. Her decisions helped determine the fate of her family.",
+      "image": "File:Yodo-dono cropped.jpg"
+    },
+    {
+      "word": "出雲阿国",
+      "readings": [
+        "いずものおくに"
+      ],
+      "meaning": "Izumo no Okuni (c. 1572–c. 1613)",
+      "notes": "Edo · dancer",
+      "description": "Shrine maiden and dancer who is traditionally said to have founded kabuki with performances in Kyoto around 1603. Her troupe staged lively, comic dances that drew huge crowds. The word kabuki comes from a verb meaning to tilt or behave eccentrically.",
+      "image": "File:Okuni kabuki byobu-zu cropped and enhanced.jpg"
+    },
+    {
+      "word": "春日局",
+      "readings": [
+        "かすがのつぼね"
+      ],
+      "meaning": "Kasuga no Tsubone (1579–1643)",
+      "notes": "Edo · court official",
+      "description": "Lady-in-waiting and nurse of the future shogun Tokugawa Iemitsu, and a powerful figure in the Edo court. She played a major part in securing Iemitsu's succession. Her influence shows the important role of women in Edo politics.",
+      "image": "File:Kasuga no tsubone.jpg"
+    },
+    {
+      "word": "歌川広重",
+      "readings": [
+        "うたがわひろしげ"
+      ],
+      "meaning": "Utagawa Hiroshige (1797–1858)",
+      "notes": "Edo · ukiyo-e artist",
+      "description": "Ukiyo-e artist famous for his landscape prints, especially the Fifty-three Stations of the Tōkaidō. His poetic views of Edo and the countryside inspired Van Gogh and other European painters. He is one of the last great masters of woodblock printing.",
+      "image": "File:Memorial Portrait of Utagawa Hiroshige (5765350019).jpg"
+    },
+    {
+      "word": "喜多川歌麿",
+      "readings": [
+        "きたがわうたまろ"
+      ],
+      "meaning": "Kitagawa Utamaro (c. 1753–1806)",
+      "notes": "Edo · ukiyo-e artist",
+      "description": "Master of bijin-ga, portraits of beautiful women, and a central figure of ukiyo-e. His prints captured fashion and elegance in Edo's pleasure quarters. He was punished by the authorities in 1804 for his prints.",
+      "image": "File:Kitagawa Utamaro portrait (cropped).jpg"
+    },
+    {
+      "word": "与謝蕪村",
+      "readings": [
+        "よさぶそん"
+      ],
+      "meaning": "Yosa Buson (1716–1784)",
+      "notes": "Edo · poet, painter",
+      "description": "Painter and haiku poet who revived the haiku school after Bashō's death and developed its painterly style. He combined haiku with ink painting in works called haiga. His landscapes are admired for their poetic quality.",
+      "image": "File:Yosa Buson uk.jpg"
+    },
+    {
+      "word": "本居宣長",
+      "readings": [
+        "もとおりのりなが"
+      ],
+      "meaning": "Motoori Norinaga (1730–1801)",
+      "notes": "Edo · scholar",
+      "description": "Leading scholar of kokugaku, the study of Japan's classical texts. His commentary on the Kojiki, the Kojikiden, took him 35 years to complete. He argued for understanding Japanese thought on its own terms, free from Chinese influence.",
+      "image": "File:Motoori Norinaga self portrait.jpg"
+    },
+    {
+      "word": "近松門左衛門",
+      "readings": [
+        "ちかまつもんざえもん"
+      ],
+      "meaning": "Chikamatsu Monzaemon (1653–1724)",
+      "notes": "Edo · playwright",
+      "description": "The greatest playwright of bunraku puppet theatre and kabuki. Works such as The Love Suicides at Sonezaki mix historical events with domestic tragedy. He is often compared to Shakespeare.",
+      "image": "File:Chikamatsu Monzaemon.jpg"
+    },
+    {
+      "word": "井原西鶴",
+      "readings": [
+        "いはらさいかく"
+      ],
+      "meaning": "Ihara Saikaku (1642–1693)",
+      "notes": "Edo · writer",
+      "description": "Writer of comic and realistic stories about townspeople and merchants in Edo-period Japan, such as The Life of an Amorous Man. He pioneered ukiyo-zōshi, or floating-world fiction. His stories focus on money, love and everyday life.",
+      "image": "File:Ihara-Saikaku-Portrait.png"
+    },
+    {
+      "word": "伊能忠敬",
+      "readings": [
+        "いのうただたか"
+      ],
+      "meaning": "Inō Tadataka (1745–1818)",
+      "notes": "Edo · cartographer",
+      "description": "Surveyor who spent roughly seventeen years walking the coasts of Japan to create the first accurate map of the entire country. He measured the land on foot with simple instruments. His maps were used for decades and shaped modern cartography in Japan.",
+      "image": "File:Ino Tadataka (cropped).jpg"
+    },
+    {
+      "word": "杉田玄白",
+      "readings": [
+        "すぎたげんぱく"
+      ],
+      "meaning": "Sugita Genpaku (1733–1817)",
+      "notes": "Edo · physician",
+      "description": "Physician who, with colleagues, translated a Dutch anatomy book, published as Kaitai Shinsho in 1774. The translation introduced European anatomy and careful observation to Japanese medicine. He is a pioneer of Rangaku, Dutch learning.",
+      "image": "File:Sugita Genpaku.jpg"
+    },
+    {
+      "word": "徳川吉宗",
+      "readings": [
+        "とくがわよしむね"
+      ],
+      "meaning": "Tokugawa Yoshimune (1684–1751)",
+      "notes": "Edo · shogun",
+      "description": "Eighth Tokugawa shogun whose Kyōhō Reforms restored the finances of the shogunate. He eased the ban on Western books, which encouraged the study of Dutch learning. He promoted agriculture and practical sciences.",
+      "image": "File:Tokugawa Yoshimune.jpg"
+    },
+    {
+      "word": "大石内蔵助",
+      "readings": [
+        "おおいしくらのすけ"
+      ],
+      "meaning": "Ōishi Kuranosuke (1659–1703)",
+      "notes": "Edo · samurai",
+      "description": "Leader of the 47 rōnin, who in 1703 avenged the death of their lord by attacking the man responsible. After the revenge they committed seppuku as ordered by the shogunate. Their story is retold in the famous drama Chūshingura.",
+      "image": "File:Ōishi Yoshio.jpg"
+    },
+    {
+      "word": "大塩平八郎",
+      "readings": [
+        "おおしおへいはちろう"
+      ],
+      "meaning": "Ōshio Heihachirō (1793–1837)",
+      "notes": "Edo · scholar, rebel",
+      "description": "Confucian scholar and former police official in Osaka who led an uprising in 1837 against famine and official corruption. The revolt was crushed within hours, but it shook public confidence in the shogunate. He died rather than be captured.",
+      "image": "File:Oshio Heihachiro.jpg"
+    },
+    {
+      "word": "滝沢馬琴",
+      "readings": [
+        "たきざわばきん"
+      ],
+      "meaning": "Takizawa Bakin (1767–1848)",
+      "notes": "Edo · novelist",
+      "description": "Novelist whose monumental work Nansō Satomi Hakkenden (Eight Dog Chronicles) was published over almost thirty years. He was one of the leading writers of the late Edo period. His historical and fantastic fiction influenced later Japanese literature.",
+      "image": "File:Kyokutei Bakin.jpg"
+    },
+    {
+      "word": "大久保利通",
+      "readings": [
+        "おおくぼとしみち"
+      ],
+      "meaning": "Ōkubo Toshimichi (1830–1878)",
+      "notes": "Meiji · statesman",
+      "description": "Leading statesman of the Meiji government who pushed for rapid industrial modernisation. He led the Iwakura Mission to the West and was one of the key architects of the Restoration. He was assassinated in 1878, a year after Saigō's death.",
+      "image": "File:Ōkubo Toshimichi 1872 (cropped).jpg"
+    },
+    {
+      "word": "勝海舟",
+      "readings": [
+        "かつかいしゅう"
+      ],
+      "meaning": "Katsu Kaishū (1823–1899)",
+      "notes": "Bakumatsu–Meiji · statesman",
+      "description": "Naval officer and statesman who negotiated the peaceful handover of Edo Castle to the imperial forces in 1868. His agreement saved the city from destruction. He later served the Meiji government and helped build its navy.",
+      "image": "File:Katsu Yasuyoshi.jpg"
+    },
+    {
+      "word": "吉田松陰",
+      "readings": [
+        "よしだしょういん"
+      ],
+      "meaning": "Yoshida Shōin (1830–1859)",
+      "notes": "Bakumatsu · teacher",
+      "description": "Teacher whose school in Chōshū trained many future leaders of the Meiji Restoration. He advocated overthrowing the shogunate and was executed in 1859 after plotting against officials. He is revered as a martyr for the cause of reform.",
+      "image": "File:Yoshida Shoin.jpg"
+    },
+    {
+      "word": "明治天皇",
+      "readings": [
+        "めいじてんのう"
+      ],
+      "meaning": "Emperor Meiji (1852–1912)",
+      "notes": "Meiji · emperor",
+      "description": "Emperor whose reign gave Japan its name for the era of rapid modernisation. He was the public face of the Meiji Restoration, and the Meiji Constitution was promulgated in his name in 1889. Under his reign Japan became an industrial state and a major power.",
+      "image": "File:Meiji Emperor (cropped)(b).jpg"
+    },
+    {
+      "word": "伊藤博文",
+      "readings": [
+        "いとうひろぶみ"
+      ],
+      "meaning": "Itō Hirobumi (1841–1909)",
+      "notes": "Meiji · prime minister",
+      "description": "Statesman who served as Japan's first prime minister and was the principal author of the Meiji Constitution of 1889. He later became Resident-General of Korea and was assassinated in Harbin in 1909. He shaped the political system of the new state.",
+      "image": "File:ITŌ Hirobumi.jpg"
+    },
+    {
+      "word": "樋口一葉",
+      "readings": [
+        "ひぐちいちよう"
+      ],
+      "meaning": "Higuchi Ichiyō (1872–1896)",
+      "notes": "Meiji · writer",
+      "description": "Woman writer whose short stories, including Takekurabe and The Thirteenth Night, portray the hardships of women and the poor in Tokyo. She died of tuberculosis at the age of 24. Her brief career made her one of the first major modern women writers in Japan.",
+      "image": "File:Higuchi Ichiyou.png"
+    },
+    {
+      "word": "津田梅子",
+      "readings": [
+        "つだうめこ"
+      ],
+      "meaning": "Tsuda Umeko (1864–1929)",
+      "notes": "Meiji · educator",
+      "description": "Educator who at the age of six went to the United States as one of the first Japanese girls to study abroad. She founded a school to give women serious education in English and other subjects, now Tsuda University. She appears on the 5000-yen banknote issued in 2024.",
+      "image": "File:Tsuda Umeko Portrait c1900.png"
+    },
+    {
+      "word": "新渡戸稲造",
+      "readings": [
+        "にとべいなぞう"
+      ],
+      "meaning": "Nitobe Inazō (1862–1933)",
+      "notes": "Meiji–Taishō · educator",
+      "description": "Scholar who wrote Bushido: The Soul of Japan in English in 1899, introducing Japanese culture to Western readers. He worked as an educator and served as an under-secretary-general of the League of Nations. He was a strong advocate of cross-cultural understanding.",
+      "image": "File:Monsieur Inazō Nitobe.jpg"
+    },
+    {
+      "word": "森鷗外",
+      "readings": [
+        "もりおうがい"
+      ],
+      "meaning": "Mori Ōgai (1862–1922)",
+      "notes": "Meiji · writer",
+      "description": "Physician, army officer and writer who studied medicine in Germany. His stories explore Western-influenced individualism and its clash with Japanese tradition. He also held senior posts in the army's medical service.",
+      "image": "File:森 鷗外.jpg"
+    },
+    {
+      "word": "正岡子規",
+      "readings": [
+        "まさおかしき"
+      ],
+      "meaning": "Masaoka Shiki (1867–1902)",
+      "notes": "Meiji · poet",
+      "description": "Poet and critic who reformed haiku and tanka and popularised the term haiku. He wrote vivid poems and essays while suffering from tuberculosis. His call for realism shaped modern Japanese poetry.",
+      "image": "File:Masaoka Shiki.jpg"
+    },
+    {
+      "word": "与謝野晶子",
+      "readings": [
+        "よさのあきこ"
+      ],
+      "meaning": "Yosano Akiko (1878–1942)",
+      "notes": "Meiji–Taishō · poet",
+      "description": "Poet whose collection Tangled Hair (Midaregami) in 1901 boldly expressed female desire. She also campaigned for women's rights and wrote a famous poem opposing the Russo-Japanese War. She translated classical literature into modern Japanese.",
+      "image": "File:Akiko Yosano posing by window.jpg"
+    },
+    {
+      "word": "北里柴三郎",
+      "readings": [
+        "きたざとしばさぶろう"
+      ],
+      "meaning": "Kitasato Shibasaburō (1853–1931)",
+      "notes": "Meiji · bacteriologist",
+      "description": "Bacteriologist who discovered the tetanus bacillus and developed serum therapy with Emil von Behring. He worked in Berlin with Robert Koch and founded research institutes in Tokyo. He is a central figure in the history of Japanese medicine.",
+      "image": "File:Kitasato Shibasaburo.jpg"
+    },
+    {
+      "word": "渋沢栄一",
+      "readings": [
+        "しぶさわえいいち"
+      ],
+      "meaning": "Shibusawa Eiichi (1840–1931)",
+      "notes": "Meiji · industrialist",
+      "description": "Industrialist who founded or helped found hundreds of companies and is called the father of Japanese capitalism. He first worked in the Ministry of Finance before turning to business. He appears on the 10,000-yen banknote issued in 2024.",
+      "image": "File:Portrait of Shibusawa Eiichi.jpg"
+    },
+    {
+      "word": "高杉晋作",
+      "readings": [
+        "たかすぎしんさく"
+      ],
+      "meaning": "Takasugi Shinsaku (1839–1867)",
+      "notes": "Bakumatsu · samurai",
+      "description": "Samurai from Chōshū who founded the Kiheitai, a militia of samurai and commoners. He pushed for resistance against the shogunate and the Western powers. He died of tuberculosis in 1867, before the Restoration.",
+      "image": "File:Shinsaku Takasugi.jpg"
+    },
+    {
+      "word": "徳川慶喜",
+      "readings": [
+        "とくがわよしのぶ"
+      ],
+      "meaning": "Tokugawa Yoshinobu (1837–1913)",
+      "notes": "Bakumatsu · last shogun",
+      "description": "The fifteenth and last Tokugawa shogun, who in 1867 returned power to the emperor to avoid civil war. He withdrew from politics and lived quietly for decades. His decision made the start of the Meiji Restoration peaceful.",
+      "image": "File:1867 Osaka Yoshinobu Tokugawa.jpg"
+    },
+    {
+      "word": "東郷平八郎",
+      "readings": [
+        "とうごうへいはちろう"
+      ],
+      "meaning": "Tōgō Heihachirō (1848–1934)",
+      "notes": "Meiji · admiral",
+      "description": "Admiral who commanded the Japanese fleet at the Battle of Tsushima in 1905, destroying the Russian Baltic Fleet. The victory made Japan the first Asian power to defeat a European one in a modern war. He is a national hero of that era.",
+      "image": "File:Tōgō Heihachirō.jpg"
+    },
+    {
+      "word": "高橋是清",
+      "readings": [
+        "たかはしこれきよ"
+      ],
+      "meaning": "Takahashi Korekiyo (1854–1936)",
+      "notes": "Meiji–Shōwa · prime minister",
+      "description": "Politician who served as finance minister several times and as prime minister in 1921–1922. He steered Japan through financial crises and the Great Depression. He was assassinated in the February 26 Incident of 1936.",
+      "image": "File:Korekiyo Takahashi 2.jpg"
+    },
+    {
+      "word": "宮沢賢治",
+      "readings": [
+        "みやざわけんじ"
+      ],
+      "meaning": "Miyazawa Kenji (1896–1933)",
+      "notes": "Taishō · poet",
+      "description": "Poet and children's author from Iwate whose works, including Night on the Galactic Railroad, are beloved in Japan. His writing blends Buddhist compassion with a deep love of nature. He became famous only after his early death in 1933.",
+      "image": "File:Miyazawa Kenji.jpg"
+    },
+    {
+      "word": "石川啄木",
+      "readings": [
+        "いしかわたくぼく"
+      ],
+      "meaning": "Ishikawa Takuboku (1886–1912)",
+      "notes": "Meiji–Taishō · poet",
+      "description": "Tanka poet who wrote in simple, direct language about poverty, longing and everyday life. His collection A Handful of Sand is a classic of modern tanka. He died of tuberculosis at the age of 26.",
+      "image": "File:Takuboku Ishikawa.jpg"
+    },
+    {
+      "word": "川端康成",
+      "readings": [
+        "かわばたやすなり"
+      ],
+      "meaning": "Kawabata Yasunari (1899–1972)",
+      "notes": "Shōwa · novelist",
+      "description": "Novelist who became the first Japanese writer to win the Nobel Prize in Literature, in 1968. Works such as Snow Country and The Izu Dancer explore beauty, loneliness and traditional aesthetics. He died by suicide in 1972.",
+      "image": "File:Yasunari Kawabata 1938.jpg"
+    },
+    {
+      "word": "三島由紀夫",
+      "readings": [
+        "みしまゆきお"
+      ],
+      "meaning": "Mishima Yukio (1925–1970)",
+      "notes": "Shōwa · novelist",
+      "description": "Novelist and playwright known for The Temple of the Golden Pavilion and Confessions of a Mask. His stylised prose and nationalist politics made him a controversial figure. He died by ritual suicide in 1970 after a failed attempt to rouse the Self-Defense Forces.",
+      "image": "File:Yukio Mishima, 1955 (cropped 850×950 px).jpg"
+    },
+    {
+      "word": "昭和天皇",
+      "readings": [
+        "しょうわてんのう"
+      ],
+      "meaning": "Emperor Shōwa (1901–1989)",
+      "notes": "Shōwa · emperor",
+      "description": "Emperor whose reign spanned the militarism of the 1930s, the Pacific War and postwar reconstruction. He announced Japan's surrender in a radio broadcast on 15 August 1945. He remained the symbolic head of state under the postwar constitution.",
+      "image": "File:Hirohito in dress uniform (cropped).jpg"
+    },
+    {
+      "word": "小津安二郎",
+      "readings": [
+        "おづやすじろう"
+      ],
+      "meaning": "Ozu Yasujirō (1903–1963)",
+      "notes": "Shōwa · film director",
+      "description": "Film director famous for quiet family dramas such as Tokyo Story and Late Spring. His low camera angle and minimal style make him one of the most distinctive directors. Tokyo Story is regularly named among the greatest films ever made.",
+      "image": "File:Yasujiro Ozu 01.jpg"
+    },
+    {
+      "word": "本田宗一郎",
+      "readings": [
+        "ほんだそういちろう"
+      ],
+      "meaning": "Honda Sōichirō (1906–1991)",
+      "notes": "Shōwa · industrialist",
+      "description": "Engineer and founder of Honda Motor Company, who built motorcycles and cars for markets around the world. He was an avid racer and promoted constant engineering innovation. His company grew into one of the world's largest automakers.",
+      "image": "File:Honda Souichiro zaikai 1964.jpg"
+    },
+    {
+      "word": "美空ひばり",
+      "readings": [
+        "みそらひばり"
+      ],
+      "meaning": "Misora Hibari (1937–1989)",
+      "notes": "Shōwa · singer",
+      "description": "Singer and actress who became one of Japan's most beloved entertainers from the 1940s to the 1980s. She starred in many films and recorded both enka and popular songs. She is remembered as a symbol of postwar recovery.",
+      "image": "File:Hibari Misora 01.jpg"
+    },
+    {
+      "word": "宮崎駿",
+      "readings": [
+        "みやざきはやお"
+      ],
+      "meaning": "Miyazaki Hayao (1941–)",
+      "notes": "Shōwa–Heisei · film director",
+      "description": "Animator and director who co-founded Studio Ghibli. His films, including Spirited Away and My Neighbor Totoro, have reached audiences worldwide. Spirited Away won the Academy Award for Best Animated Feature in 2003.",
+      "image": "File:HayaoMiyazakiCCJuly09.jpg"
+    }
+  ]
+}

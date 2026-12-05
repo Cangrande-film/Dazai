@@ -80,6 +80,20 @@ cargo test -- --ignored      # also hits Tatoeba / Jisho / frequency list (needs
   goes into the session's `retry` queue and comes back until answered right, and only its first
   answer changes the stage. Menu shows the next batch; Stats has an hourly 24h forecast and
   Bunpro's stage groups (Beginner/Adept/Seasoned/Expert/Mastered).
+- **Custom decks** (Study menu, 4th box): `decks/custom/names.json` (400: given names with
+  male/female/unisex + surnames, ordered by frequency: surnames by national ranking interleaved 1:4
+  with given names in judgement bands, since no open given-name frequency list exists),
+  `history.json` (100 figures, `description` + `image` = Commons file), `geography.json` (200:
+  prefectures, regions, cities, districts, islands, mountains, rivers, lakes, seas, landmarks).
+  Bundled via `storage::CUSTOM_DECKS`; card ids `custom<n>|word|reading`, `Card.deck = Some(n)`.
+  Own sessions (`Session::Srs.custom`, `scope()`/`in_scope()`), same stages but scheduled by day
+  (`round_to_day` in `grade`: due → start of its study day, never before tomorrow); never in vocab
+  counts, stats, drilling, leeches, graphs, word underlining; no English → Japanese; new custom
+  cards don't use the daily new-word count. Answer screen shows description + portrait instead of
+  sentences/kanji. Portraits: `assets/portraits.zip` (`<word>.jpg`, 300 px), credits in
+  `assets/PORTRAITS-CREDITS.txt`; 卑弥呼 and 世阿弥 have none.
+  **The user may ask for more names later**: append to names.json keeping the frequency order
+  (check readings; notes one of male/female/unisex/surname).
 - **Ghost reviews** (Bunpro): a miss in a normal review leaves `CardState.ghost`; ghosts come
   due 1d, 3d, 1w later (`GHOST_HOURS`), are picked after due reviews (`Slot::Ghost`) and only move
   the ghost, never the stage. A wrong ghost restarts it. Random study and leech practice

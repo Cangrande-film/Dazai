@@ -948,13 +948,14 @@ checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
 
 [[package]]
 name = "dazai"
-version = "0.4.7"
+version = "0.5.0"
 dependencies = [
  "chrono",
  "dirs",
  "eframe",
  "encoding_rs",
  "flate2",
+ "image",
  "native-tls",
  "pdf-extract",
  "regex",
@@ -1871,6 +1872,8 @@ dependencies = [
  "num-traits",
  "png",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]

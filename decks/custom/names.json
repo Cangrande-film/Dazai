@@ -1,0 +1,3221 @@
+{
+  "name": "Japanese names",
+  "custom": true,
+  "cards": [
+    {
+      "word": "佐藤",
+      "readings": [
+        "さとう"
+      ],
+      "meaning": "Satō — the most common surname",
+      "notes": "surname"
+    },
+    {
+      "word": "陽菜",
+      "readings": [
+        "ひな"
+      ],
+      "meaning": "Hina — 'sun' + 'greens'",
+      "notes": "female"
+    },
+    {
+      "word": "翔太",
+      "readings": [
+        "しょうた"
+      ],
+      "meaning": "Shōta — 'soar' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "結衣",
+      "readings": [
+        "ゆい"
+      ],
+      "meaning": "Yui — 'tie' + 'clothing'",
+      "notes": "female"
+    },
+    {
+      "word": "大輝",
+      "readings": [
+        "だいき"
+      ],
+      "meaning": "Daiki — 'great' + 'radiance'",
+      "notes": "male"
+    },
+    {
+      "word": "鈴木",
+      "readings": [
+        "すずき"
+      ],
+      "meaning": "Suzuki — 'bell' + 'tree'",
+      "notes": "surname"
+    },
+    {
+      "word": "蓮",
+      "readings": [
+        "れん"
+      ],
+      "meaning": "Ren — 'lotus'",
+      "notes": "male"
+    },
+    {
+      "word": "美咲",
+      "readings": [
+        "みさき"
+      ],
+      "meaning": "Misaki — 'beautiful' + 'blossom'",
+      "notes": "female"
+    },
+    {
+      "word": "颯太",
+      "readings": [
+        "そうた"
+      ],
+      "meaning": "Sōta — 'wind' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "健太",
+      "readings": [
+        "けんた"
+      ],
+      "meaning": "Kenta — 'healthy' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "高橋",
+      "readings": [
+        "たかはし"
+      ],
+      "meaning": "Takahashi — 'high' + 'bridge'",
+      "notes": "surname"
+    },
+    {
+      "word": "葵",
+      "readings": [
+        "あおい"
+      ],
+      "meaning": "Aoi — 'hollyhock'",
+      "notes": "unisex"
+    },
+    {
+      "word": "凛",
+      "readings": [
+        "りん"
+      ],
+      "meaning": "Rin — 'dignified, cold'",
+      "notes": "unisex"
+    },
+    {
+      "word": "莉子",
+      "readings": [
+        "りこ"
+      ],
+      "meaning": "Riko — 'jasmine' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "悠斗",
+      "readings": [
+        "ゆうと"
+      ],
+      "meaning": "Yūto — 'distant, leisure' + 'Big Dipper'",
+      "notes": "male"
+    },
+    {
+      "word": "田中",
+      "readings": [
+        "たなか"
+      ],
+      "meaning": "Tanaka — 'rice field' + 'middle'",
+      "notes": "surname"
+    },
+    {
+      "word": "拓海",
+      "readings": [
+        "たくみ"
+      ],
+      "meaning": "Takumi — 'open' + 'sea'",
+      "notes": "male"
+    },
+    {
+      "word": "愛",
+      "readings": [
+        "あい"
+      ],
+      "meaning": "Ai — 'love'",
+      "notes": "female"
+    },
+    {
+      "word": "陽太",
+      "readings": [
+        "ようた"
+      ],
+      "meaning": "Yōta — 'sun' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "陽子",
+      "readings": [
+        "ようこ"
+      ],
+      "meaning": "Yōko — 'sun' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "伊藤",
+      "readings": [
+        "いとう"
+      ],
+      "meaning": "Itō — 'this' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "誠",
+      "readings": [
+        "まこと"
+      ],
+      "meaning": "Makoto — 'sincerity'",
+      "notes": "male"
+    },
+    {
+      "word": "大翔",
+      "readings": [
+        "ひろと"
+      ],
+      "meaning": "Hiroto — 'great' + 'soar'",
+      "notes": "male"
+    },
+    {
+      "word": "恵子",
+      "readings": [
+        "けいこ"
+      ],
+      "meaning": "Keiko — 'blessing' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "直樹",
+      "readings": [
+        "なおき"
+      ],
+      "meaning": "Naoki — 'straight' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "渡辺",
+      "readings": [
+        "わたなべ"
+      ],
+      "meaning": "Watanabe — 'crossing' + 'side'",
+      "notes": "surname"
+    },
+    {
+      "word": "陸",
+      "readings": [
+        "りく"
+      ],
+      "meaning": "Riku — 'land'",
+      "notes": "male"
+    },
+    {
+      "word": "湊",
+      "readings": [
+        "みなと"
+      ],
+      "meaning": "Minato — 'harbor'",
+      "notes": "male"
+    },
+    {
+      "word": "花子",
+      "readings": [
+        "はなこ"
+      ],
+      "meaning": "Hanako — 'flower' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "美紀",
+      "readings": [
+        "みき"
+      ],
+      "meaning": "Miki — 'beauty' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "山本",
+      "readings": [
+        "やまもと"
+      ],
+      "meaning": "Yamamoto — 'mountain' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "翔",
+      "readings": [
+        "しょう"
+      ],
+      "meaning": "Shō — 'soar'",
+      "notes": "male"
+    },
+    {
+      "word": "由美",
+      "readings": [
+        "ゆみ"
+      ],
+      "meaning": "Yumi — 'reason' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "麻衣",
+      "readings": [
+        "まい"
+      ],
+      "meaning": "Mai — 'hemp' + 'clothing'",
+      "notes": "female"
+    },
+    {
+      "word": "達也",
+      "readings": [
+        "たつや"
+      ],
+      "meaning": "Tatsuya — 'attain' + 'establish'",
+      "notes": "male"
+    },
+    {
+      "word": "中村",
+      "readings": [
+        "なかむら"
+      ],
+      "meaning": "Nakamura — 'middle' + 'village'",
+      "notes": "surname"
+    },
+    {
+      "word": "和也",
+      "readings": [
+        "かずや"
+      ],
+      "meaning": "Kazuya — 'harmony' + 'establish'",
+      "notes": "male"
+    },
+    {
+      "word": "舞",
+      "readings": [
+        "まい"
+      ],
+      "meaning": "Mai — 'dance'",
+      "notes": "female"
+    },
+    {
+      "word": "彩",
+      "readings": [
+        "あや"
+      ],
+      "meaning": "Aya — 'colour, hue'",
+      "notes": "female"
+    },
+    {
+      "word": "千尋",
+      "readings": [
+        "ちひろ"
+      ],
+      "meaning": "Chihiro — 'thousand' + 'fathom'",
+      "notes": "female"
+    },
+    {
+      "word": "小林",
+      "readings": [
+        "こばやし"
+      ],
+      "meaning": "Kobayashi — 'small' + 'forest'",
+      "notes": "surname"
+    },
+    {
+      "word": "大和",
+      "readings": [
+        "やまと"
+      ],
+      "meaning": "Yamato — 'great' + 'harmony'",
+      "notes": "male"
+    },
+    {
+      "word": "美穂",
+      "readings": [
+        "みほ"
+      ],
+      "meaning": "Miho — 'beauty' + 'ear of grain'",
+      "notes": "female"
+    },
+    {
+      "word": "一郎",
+      "readings": [
+        "いちろう"
+      ],
+      "meaning": "Ichirō — 'one' + 'son'",
+      "notes": "male"
+    },
+    {
+      "word": "健一",
+      "readings": [
+        "けんいち"
+      ],
+      "meaning": "Ken'ichi — 'healthy' + 'one'",
+      "notes": "male"
+    },
+    {
+      "word": "加藤",
+      "readings": [
+        "かとう"
+      ],
+      "meaning": "Katō — 'add' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "直美",
+      "readings": [
+        "なおみ"
+      ],
+      "meaning": "Naomi — 'straight' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "修",
+      "readings": [
+        "おさむ",
+        "しゅう"
+      ],
+      "meaning": "Osamu — 'cultivate, study'",
+      "notes": "male"
+    },
+    {
+      "word": "翔平",
+      "readings": [
+        "しょうへい"
+      ],
+      "meaning": "Shōhei — 'soar' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "幸子",
+      "readings": [
+        "さちこ"
+      ],
+      "meaning": "Sachiko — 'happiness' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "吉田",
+      "readings": [
+        "よしだ"
+      ],
+      "meaning": "Yoshida — 'good' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "浩二",
+      "readings": [
+        "こうじ"
+      ],
+      "meaning": "Kōji — 'vast' + 'two'",
+      "notes": "male"
+    },
+    {
+      "word": "正樹",
+      "readings": [
+        "まさき"
+      ],
+      "meaning": "Masaki — 'correct' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "和子",
+      "readings": [
+        "かずこ"
+      ],
+      "meaning": "Kazuko — 'harmony' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "明美",
+      "readings": [
+        "あけみ"
+      ],
+      "meaning": "Akemi — 'bright' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "山田",
+      "readings": [
+        "やまだ"
+      ],
+      "meaning": "Yamada — 'mountain' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "裕子",
+      "readings": [
+        "ゆうこ"
+      ],
+      "meaning": "Yūko — 'abundant' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "優子",
+      "readings": [
+        "ゆうこ"
+      ],
+      "meaning": "Yūko — 'gentle' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "隆",
+      "readings": [
+        "たかし"
+      ],
+      "meaning": "Takashi — 'prosperous, lofty'",
+      "notes": "male"
+    },
+    {
+      "word": "博",
+      "readings": [
+        "ひろし"
+      ],
+      "meaning": "Hiroshi — 'wide, broad'",
+      "notes": "male"
+    },
+    {
+      "word": "佐々木",
+      "readings": [
+        "ささき"
+      ],
+      "meaning": "Sasaki — 'assist' + 'tree'",
+      "notes": "surname"
+    },
+    {
+      "word": "健",
+      "readings": [
+        "けん"
+      ],
+      "meaning": "Ken — 'healthy'",
+      "notes": "male"
+    },
+    {
+      "word": "秀樹",
+      "readings": [
+        "ひでき"
+      ],
+      "meaning": "Hideki — 'excellent' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "大樹",
+      "readings": [
+        "だいき"
+      ],
+      "meaning": "Daiki — 'great' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "大介",
+      "readings": [
+        "だいすけ"
+      ],
+      "meaning": "Daisuke — 'great' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "山口",
+      "readings": [
+        "やまぐち"
+      ],
+      "meaning": "Yamaguchi — 'mountain' + 'mouth'",
+      "notes": "surname"
+    },
+    {
+      "word": "拓也",
+      "readings": [
+        "たくや"
+      ],
+      "meaning": "Takuya — 'open' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "太郎",
+      "readings": [
+        "たろう"
+      ],
+      "meaning": "Tarō — 'thick, great' + 'son'",
+      "notes": "male"
+    },
+    {
+      "word": "清",
+      "readings": [
+        "きよし"
+      ],
+      "meaning": "Kiyoshi — 'pure'",
+      "notes": "male"
+    },
+    {
+      "word": "浩",
+      "readings": [
+        "ひろし"
+      ],
+      "meaning": "Hiroshi — 'vast'",
+      "notes": "male"
+    },
+    {
+      "word": "松本",
+      "readings": [
+        "まつもと"
+      ],
+      "meaning": "Matsumoto — 'pine' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "大輔",
+      "readings": [
+        "だいすけ"
+      ],
+      "meaning": "Daisuke — 'great' + 'assist'",
+      "notes": "male"
+    },
+    {
+      "word": "陽翔",
+      "readings": [
+        "はると"
+      ],
+      "meaning": "Haruto — 'sun' + 'soar'",
+      "notes": "male"
+    },
+    {
+      "word": "悠真",
+      "readings": [
+        "ゆうま"
+      ],
+      "meaning": "Yūma — 'distant' + 'true'",
+      "notes": "male"
+    },
+    {
+      "word": "和樹",
+      "readings": [
+        "かずき"
+      ],
+      "meaning": "Kazuki — 'harmony' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "井上",
+      "readings": [
+        "いのうえ"
+      ],
+      "meaning": "Inoue — 'well' + 'above'",
+      "notes": "surname"
+    },
+    {
+      "word": "優斗",
+      "readings": [
+        "ゆうと"
+      ],
+      "meaning": "Yūto — 'gentle' + 'Big Dipper'",
+      "notes": "male"
+    },
+    {
+      "word": "咲良",
+      "readings": [
+        "さくら"
+      ],
+      "meaning": "Sakura — 'bloom' + 'good'",
+      "notes": "female"
+    },
+    {
+      "word": "香織",
+      "readings": [
+        "かおり"
+      ],
+      "meaning": "Kaori — 'fragrance' + 'weave'",
+      "notes": "female"
+    },
+    {
+      "word": "陽葵",
+      "readings": [
+        "ひまり"
+      ],
+      "meaning": "Himari — 'sun' + 'sunflower'",
+      "notes": "female"
+    },
+    {
+      "word": "木村",
+      "readings": [
+        "きむら"
+      ],
+      "meaning": "Kimura — 'tree' + 'village'",
+      "notes": "surname"
+    },
+    {
+      "word": "結愛",
+      "readings": [
+        "ゆあ"
+      ],
+      "meaning": "Yua — 'tie' + 'love'",
+      "notes": "female"
+    },
+    {
+      "word": "紬",
+      "readings": [
+        "つむぎ"
+      ],
+      "meaning": "Tsumugi — 'pongee silk'",
+      "notes": "female"
+    },
+    {
+      "word": "澪",
+      "readings": [
+        "みお"
+      ],
+      "meaning": "Mio — 'channel, fine stream'",
+      "notes": "female"
+    },
+    {
+      "word": "桜",
+      "readings": [
+        "さくら"
+      ],
+      "meaning": "Sakura — 'cherry blossom'",
+      "notes": "female"
+    },
+    {
+      "word": "林",
+      "readings": [
+        "はやし"
+      ],
+      "meaning": "Hayashi — 'forest'",
+      "notes": "surname"
+    },
+    {
+      "word": "七海",
+      "readings": [
+        "ななみ"
+      ],
+      "meaning": "Nanami — 'seven' + 'sea'",
+      "notes": "female"
+    },
+    {
+      "word": "美香",
+      "readings": [
+        "みか"
+      ],
+      "meaning": "Mika — 'beauty' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "優花",
+      "readings": [
+        "ゆか"
+      ],
+      "meaning": "Yuka — 'gentle' + 'flower'",
+      "notes": "female"
+    },
+    {
+      "word": "沙織",
+      "readings": [
+        "さおり"
+      ],
+      "meaning": "Saori — 'sand' + 'weave'",
+      "notes": "female"
+    },
+    {
+      "word": "斎藤",
+      "readings": [
+        "さいとう"
+      ],
+      "meaning": "Saitō — 'purification' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "智子",
+      "readings": [
+        "ともこ"
+      ],
+      "meaning": "Tomoko — 'wisdom' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "久美子",
+      "readings": [
+        "くみこ"
+      ],
+      "meaning": "Kumiko — 'long' + 'beauty' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "洋子",
+      "readings": [
+        "ようこ"
+      ],
+      "meaning": "Yōko — 'ocean' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "京子",
+      "readings": [
+        "きょうこ"
+      ],
+      "meaning": "Kyōko — 'capital' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "清水",
+      "readings": [
+        "しみず"
+      ],
+      "meaning": "Shimizu — 'clear' + 'water'",
+      "notes": "surname"
+    },
+    {
+      "word": "真由",
+      "readings": [
+        "まゆ"
+      ],
+      "meaning": "Mayu — 'truth' + 'reason'",
+      "notes": "female"
+    },
+    {
+      "word": "恵美",
+      "readings": [
+        "えみ"
+      ],
+      "meaning": "Emi — 'blessing' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "結菜",
+      "readings": [
+        "ゆいな"
+      ],
+      "meaning": "Yuina — 'tie' + 'greens'",
+      "notes": "female"
+    },
+    {
+      "word": "隆之",
+      "readings": [
+        "たかゆき"
+      ],
+      "meaning": "Takayuki — 'prosperous' + 'go'",
+      "notes": "male"
+    },
+    {
+      "word": "山崎",
+      "readings": [
+        "やまざき"
+      ],
+      "meaning": "Yamazaki — 'mountain' + 'promontory'",
+      "notes": "surname"
+    },
+    {
+      "word": "亮",
+      "readings": [
+        "りょう"
+      ],
+      "meaning": "Ryō — 'bright, clear'",
+      "notes": "male"
+    },
+    {
+      "word": "茂",
+      "readings": [
+        "しげる"
+      ],
+      "meaning": "Shigeru — 'luxuriant'",
+      "notes": "male"
+    },
+    {
+      "word": "一輝",
+      "readings": [
+        "かずき"
+      ],
+      "meaning": "Kazuki — 'one' + 'radiance'",
+      "notes": "male"
+    },
+    {
+      "word": "真理子",
+      "readings": [
+        "まりこ"
+      ],
+      "meaning": "Mariko — 'truth' + 'reason' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "森",
+      "readings": [
+        "もり"
+      ],
+      "meaning": "Mori — 'forest'",
+      "notes": "surname"
+    },
+    {
+      "word": "由紀",
+      "readings": [
+        "ゆき"
+      ],
+      "meaning": "Yuki — 'reason' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "愛子",
+      "readings": [
+        "あいこ"
+      ],
+      "meaning": "Aiko — 'love' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "美智子",
+      "readings": [
+        "みちこ"
+      ],
+      "meaning": "Michiko — 'beauty' + 'wisdom' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "芽依",
+      "readings": [
+        "めい"
+      ],
+      "meaning": "Mei — 'bud' + 'rely on' (chosen mostly for sound)",
+      "notes": "female"
+    },
+    {
+      "word": "池田",
+      "readings": [
+        "いけだ"
+      ],
+      "meaning": "Ikeda — 'pond' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "海斗",
+      "readings": [
+        "かいと"
+      ],
+      "meaning": "Kaito — 'sea' + 'Big Dipper'",
+      "notes": "male"
+    },
+    {
+      "word": "翼",
+      "readings": [
+        "つばさ"
+      ],
+      "meaning": "Tsubasa — 'wing'",
+      "notes": "male"
+    },
+    {
+      "word": "隼人",
+      "readings": [
+        "はやと"
+      ],
+      "meaning": "Hayato — 'falcon' + 'person'",
+      "notes": "male"
+    },
+    {
+      "word": "裕太",
+      "readings": [
+        "ゆうた"
+      ],
+      "meaning": "Yūta — 'abundant' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "橋本",
+      "readings": [
+        "はしもと"
+      ],
+      "meaning": "Hashimoto — 'bridge' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "光",
+      "readings": [
+        "ひかる",
+        "こう",
+        "みつる"
+      ],
+      "meaning": "Hikaru — 'light'",
+      "notes": "unisex"
+    },
+    {
+      "word": "友美",
+      "readings": [
+        "ともみ"
+      ],
+      "meaning": "Tomomi — 'friend' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "勇気",
+      "readings": [
+        "ゆうき"
+      ],
+      "meaning": "Yūki — 'courage'",
+      "notes": "male"
+    },
+    {
+      "word": "哲也",
+      "readings": [
+        "てつや"
+      ],
+      "meaning": "Tetsuya — 'wisdom' + 'establish'",
+      "notes": "male"
+    },
+    {
+      "word": "阿部",
+      "readings": [
+        "あべ"
+      ],
+      "meaning": "Abe — kanji used for sound; very common in Tōhoku",
+      "notes": "surname"
+    },
+    {
+      "word": "雅人",
+      "readings": [
+        "まさと"
+      ],
+      "meaning": "Masato — 'elegant' + 'person'",
+      "notes": "male"
+    },
+    {
+      "word": "優",
+      "readings": [
+        "ゆう",
+        "まさる",
+        "すぐる"
+      ],
+      "meaning": "Yū — 'gentle, excellent'",
+      "notes": "unisex"
+    },
+    {
+      "word": "剛",
+      "readings": [
+        "つよし"
+      ],
+      "meaning": "Tsuyoshi — 'strong, firm'",
+      "notes": "male"
+    },
+    {
+      "word": "豊",
+      "readings": [
+        "ゆたか"
+      ],
+      "meaning": "Yutaka — 'abundant'",
+      "notes": "male"
+    },
+    {
+      "word": "石川",
+      "readings": [
+        "いしかわ"
+      ],
+      "meaning": "Ishikawa — 'stone' + 'river'",
+      "notes": "surname"
+    },
+    {
+      "word": "明",
+      "readings": [
+        "あきら"
+      ],
+      "meaning": "Akira — 'bright'",
+      "notes": "male"
+    },
+    {
+      "word": "勝",
+      "readings": [
+        "まさる",
+        "かつ"
+      ],
+      "meaning": "Masaru — 'victory'",
+      "notes": "male"
+    },
+    {
+      "word": "聡",
+      "readings": [
+        "さとし"
+      ],
+      "meaning": "Satoshi — 'keen, wise'",
+      "notes": "male"
+    },
+    {
+      "word": "大地",
+      "readings": [
+        "だいち"
+      ],
+      "meaning": "Daichi — 'great' + 'earth'",
+      "notes": "male"
+    },
+    {
+      "word": "山下",
+      "readings": [
+        "やました"
+      ],
+      "meaning": "Yamashita — 'mountain' + 'below'",
+      "notes": "surname"
+    },
+    {
+      "word": "亮太",
+      "readings": [
+        "りょうた"
+      ],
+      "meaning": "Ryōta — 'bright' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "涼太",
+      "readings": [
+        "りょうた"
+      ],
+      "meaning": "Ryōta — 'cool' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "慎吾",
+      "readings": [
+        "しんご"
+      ],
+      "meaning": "Shingo — 'careful' + 'I'",
+      "notes": "male"
+    },
+    {
+      "word": "賢治",
+      "readings": [
+        "けんじ"
+      ],
+      "meaning": "Kenji — 'wise' + 'govern'",
+      "notes": "male"
+    },
+    {
+      "word": "中島",
+      "readings": [
+        "なかじま"
+      ],
+      "meaning": "Nakajima — 'middle' + 'island'",
+      "notes": "surname"
+    },
+    {
+      "word": "瑛太",
+      "readings": [
+        "えいた"
+      ],
+      "meaning": "Eita — 'brilliance' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "龍之介",
+      "readings": [
+        "りゅうのすけ"
+      ],
+      "meaning": "Ryūnosuke — 'dragon' + 'of' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "友也",
+      "readings": [
+        "ともや"
+      ],
+      "meaning": "Tomoya — 'friend' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "祐介",
+      "readings": [
+        "ゆうすけ"
+      ],
+      "meaning": "Yūsuke — 'blessing' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "石井",
+      "readings": [
+        "いしい"
+      ],
+      "meaning": "Ishii — 'stone' + 'well'",
+      "notes": "surname"
+    },
+    {
+      "word": "恭平",
+      "readings": [
+        "きょうへい"
+      ],
+      "meaning": "Kyōhei — 'respect' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "智也",
+      "readings": [
+        "ともや"
+      ],
+      "meaning": "Tomoya — 'wisdom' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "実",
+      "readings": [
+        "みのる",
+        "まこと"
+      ],
+      "meaning": "Minoru — 'fruitful'",
+      "notes": "male"
+    },
+    {
+      "word": "武",
+      "readings": [
+        "たけし"
+      ],
+      "meaning": "Takeshi — 'martial, warrior'",
+      "notes": "male"
+    },
+    {
+      "word": "小川",
+      "readings": [
+        "おがわ"
+      ],
+      "meaning": "Ogawa — 'small' + 'river'",
+      "notes": "surname"
+    },
+    {
+      "word": "次郎",
+      "readings": [
+        "じろう"
+      ],
+      "meaning": "Jirō — 'second' + 'son'",
+      "notes": "male"
+    },
+    {
+      "word": "正",
+      "readings": [
+        "ただし"
+      ],
+      "meaning": "Tadashi — 'correct, right'",
+      "notes": "male"
+    },
+    {
+      "word": "悟",
+      "readings": [
+        "さとる"
+      ],
+      "meaning": "Satoru — 'enlightenment'",
+      "notes": "male"
+    },
+    {
+      "word": "純",
+      "readings": [
+        "じゅん"
+      ],
+      "meaning": "Jun — 'pure'",
+      "notes": "male"
+    },
+    {
+      "word": "前田",
+      "readings": [
+        "まえだ"
+      ],
+      "meaning": "Maeda — 'front' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "圭",
+      "readings": [
+        "けい"
+      ],
+      "meaning": "Kei — 'jade'",
+      "notes": "male"
+    },
+    {
+      "word": "健介",
+      "readings": [
+        "けんすけ"
+      ],
+      "meaning": "Kensuke — 'healthy' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "将太",
+      "readings": [
+        "しょうた"
+      ],
+      "meaning": "Shōta — 'general' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "颯真",
+      "readings": [
+        "そうま"
+      ],
+      "meaning": "Sōma — 'wind' + 'true'",
+      "notes": "male"
+    },
+    {
+      "word": "岡田",
+      "readings": [
+        "おかだ"
+      ],
+      "meaning": "Okada — 'hill' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "朝陽",
+      "readings": [
+        "あさひ"
+      ],
+      "meaning": "Asahi — 'morning' + 'sun'",
+      "notes": "male"
+    },
+    {
+      "word": "圭介",
+      "readings": [
+        "けいすけ"
+      ],
+      "meaning": "Keisuke — 'jade' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "直人",
+      "readings": [
+        "なおと"
+      ],
+      "meaning": "Naoto — 'straight' + 'person'",
+      "notes": "male"
+    },
+    {
+      "word": "直也",
+      "readings": [
+        "なおや"
+      ],
+      "meaning": "Naoya — 'straight' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "長谷川",
+      "readings": [
+        "はせがわ"
+      ],
+      "meaning": "Hasegawa — 'long' + 'valley' + 'river'",
+      "notes": "surname"
+    },
+    {
+      "word": "春樹",
+      "readings": [
+        "はるき"
+      ],
+      "meaning": "Haruki — 'spring' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "健斗",
+      "readings": [
+        "けんと"
+      ],
+      "meaning": "Kento — 'healthy' + 'Big Dipper'",
+      "notes": "male"
+    },
+    {
+      "word": "奏太",
+      "readings": [
+        "そうた"
+      ],
+      "meaning": "Sōta — 'play music' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "優香",
+      "readings": [
+        "ゆか"
+      ],
+      "meaning": "Yuka — 'gentle' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "藤田",
+      "readings": [
+        "ふじた"
+      ],
+      "meaning": "Fujita — 'wisteria' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "由香",
+      "readings": [
+        "ゆか"
+      ],
+      "meaning": "Yuka — 'reason' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "心春",
+      "readings": [
+        "こはる"
+      ],
+      "meaning": "Koharu — 'heart' + 'spring'",
+      "notes": "female"
+    },
+    {
+      "word": "遥",
+      "readings": [
+        "はるか"
+      ],
+      "meaning": "Haruka — 'distant'",
+      "notes": "female"
+    },
+    {
+      "word": "栞",
+      "readings": [
+        "しおり"
+      ],
+      "meaning": "Shiori — 'bookmark'",
+      "notes": "female"
+    },
+    {
+      "word": "後藤",
+      "readings": [
+        "ごとう"
+      ],
+      "meaning": "Gotō — 'behind' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "萌",
+      "readings": [
+        "もえ"
+      ],
+      "meaning": "Moe — 'budding, sprout'",
+      "notes": "female"
+    },
+    {
+      "word": "彩香",
+      "readings": [
+        "あやか"
+      ],
+      "meaning": "Ayaka — 'colour' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "綾",
+      "readings": [
+        "あや"
+      ],
+      "meaning": "Aya — 'twill, figured silk'",
+      "notes": "female"
+    },
+    {
+      "word": "理沙",
+      "readings": [
+        "りさ"
+      ],
+      "meaning": "Risa — 'reason' + 'sand'",
+      "notes": "female"
+    },
+    {
+      "word": "近藤",
+      "readings": [
+        "こんどう"
+      ],
+      "meaning": "Kondō — 'near' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "良子",
+      "readings": [
+        "よしこ"
+      ],
+      "meaning": "Yoshiko — 'good' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "典子",
+      "readings": [
+        "のりこ"
+      ],
+      "meaning": "Noriko — 'rule' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "静香",
+      "readings": [
+        "しずか"
+      ],
+      "meaning": "Shizuka — 'quiet' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "麻美",
+      "readings": [
+        "あさみ"
+      ],
+      "meaning": "Asami — 'hemp' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "村上",
+      "readings": [
+        "むらかみ"
+      ],
+      "meaning": "Murakami — 'village' + 'above'",
+      "notes": "surname"
+    },
+    {
+      "word": "奈々",
+      "readings": [
+        "なな"
+      ],
+      "meaning": "Nana — kanji used for sound (々 repeats 奈)",
+      "notes": "female"
+    },
+    {
+      "word": "瞳",
+      "readings": [
+        "ひとみ"
+      ],
+      "meaning": "Hitomi — 'pupil of the eye'",
+      "notes": "female"
+    },
+    {
+      "word": "愛美",
+      "readings": [
+        "まなみ"
+      ],
+      "meaning": "Manami — 'love' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "優奈",
+      "readings": [
+        "ゆな"
+      ],
+      "meaning": "Yuna — 'gentle, superior' + 奈 for sound",
+      "notes": "female"
+    },
+    {
+      "word": "遠藤",
+      "readings": [
+        "えんどう"
+      ],
+      "meaning": "Endō — 'distant' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "早希",
+      "readings": [
+        "さき"
+      ],
+      "meaning": "Saki — 'early' + 'hope'",
+      "notes": "female"
+    },
+    {
+      "word": "亜美",
+      "readings": [
+        "あみ"
+      ],
+      "meaning": "Ami — 'Asia' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "菜々子",
+      "readings": [
+        "ななこ"
+      ],
+      "meaning": "Nanako — 'greens' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "千夏",
+      "readings": [
+        "ちなつ"
+      ],
+      "meaning": "Chinatsu — 'thousand' + 'summer'",
+      "notes": "female"
+    },
+    {
+      "word": "青木",
+      "readings": [
+        "あおき"
+      ],
+      "meaning": "Aoki — 'blue' + 'tree'",
+      "notes": "surname"
+    },
+    {
+      "word": "瑞希",
+      "readings": [
+        "みずき"
+      ],
+      "meaning": "Mizuki — 'auspicious' + 'hope'",
+      "notes": "female"
+    },
+    {
+      "word": "千代",
+      "readings": [
+        "ちよ"
+      ],
+      "meaning": "Chiyo — 'thousand' + 'generation'",
+      "notes": "female"
+    },
+    {
+      "word": "春香",
+      "readings": [
+        "はるか"
+      ],
+      "meaning": "Haruka — 'spring' + 'fragrance'",
+      "notes": "female"
+    },
+    {
+      "word": "夏美",
+      "readings": [
+        "なつみ"
+      ],
+      "meaning": "Natsumi — 'summer' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "坂本",
+      "readings": [
+        "さかもと"
+      ],
+      "meaning": "Sakamoto — 'slope' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "秋子",
+      "readings": [
+        "あきこ"
+      ],
+      "meaning": "Akiko — 'autumn' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "文子",
+      "readings": [
+        "ふみこ"
+      ],
+      "meaning": "Fumiko — 'writing' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "順子",
+      "readings": [
+        "じゅんこ"
+      ],
+      "meaning": "Junko — 'obedient' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "真紀",
+      "readings": [
+        "まき"
+      ],
+      "meaning": "Maki — 'truth' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "福田",
+      "readings": [
+        "ふくだ"
+      ],
+      "meaning": "Fukuda — 'fortune' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "真央",
+      "readings": [
+        "まお"
+      ],
+      "meaning": "Mao — 'truth' + 'centre'",
+      "notes": "female"
+    },
+    {
+      "word": "莉奈",
+      "readings": [
+        "りな"
+      ],
+      "meaning": "Rina — 'jasmine' + 奈 for sound",
+      "notes": "female"
+    },
+    {
+      "word": "百合",
+      "readings": [
+        "ゆり"
+      ],
+      "meaning": "Yuri — 'lily'",
+      "notes": "female"
+    },
+    {
+      "word": "梨花",
+      "readings": [
+        "りか"
+      ],
+      "meaning": "Rika — 'pear' + 'flower'",
+      "notes": "female"
+    },
+    {
+      "word": "太田",
+      "readings": [
+        "おおた"
+      ],
+      "meaning": "Ōta — 'thick, great' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "花音",
+      "readings": [
+        "かのん"
+      ],
+      "meaning": "Kanon — 'flower' + 'sound'",
+      "notes": "female"
+    },
+    {
+      "word": "琴音",
+      "readings": [
+        "ことね"
+      ],
+      "meaning": "Kotone — 'koto' + 'sound'",
+      "notes": "female"
+    },
+    {
+      "word": "桃子",
+      "readings": [
+        "ももこ"
+      ],
+      "meaning": "Momoko — 'peach' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "小百合",
+      "readings": [
+        "さゆり"
+      ],
+      "meaning": "Sayuri — 'small' + 'hundred' + 'lily'",
+      "notes": "female"
+    },
+    {
+      "word": "西村",
+      "readings": [
+        "にしむら"
+      ],
+      "meaning": "Nishimura — 'west' + 'village'",
+      "notes": "surname"
+    },
+    {
+      "word": "貴子",
+      "readings": [
+        "たかこ"
+      ],
+      "meaning": "Takako — 'noble' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "慶太",
+      "readings": [
+        "けいた"
+      ],
+      "meaning": "Keita — 'celebrate' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "啓太",
+      "readings": [
+        "けいた"
+      ],
+      "meaning": "Keita — 'open' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "大河",
+      "readings": [
+        "たいが"
+      ],
+      "meaning": "Taiga — 'great' + 'river'",
+      "notes": "male"
+    },
+    {
+      "word": "藤井",
+      "readings": [
+        "ふじい"
+      ],
+      "meaning": "Fujii — 'wisteria' + 'well'",
+      "notes": "surname"
+    },
+    {
+      "word": "航",
+      "readings": [
+        "わたる"
+      ],
+      "meaning": "Wataru — 'voyage'",
+      "notes": "male"
+    },
+    {
+      "word": "拓真",
+      "readings": [
+        "たくま"
+      ],
+      "meaning": "Takuma — 'open' + 'true'",
+      "notes": "male"
+    },
+    {
+      "word": "駿",
+      "readings": [
+        "しゅん"
+      ],
+      "meaning": "Shun — 'swift horse'",
+      "notes": "male"
+    },
+    {
+      "word": "蒼太",
+      "readings": [
+        "そうた"
+      ],
+      "meaning": "Sōta — 'blue-green' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "金子",
+      "readings": [
+        "かねこ"
+      ],
+      "meaning": "Kaneko — 'gold' + 'child'",
+      "notes": "surname"
+    },
+    {
+      "word": "雄介",
+      "readings": [
+        "ゆうすけ"
+      ],
+      "meaning": "Yūsuke — 'male, hero' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "雄太",
+      "readings": [
+        "ゆうた"
+      ],
+      "meaning": "Yūta — 'male, hero' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "遼",
+      "readings": [
+        "りょう"
+      ],
+      "meaning": "Ryō — 'far away'",
+      "notes": "male"
+    },
+    {
+      "word": "大智",
+      "readings": [
+        "だいち"
+      ],
+      "meaning": "Daichi — 'great' + 'wisdom'",
+      "notes": "male"
+    },
+    {
+      "word": "岡本",
+      "readings": [
+        "おかもと"
+      ],
+      "meaning": "Okamoto — 'hill' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "光輝",
+      "readings": [
+        "こうき"
+      ],
+      "meaning": "Kōki — 'light' + 'radiance'",
+      "notes": "male"
+    },
+    {
+      "word": "康介",
+      "readings": [
+        "こうすけ"
+      ],
+      "meaning": "Kōsuke — 'healthy' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "直哉",
+      "readings": [
+        "なおや"
+      ],
+      "meaning": "Naoya — 'straight' + 'origin'",
+      "notes": "male"
+    },
+    {
+      "word": "空",
+      "readings": [
+        "そら"
+      ],
+      "meaning": "Sora — 'sky'",
+      "notes": "unisex"
+    },
+    {
+      "word": "中野",
+      "readings": [
+        "なかの"
+      ],
+      "meaning": "Nakano — 'middle' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "陽",
+      "readings": [
+        "はる"
+      ],
+      "meaning": "Haru — 'sunshine'",
+      "notes": "unisex"
+    },
+    {
+      "word": "玲",
+      "readings": [
+        "れい"
+      ],
+      "meaning": "Rei — 'jade, clear tinkling'",
+      "notes": "unisex"
+    },
+    {
+      "word": "響",
+      "readings": [
+        "ひびき"
+      ],
+      "meaning": "Hibiki — 'echo, resonance'",
+      "notes": "unisex"
+    },
+    {
+      "word": "蒼",
+      "readings": [
+        "あおい"
+      ],
+      "meaning": "Aoi — 'blue-green'",
+      "notes": "unisex"
+    },
+    {
+      "word": "三浦",
+      "readings": [
+        "みうら"
+      ],
+      "meaning": "Miura — 'three' + 'coast'",
+      "notes": "surname"
+    },
+    {
+      "word": "直子",
+      "readings": [
+        "なおこ"
+      ],
+      "meaning": "Naoko — 'straight' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "理恵",
+      "readings": [
+        "りえ"
+      ],
+      "meaning": "Rie — 'reason' + 'blessing'",
+      "notes": "female"
+    },
+    {
+      "word": "美緒",
+      "readings": [
+        "みお"
+      ],
+      "meaning": "Mio — 'beauty' + 'thread'",
+      "notes": "female"
+    },
+    {
+      "word": "七瀬",
+      "readings": [
+        "ななせ"
+      ],
+      "meaning": "Nanase — 'seven' + 'rapids'",
+      "notes": "female"
+    },
+    {
+      "word": "原田",
+      "readings": [
+        "はらだ"
+      ],
+      "meaning": "Harada — 'field' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "美羽",
+      "readings": [
+        "みう"
+      ],
+      "meaning": "Miu — 'beauty' + 'feather'",
+      "notes": "female"
+    },
+    {
+      "word": "智美",
+      "readings": [
+        "ともみ"
+      ],
+      "meaning": "Tomomi — 'wisdom' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "恭子",
+      "readings": [
+        "きょうこ"
+      ],
+      "meaning": "Kyōko — 'respect' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "早紀",
+      "readings": [
+        "さき"
+      ],
+      "meaning": "Saki — 'early' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "中川",
+      "readings": [
+        "なかがわ"
+      ],
+      "meaning": "Nakagawa — 'middle' + 'river'",
+      "notes": "surname"
+    },
+    {
+      "word": "美里",
+      "readings": [
+        "みさと"
+      ],
+      "meaning": "Misato — 'beauty' + 'village'",
+      "notes": "female"
+    },
+    {
+      "word": "芽衣",
+      "readings": [
+        "めい"
+      ],
+      "meaning": "Mei — 'bud' + 'clothing'",
+      "notes": "female"
+    },
+    {
+      "word": "真理",
+      "readings": [
+        "まり"
+      ],
+      "meaning": "Mari — 'truth' + 'reason'",
+      "notes": "female"
+    },
+    {
+      "word": "進",
+      "readings": [
+        "すすむ"
+      ],
+      "meaning": "Susumu — 'advance'",
+      "notes": "male"
+    },
+    {
+      "word": "松田",
+      "readings": [
+        "まつだ"
+      ],
+      "meaning": "Matsuda — 'pine' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "克也",
+      "readings": [
+        "かつや"
+      ],
+      "meaning": "Katsuya — 'overcome' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "光太郎",
+      "readings": [
+        "こうたろう"
+      ],
+      "meaning": "Kōtarō — 'light' + 'thick' + 'son'",
+      "notes": "male"
+    },
+    {
+      "word": "三郎",
+      "readings": [
+        "さぶろう"
+      ],
+      "meaning": "Saburō — 'three' + 'son'",
+      "notes": "male"
+    },
+    {
+      "word": "努",
+      "readings": [
+        "つとむ"
+      ],
+      "meaning": "Tsutomu — 'effort'",
+      "notes": "male"
+    },
+    {
+      "word": "竹内",
+      "readings": [
+        "たけうち"
+      ],
+      "meaning": "Takeuchi — 'bamboo' + 'inside'",
+      "notes": "surname"
+    },
+    {
+      "word": "陽介",
+      "readings": [
+        "ようすけ"
+      ],
+      "meaning": "Yōsuke — 'sun' + 'help'",
+      "notes": "male"
+    },
+    {
+      "word": "康平",
+      "readings": [
+        "こうへい"
+      ],
+      "meaning": "Kōhei — 'healthy' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "雄大",
+      "readings": [
+        "ゆうだい"
+      ],
+      "meaning": "Yūdai — 'male, hero' + 'great'",
+      "notes": "male"
+    },
+    {
+      "word": "颯",
+      "readings": [
+        "はやて"
+      ],
+      "meaning": "Hayate — 'wind'",
+      "notes": "male"
+    },
+    {
+      "word": "小野",
+      "readings": [
+        "おの"
+      ],
+      "meaning": "Ono — 'small' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "柊",
+      "readings": [
+        "しゅう"
+      ],
+      "meaning": "Shū — 'holly'",
+      "notes": "male"
+    },
+    {
+      "word": "新",
+      "readings": [
+        "あらた"
+      ],
+      "meaning": "Arata — 'new'",
+      "notes": "male"
+    },
+    {
+      "word": "郁夫",
+      "readings": [
+        "いくお"
+      ],
+      "meaning": "Ikuo — 'fragrant' + 'man'",
+      "notes": "male"
+    },
+    {
+      "word": "正義",
+      "readings": [
+        "まさよし"
+      ],
+      "meaning": "Masayoshi — 'justice'",
+      "notes": "male"
+    },
+    {
+      "word": "田村",
+      "readings": [
+        "たむら"
+      ],
+      "meaning": "Tamura — 'rice field' + 'village'",
+      "notes": "surname"
+    },
+    {
+      "word": "義之",
+      "readings": [
+        "よしゆき"
+      ],
+      "meaning": "Yoshiyuki — 'righteousness' + 之 (a classical particle used in names)",
+      "notes": "male"
+    },
+    {
+      "word": "陸斗",
+      "readings": [
+        "りくと"
+      ],
+      "meaning": "Rikuto — 'land' + 'Big Dipper'",
+      "notes": "male"
+    },
+    {
+      "word": "瑠偉",
+      "readings": [
+        "るい"
+      ],
+      "meaning": "Rui — 'lapis lazuli' + 'great'",
+      "notes": "male"
+    },
+    {
+      "word": "一樹",
+      "readings": [
+        "かずき"
+      ],
+      "meaning": "Kazuki — 'one' + 'tree'",
+      "notes": "male"
+    },
+    {
+      "word": "和田",
+      "readings": [
+        "わだ"
+      ],
+      "meaning": "Wada — 'harmony' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "翔真",
+      "readings": [
+        "しょうま"
+      ],
+      "meaning": "Shōma — 'soar' + 'true'",
+      "notes": "male"
+    },
+    {
+      "word": "光希",
+      "readings": [
+        "みつき"
+      ],
+      "meaning": "Mitsuki — 'light' + 'hope'",
+      "notes": "male"
+    },
+    {
+      "word": "大貴",
+      "readings": [
+        "だいき",
+        "ひろき"
+      ],
+      "meaning": "Daiki — 'great' + 'noble'",
+      "notes": "male"
+    },
+    {
+      "word": "浩之",
+      "readings": [
+        "ひろゆき"
+      ],
+      "meaning": "Hiroyuki — 'vast' + 'go'",
+      "notes": "male"
+    },
+    {
+      "word": "森田",
+      "readings": [
+        "もりた"
+      ],
+      "meaning": "Morita — 'forest' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "宏",
+      "readings": [
+        "ひろし"
+      ],
+      "meaning": "Hiroshi — 'vast, spacious'",
+      "notes": "male"
+    },
+    {
+      "word": "幸太",
+      "readings": [
+        "こうた"
+      ],
+      "meaning": "Kōta — 'happiness' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "巧",
+      "readings": [
+        "たくみ"
+      ],
+      "meaning": "Takumi — 'skill, craft'",
+      "notes": "male"
+    },
+    {
+      "word": "竜也",
+      "readings": [
+        "たつや"
+      ],
+      "meaning": "Tatsuya — 'dragon' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "上田",
+      "readings": [
+        "うえだ"
+      ],
+      "meaning": "Ueda — 'above' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "龍",
+      "readings": [
+        "りゅう"
+      ],
+      "meaning": "Ryū — 'dragon'",
+      "notes": "male"
+    },
+    {
+      "word": "雅之",
+      "readings": [
+        "まさゆき"
+      ],
+      "meaning": "Masayuki — 'elegant' + 'go'",
+      "notes": "male"
+    },
+    {
+      "word": "百花",
+      "readings": [
+        "ももか"
+      ],
+      "meaning": "Momoka — 'hundred' + 'flower'",
+      "notes": "female"
+    },
+    {
+      "word": "葉月",
+      "readings": [
+        "はづき"
+      ],
+      "meaning": "Hazuki — 'leaf' + 'month' (August)",
+      "notes": "female"
+    },
+    {
+      "word": "内田",
+      "readings": [
+        "うちだ"
+      ],
+      "meaning": "Uchida — 'inside' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "紗良",
+      "readings": [
+        "さら"
+      ],
+      "meaning": "Sara — 'gauze' + 'good'",
+      "notes": "female"
+    },
+    {
+      "word": "珠",
+      "readings": [
+        "たま"
+      ],
+      "meaning": "Tama — 'pearl'",
+      "notes": "female"
+    },
+    {
+      "word": "皐月",
+      "readings": [
+        "さつき"
+      ],
+      "meaning": "Satsuki — 'fifth month' (May)",
+      "notes": "female"
+    },
+    {
+      "word": "紗希",
+      "readings": [
+        "さき"
+      ],
+      "meaning": "Saki — 'silk gauze' + 'hope'",
+      "notes": "female"
+    },
+    {
+      "word": "宮崎",
+      "readings": [
+        "みやざき"
+      ],
+      "meaning": "Miyazaki — 'shrine' + 'promontory'",
+      "notes": "surname"
+    },
+    {
+      "word": "舞子",
+      "readings": [
+        "まいこ"
+      ],
+      "meaning": "Maiko — 'dance' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "美沙",
+      "readings": [
+        "みさ"
+      ],
+      "meaning": "Misa — 'beauty' + 'sand'",
+      "notes": "female"
+    },
+    {
+      "word": "絵美",
+      "readings": [
+        "えみ"
+      ],
+      "meaning": "Emi — 'picture' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "彩花",
+      "readings": [
+        "あやか",
+        "さやか"
+      ],
+      "meaning": "Ayaka — 'colour' + 'flower'",
+      "notes": "female"
+    },
+    {
+      "word": "高木",
+      "readings": [
+        "たかぎ"
+      ],
+      "meaning": "Takagi — 'high' + 'tree'",
+      "notes": "surname"
+    },
+    {
+      "word": "美和",
+      "readings": [
+        "みわ"
+      ],
+      "meaning": "Miwa — 'beauty' + 'harmony'",
+      "notes": "female"
+    },
+    {
+      "word": "冬美",
+      "readings": [
+        "ふゆみ"
+      ],
+      "meaning": "Fuyumi — 'winter' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "柚子",
+      "readings": [
+        "ゆず"
+      ],
+      "meaning": "Yuzu — 'citron'",
+      "notes": "female"
+    },
+    {
+      "word": "瑠美",
+      "readings": [
+        "るみ"
+      ],
+      "meaning": "Rumi — 'lapis lazuli' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "安藤",
+      "readings": [
+        "あんどう"
+      ],
+      "meaning": "Andō — 'peace' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "智恵",
+      "readings": [
+        "ちえ"
+      ],
+      "meaning": "Chie — 'wisdom'",
+      "notes": "female"
+    },
+    {
+      "word": "夢",
+      "readings": [
+        "ゆめ"
+      ],
+      "meaning": "Yume — 'dream'",
+      "notes": "female"
+    },
+    {
+      "word": "初美",
+      "readings": [
+        "はつみ"
+      ],
+      "meaning": "Hatsumi — 'first' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "静",
+      "readings": [
+        "しずか"
+      ],
+      "meaning": "Shizuka — 'quiet'",
+      "notes": "female"
+    },
+    {
+      "word": "大野",
+      "readings": [
+        "おおの"
+      ],
+      "meaning": "Ōno — 'big' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "良美",
+      "readings": [
+        "よしみ"
+      ],
+      "meaning": "Yoshimi — 'good' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "幸",
+      "readings": [
+        "さち"
+      ],
+      "meaning": "Sachi — 'happiness'",
+      "notes": "female"
+    },
+    {
+      "word": "幸恵",
+      "readings": [
+        "ゆきえ"
+      ],
+      "meaning": "Yukie — 'happiness' + 'blessing'",
+      "notes": "female"
+    },
+    {
+      "word": "久子",
+      "readings": [
+        "ひさこ"
+      ],
+      "meaning": "Hisako — 'long-lasting' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "工藤",
+      "readings": [
+        "くどう"
+      ],
+      "meaning": "Kudō — 'craftsman' + 'wisteria'",
+      "notes": "surname"
+    },
+    {
+      "word": "美代子",
+      "readings": [
+        "みよこ"
+      ],
+      "meaning": "Miyoko — 'beauty' + 'generation' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "孝",
+      "readings": [
+        "たかし"
+      ],
+      "meaning": "Takashi — 'filial piety'",
+      "notes": "male"
+    },
+    {
+      "word": "寿",
+      "readings": [
+        "ひさし"
+      ],
+      "meaning": "Hisashi — 'long life'",
+      "notes": "male"
+    },
+    {
+      "word": "勉",
+      "readings": [
+        "つとむ"
+      ],
+      "meaning": "Tsutomu — 'diligence'",
+      "notes": "male"
+    },
+    {
+      "word": "今井",
+      "readings": [
+        "いまい"
+      ],
+      "meaning": "Imai — 'now' + 'well'",
+      "notes": "surname"
+    },
+    {
+      "word": "公平",
+      "readings": [
+        "こうへい"
+      ],
+      "meaning": "Kōhei — 'public' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "達",
+      "readings": [
+        "とおる",
+        "たつ",
+        "さとる"
+      ],
+      "meaning": "Tōru — 'attain, reach'",
+      "notes": "male"
+    },
+    {
+      "word": "徹",
+      "readings": [
+        "とおる"
+      ],
+      "meaning": "Tōru — 'penetrate, thorough'",
+      "notes": "male"
+    },
+    {
+      "word": "透",
+      "readings": [
+        "とおる"
+      ],
+      "meaning": "Tōru — 'transparent'",
+      "notes": "male"
+    },
+    {
+      "word": "村田",
+      "readings": [
+        "むらた"
+      ],
+      "meaning": "Murata — 'village' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "誠司",
+      "readings": [
+        "せいじ"
+      ],
+      "meaning": "Seiji — 'sincerity' + 'govern'",
+      "notes": "male"
+    },
+    {
+      "word": "誠一",
+      "readings": [
+        "せいいち"
+      ],
+      "meaning": "Seiichi — 'sincerity' + 'one'",
+      "notes": "male"
+    },
+    {
+      "word": "圭吾",
+      "readings": [
+        "けいご"
+      ],
+      "meaning": "Keigo — 'jade' + 'I'",
+      "notes": "male"
+    },
+    {
+      "word": "直輝",
+      "readings": [
+        "なおき"
+      ],
+      "meaning": "Naoki — 'straight' + 'radiance'",
+      "notes": "male"
+    },
+    {
+      "word": "平野",
+      "readings": [
+        "ひらの"
+      ],
+      "meaning": "Hirano — 'flat' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "拓",
+      "readings": [
+        "たく"
+      ],
+      "meaning": "Taku — 'open, expand'",
+      "notes": "male"
+    },
+    {
+      "word": "陽一",
+      "readings": [
+        "よういち"
+      ],
+      "meaning": "Yōichi — 'sun' + 'one'",
+      "notes": "male"
+    },
+    {
+      "word": "洋平",
+      "readings": [
+        "ようへい"
+      ],
+      "meaning": "Yōhei — 'ocean' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "雄一",
+      "readings": [
+        "ゆういち"
+      ],
+      "meaning": "Yūichi — 'male, hero' + 'one'",
+      "notes": "male"
+    },
+    {
+      "word": "松井",
+      "readings": [
+        "まつい"
+      ],
+      "meaning": "Matsui — 'pine' + 'well'",
+      "notes": "surname"
+    },
+    {
+      "word": "信行",
+      "readings": [
+        "のぶゆき"
+      ],
+      "meaning": "Nobuyuki — 'believe' + 'go'",
+      "notes": "male"
+    },
+    {
+      "word": "信也",
+      "readings": [
+        "しんや"
+      ],
+      "meaning": "Shinya — 'believe' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "真司",
+      "readings": [
+        "しんじ"
+      ],
+      "meaning": "Shinji — 'truth' + 'govern'",
+      "notes": "male"
+    },
+    {
+      "word": "慎也",
+      "readings": [
+        "しんや"
+      ],
+      "meaning": "Shinya — 'careful' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "千葉",
+      "readings": [
+        "ちば"
+      ],
+      "meaning": "Chiba — 'thousand' + 'leaf'",
+      "notes": "surname"
+    },
+    {
+      "word": "忠男",
+      "readings": [
+        "ただお"
+      ],
+      "meaning": "Tadao — 'loyal' + 'man'",
+      "notes": "male"
+    },
+    {
+      "word": "清志",
+      "readings": [
+        "きよし"
+      ],
+      "meaning": "Kiyoshi — 'pure' + 'will'",
+      "notes": "male"
+    },
+    {
+      "word": "和夫",
+      "readings": [
+        "かずお"
+      ],
+      "meaning": "Kazuo — 'harmony' + 'man'",
+      "notes": "male"
+    },
+    {
+      "word": "正夫",
+      "readings": [
+        "まさお"
+      ],
+      "meaning": "Masao — 'correct' + 'man'",
+      "notes": "male"
+    },
+    {
+      "word": "岩崎",
+      "readings": [
+        "いわさき"
+      ],
+      "meaning": "Iwasaki — 'rock' + 'promontory'",
+      "notes": "surname"
+    },
+    {
+      "word": "勇",
+      "readings": [
+        "いさむ"
+      ],
+      "meaning": "Isamu — 'brave'",
+      "notes": "male"
+    },
+    {
+      "word": "勇太",
+      "readings": [
+        "ゆうた"
+      ],
+      "meaning": "Yūta — 'brave' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "丈",
+      "readings": [
+        "じょう"
+      ],
+      "meaning": "Jō — 'measure, length'",
+      "notes": "male"
+    },
+    {
+      "word": "航平",
+      "readings": [
+        "こうへい"
+      ],
+      "meaning": "Kōhei — 'voyage' + 'calm'",
+      "notes": "male"
+    },
+    {
+      "word": "菅原",
+      "readings": [
+        "すがわら"
+      ],
+      "meaning": "Sugawara — 'iris' + 'plain'",
+      "notes": "surname"
+    },
+    {
+      "word": "翔吾",
+      "readings": [
+        "しょうご"
+      ],
+      "meaning": "Shōgo — 'soar' + 'I'",
+      "notes": "male"
+    },
+    {
+      "word": "峻",
+      "readings": [
+        "しゅん"
+      ],
+      "meaning": "Shun — 'steep, lofty'",
+      "notes": "male"
+    },
+    {
+      "word": "俊",
+      "readings": [
+        "しゅん"
+      ],
+      "meaning": "Shun — 'talented, excellent'",
+      "notes": "male"
+    },
+    {
+      "word": "隼",
+      "readings": [
+        "しゅん",
+        "じゅん",
+        "はやぶさ"
+      ],
+      "meaning": "Shun — 'falcon'",
+      "notes": "male"
+    },
+    {
+      "word": "木下",
+      "readings": [
+        "きのした"
+      ],
+      "meaning": "Kinoshita — 'tree' + 'below'",
+      "notes": "surname"
+    },
+    {
+      "word": "錬",
+      "readings": [
+        "れん"
+      ],
+      "meaning": "Ren — 'refine, forge'",
+      "notes": "male"
+    },
+    {
+      "word": "昇",
+      "readings": [
+        "のぼる"
+      ],
+      "meaning": "Noboru — 'rise'",
+      "notes": "male"
+    },
+    {
+      "word": "登",
+      "readings": [
+        "のぼる"
+      ],
+      "meaning": "Noboru — 'climb, ascend'",
+      "notes": "male"
+    },
+    {
+      "word": "稔",
+      "readings": [
+        "みのる"
+      ],
+      "meaning": "Minoru — 'ripe grain'",
+      "notes": "male"
+    },
+    {
+      "word": "野村",
+      "readings": [
+        "のむら"
+      ],
+      "meaning": "Nomura — 'field' + 'village'",
+      "notes": "surname"
+    },
+    {
+      "word": "栄",
+      "readings": [
+        "さかえ"
+      ],
+      "meaning": "Sakae — 'prosper'",
+      "notes": "male"
+    },
+    {
+      "word": "大吾",
+      "readings": [
+        "だいご"
+      ],
+      "meaning": "Daigo — 'great' + 'I'",
+      "notes": "male"
+    },
+    {
+      "word": "健司",
+      "readings": [
+        "けんじ"
+      ],
+      "meaning": "Kenji — 'healthy' + 'govern'",
+      "notes": "male"
+    },
+    {
+      "word": "康",
+      "readings": [
+        "やすし",
+        "こう"
+      ],
+      "meaning": "Yasushi — 'healthy, peaceful'",
+      "notes": "male"
+    },
+    {
+      "word": "松尾",
+      "readings": [
+        "まつお"
+      ],
+      "meaning": "Matsuo — 'pine' + 'tail'",
+      "notes": "surname"
+    },
+    {
+      "word": "遼太",
+      "readings": [
+        "りょうた"
+      ],
+      "meaning": "Ryōta — 'far away' + 'thick, great'",
+      "notes": "male"
+    },
+    {
+      "word": "翔也",
+      "readings": [
+        "しょうや"
+      ],
+      "meaning": "Shōya — 'soar' + 'is'",
+      "notes": "male"
+    },
+    {
+      "word": "拓実",
+      "readings": [
+        "たくみ"
+      ],
+      "meaning": "Takumi — 'open' + 'truth'",
+      "notes": "male"
+    },
+    {
+      "word": "健志",
+      "readings": [
+        "たけし",
+        "けんじ"
+      ],
+      "meaning": "Takeshi — 'healthy' + 'will, ambition'",
+      "notes": "male"
+    },
+    {
+      "word": "杉本",
+      "readings": [
+        "すぎもと"
+      ],
+      "meaning": "Sugimoto — 'cedar' + 'origin'",
+      "notes": "surname"
+    },
+    {
+      "word": "凪",
+      "readings": [
+        "なぎ"
+      ],
+      "meaning": "Nagi — 'calm sea'",
+      "notes": "unisex"
+    },
+    {
+      "word": "春",
+      "readings": [
+        "はる"
+      ],
+      "meaning": "Haru — 'spring'",
+      "notes": "unisex"
+    },
+    {
+      "word": "秋",
+      "readings": [
+        "あき"
+      ],
+      "meaning": "Aki — 'autumn'",
+      "notes": "unisex"
+    },
+    {
+      "word": "夏",
+      "readings": [
+        "なつ"
+      ],
+      "meaning": "Natsu — 'summer'",
+      "notes": "unisex"
+    },
+    {
+      "word": "大西",
+      "readings": [
+        "おおにし"
+      ],
+      "meaning": "Ōnishi — 'big' + 'west'",
+      "notes": "surname"
+    },
+    {
+      "word": "怜",
+      "readings": [
+        "れい"
+      ],
+      "meaning": "Rei — 'clever, wise'",
+      "notes": "unisex"
+    },
+    {
+      "word": "海",
+      "readings": [
+        "うみ"
+      ],
+      "meaning": "Umi — 'sea'",
+      "notes": "unisex"
+    },
+    {
+      "word": "礼",
+      "readings": [
+        "れい"
+      ],
+      "meaning": "Rei — 'courtesy, ceremony'",
+      "notes": "unisex"
+    },
+    {
+      "word": "花",
+      "readings": [
+        "はな"
+      ],
+      "meaning": "Hana — 'flower'",
+      "notes": "female"
+    },
+    {
+      "word": "吉川",
+      "readings": [
+        "よしかわ"
+      ],
+      "meaning": "Yoshikawa — 'good' + 'river'",
+      "notes": "surname"
+    },
+    {
+      "word": "和美",
+      "readings": [
+        "かずみ"
+      ],
+      "meaning": "Kazumi — 'harmony' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "啓子",
+      "readings": [
+        "けいこ"
+      ],
+      "meaning": "Keiko — 'open' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "恵理",
+      "readings": [
+        "えり"
+      ],
+      "meaning": "Eri — 'blessing' + 'reason'",
+      "notes": "female"
+    },
+    {
+      "word": "絢",
+      "readings": [
+        "あや"
+      ],
+      "meaning": "Aya — 'brilliant, colourful'",
+      "notes": "female"
+    },
+    {
+      "word": "西田",
+      "readings": [
+        "にしだ"
+      ],
+      "meaning": "Nishida — 'west' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "杏奈",
+      "readings": [
+        "あんな"
+      ],
+      "meaning": "Anna — 'apricot' + 'apple' (sound)",
+      "notes": "female"
+    },
+    {
+      "word": "莉緒",
+      "readings": [
+        "りお"
+      ],
+      "meaning": "Rio — 'jasmine' + 'thread'",
+      "notes": "female"
+    },
+    {
+      "word": "千聖",
+      "readings": [
+        "ちさと"
+      ],
+      "meaning": "Chisato — 'thousand' + 'holy'",
+      "notes": "female"
+    },
+    {
+      "word": "琴",
+      "readings": [
+        "こと"
+      ],
+      "meaning": "Koto — 'koto zither'",
+      "notes": "female"
+    },
+    {
+      "word": "川口",
+      "readings": [
+        "かわぐち"
+      ],
+      "meaning": "Kawaguchi — 'river' + 'mouth'",
+      "notes": "surname"
+    },
+    {
+      "word": "花菜",
+      "readings": [
+        "かな"
+      ],
+      "meaning": "Kana — 'flower' + 'greens'",
+      "notes": "female"
+    },
+    {
+      "word": "有紀",
+      "readings": [
+        "ゆき"
+      ],
+      "meaning": "Yuki — 'have' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "友紀",
+      "readings": [
+        "ゆき"
+      ],
+      "meaning": "Yuki — 'friend' + 'record'",
+      "notes": "female"
+    },
+    {
+      "word": "奈津子",
+      "readings": [
+        "なつこ"
+      ],
+      "meaning": "Natsuko — 'summer' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "浜田",
+      "readings": [
+        "はまだ"
+      ],
+      "meaning": "Hamada — 'beach' + 'field'",
+      "notes": "surname"
+    },
+    {
+      "word": "亜希子",
+      "readings": [
+        "あきこ"
+      ],
+      "meaning": "Akiko — 'Asia' + 'hope' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "宏美",
+      "readings": [
+        "ひろみ"
+      ],
+      "meaning": "Hiromi — 'vast' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "裕美",
+      "readings": [
+        "ひろみ"
+      ],
+      "meaning": "Hiromi — 'abundant' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "寿美",
+      "readings": [
+        "すみ"
+      ],
+      "meaning": "Sumi — 'long life' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "三宅",
+      "readings": [
+        "みやけ"
+      ],
+      "meaning": "Miyake — 'three' + 'house'",
+      "notes": "surname"
+    },
+    {
+      "word": "清美",
+      "readings": [
+        "きよみ"
+      ],
+      "meaning": "Kiyomi — 'pure' + 'beauty'",
+      "notes": "female"
+    },
+    {
+      "word": "澄子",
+      "readings": [
+        "すみこ"
+      ],
+      "meaning": "Sumiko — 'clear' + 'child'",
+      "notes": "female"
+    },
+    {
+      "word": "美佳",
+      "readings": [
+        "みか"
+      ],
+      "meaning": "Mika — 'beauty' + 'excellent'",
+      "notes": "female"
+    },
+    {
+      "word": "友里",
+      "readings": [
+        "ゆり"
+      ],
+      "meaning": "Yuri — 'friend' + 'village'",
+      "notes": "female"
+    }
+  ]
+}

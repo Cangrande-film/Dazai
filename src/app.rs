@@ -100,6 +100,8 @@ enum Session {
         reviews_left: usize,
         /// Words finished this session (for the completion percentage).
         done: usize,
+        /// A custom deck's session (index into `CUSTOM_DECKS`); `None` = vocabulary.
+        custom: Option<usize>,
     },
     /// Casual review of passed cards; nothing is scheduled.
     Casual {
@@ -517,6 +519,10 @@ pub struct DazaiApp {
     play_when_ready: Option<String>,
     /// What happened to the last recording played (shown in the Pitch tab).
     last_audio: String,
+    /// Decoded portraits (custom history deck), by word.
+    portraits: HashMap<String, Option<egui::TextureHandle>>,
+    /// New cards to add in the next custom-deck session.
+    custom_new: usize,
     /// A leech just paid off (word, when), shown for a few seconds.
     leech_cleared: Option<(String, i64)>,
     player: Player,
@@ -598,6 +604,8 @@ impl DazaiApp {
             play_when_ready: None,
             last_audio: String::new(),
             leech_cleared: None,
+            portraits: HashMap::new(),
+            custom_new: 10,
             player: Player::default(),
             browse: BrowseState::default(),
             add: AddForm::default(),
@@ -874,6 +882,21 @@ impl DazaiApp {
         }
     }
 
+    /// The bundled portrait of a history card, decoded once.
+    fn portrait_texture(&mut self, ctx: &egui::Context, word: &str) -> Option<egui::TextureHandle> {
+        if let Some(t) = self.portraits.get(word) {
+            return t.clone();
+        }
+        let tex = storage::portrait(word).and_then(|bytes| {
+            let img = image::load_from_memory(&bytes).ok()?.to_rgba8();
+            let size = [img.width() as usize, img.height() as usize];
+            let color = egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw());
+            Some(ctx.load_texture(format!("portrait-{word}"), color, egui::TextureOptions::LINEAR))
+        });
+        self.portraits.insert(word.to_string(), tex.clone());
+        tex
+    }
+
     fn pitch_for(&self, word: &str, reading: &str) -> Option<Vec<u8>> {
         match &self.pitch_db {
             Remote::Ready(db) => dict::lookup_pitch(db, word, reading).map(|a| a.to_vec()),
@@ -919,13 +942,77 @@ impl DazaiApp {
             .unwrap_or_else(|| CardState::new(&self.data.settings))
     }
 
+    /// The custom deck the current session studies, if any (`None` = vocabulary).
+    fn scope(&self) -> Option<usize> {
+        match &self.session {
+            Some(Session::Srs { custom, .. }) => *custom,
+            _ => None,
+        }
+    }
+
+    /// Whether card `i` belongs to what's being studied now (vocabulary or the session's custom deck).
+    fn in_scope(&self, i: usize) -> bool {
+        self.cards[i].deck == self.scope()
+    }
+
+    fn is_vocab(&self, i: usize) -> bool {
+        self.cards[i].deck.is_none()
+    }
+
+    /// Start of the study day that contains `t` (days begin at `DAY_START_HOUR`).
+    fn day_start(t: i64) -> i64 {
+        let Some(dt) = Local.timestamp_opt(t, 0).single() else { return t };
+        let day = (dt - ChronoDuration::hours(DAY_START_HOUR as i64)).date_naive();
+        let start = day.and_hms_opt(DAY_START_HOUR, 0, 0).expect("valid time");
+        Local.from_local_datetime(&start).earliest().map(|d| d.timestamp()).unwrap_or(t)
+    }
+
+    /// Custom decks are scheduled by day: a due time moves to the start of its day, and never
+    /// earlier than tomorrow (so 4h/8h stages simply mean "tomorrow").
+    fn round_to_day(t: i64) -> i64 {
+        let today_end = Self::study_day().1;
+        Self::day_start(t).max(today_end)
+    }
+
+    /// (due today, new, total) for a custom deck.
+    fn custom_counts(&self, deck: usize) -> (usize, usize, usize) {
+        let now = Self::now();
+        let (mut due, mut new, mut total) = (0, 0, 0);
+        for (i, c) in self.cards.iter().enumerate() {
+            if c.deck != Some(deck) {
+                continue;
+            }
+            total += 1;
+            let st = self.state(i);
+            if st.phase == Phase::New {
+                new += 1;
+            } else if st.due <= now || st.ghost.is_some_and(|g| g.due <= now) {
+                due += 1;
+            }
+        }
+        (due, new, total)
+    }
+
+    /// A custom deck's session: everything due today plus `new` unseen cards, in deck order.
+    fn start_custom_session(&mut self, deck: usize, new: usize) {
+        let mut fresh: Vec<usize> = (0..self.cards.len())
+            .filter(|&i| self.cards[i].deck == Some(deck) && self.state(i).phase == Phase::New)
+            .collect();
+        fresh.truncate(new);
+        let (due, ..) = self.custom_counts(deck);
+        self.start_session(fresh, due, storage::CUSTOM_DECKS[deck].0.to_string());
+        if let Some(Session::Srs { custom, .. }) = &mut self.session {
+            *custom = Some(deck);
+        }
+    }
+
     fn new_left_today(&self) -> u32 {
         self.data.settings.new_per_day.saturating_sub(self.data.new_count)
     }
 
     /// New cards in the word bank (never studied), priority cards first.
     fn bank(&self) -> Vec<usize> {
-        let mut v: Vec<usize> = (0..self.cards.len()).filter(|&i| self.state(i).phase == Phase::New).collect();
+        let mut v: Vec<usize> = (0..self.cards.len()).filter(|&i| self.is_vocab(i) && self.state(i).phase == Phase::New).collect();
         v.sort_by_key(|&i| !self.cards[i].priority);
         v
     }
@@ -936,7 +1023,7 @@ impl DazaiApp {
 
     /// Indexes of cards that have been passed at least once (in review).
     fn passed(&self) -> Vec<usize> {
-        (0..self.cards.len()).filter(|&i| self.state(i).phase == Phase::Review).collect()
+        (0..self.cards.len()).filter(|&i| self.is_vocab(i) && self.state(i).phase == Phase::Review).collect()
     }
 
     fn bunpro(&self) -> bool {
@@ -957,6 +1044,7 @@ impl DazaiApp {
     fn next_batch(&self) -> Option<(i64, usize)> {
         let now = Self::now();
         let hours: Vec<i64> = (0..self.cards.len())
+            .filter(|&i| self.in_scope(i))
             .map(|i| self.state(i))
             .filter(|s| s.phase != Phase::New && s.due > now)
             .map(|s| srs::ceil_hour(s.due))
@@ -969,6 +1057,7 @@ impl DazaiApp {
     fn due_within(&self, secs: i64) -> usize {
         let now = Self::now();
         (0..self.cards.len())
+            .filter(|&i| self.in_scope(i))
             .map(|i| self.state(i))
             .filter(|s| s.phase != Phase::New && s.due > now && s.due <= now + secs)
             .count()
@@ -981,6 +1070,9 @@ impl DazaiApp {
         let ahead = now + self.data.settings.learn_ahead_minutes as i64 * 60;
         let (mut learn, mut review) = (0, 0);
         for idx in 0..self.cards.len() {
+            if !self.in_scope(idx) {
+                continue;
+            }
             let st = self.state(idx);
             match st.phase {
                 Phase::Learning | Phase::Relearning if st.due <= ahead => learn += 1,
@@ -1002,7 +1094,16 @@ impl DazaiApp {
         let now = Self::now();
         let day_end = self.due_cutoff();
         let ahead = now + self.data.settings.learn_ahead_minutes as i64 * 60;
-        let states: Vec<CardState> = (0..self.cards.len()).map(|i| self.state(i)).collect();
+        let states: Vec<CardState> = (0..self.cards.len())
+            .map(|i| {
+                let mut st = self.state(i);
+                if !self.in_scope(i) {
+                    st.phase = Phase::New;
+                    st.ghost = None;
+                }
+                st
+            })
+            .collect();
         match &mut self.session {
             None => None,
             Some(Session::Casual { queue, deadline, .. }) => {
@@ -1068,6 +1169,7 @@ impl DazaiApp {
             slot: Slot::Normal,
             reviews_left: reviews,
             done: 0,
+            custom: None,
         });
         self.review_count_auto = true;
         self.save();
@@ -1211,6 +1313,7 @@ impl DazaiApp {
         let now = Self::now();
         let ahead = self.data.settings.learn_ahead_minutes as i64 * 60;
         (0..self.cards.len())
+            .filter(|&i| self.in_scope(i))
             .map(|i| self.state(i))
             .filter(|s| s.phase != Phase::New)
             .map(|s| match s.phase {
@@ -1224,7 +1327,7 @@ impl DazaiApp {
     fn answer(&mut self, idx: usize, grade: Grade) {
         let now = Self::now();
         let before = self.state(idx);
-        if before.phase == Phase::New {
+        if before.phase == Phase::New && self.is_vocab(idx) {
             self.roll_day();
             self.data.new_count += 1;
         }
@@ -1266,6 +1369,9 @@ impl DazaiApp {
     fn choose_reverse(&mut self, idx: usize) -> bool {
         if let Some(&d) = self.directions.get(&idx) {
             return d;
+        }
+        if !self.is_vocab(idx) {
+            return false;
         }
         let s = &self.data.settings;
         let st = self.state(idx);
@@ -1413,7 +1519,7 @@ impl DazaiApp {
     }
 
     fn leeches(&self) -> Vec<usize> {
-        let mut v: Vec<usize> = (0..self.cards.len()).filter(|&i| self.is_leech(i)).collect();
+        let mut v: Vec<usize> = (0..self.cards.len()).filter(|&i| self.is_vocab(i) && self.is_leech(i)).collect();
         v.sort_by_key(|&i| std::cmp::Reverse(self.state(i).lapses));
         v
     }
@@ -1446,7 +1552,7 @@ impl DazaiApp {
             return 0;
         }
         let now = Self::now();
-        (0..self.cards.len()).filter(|&i| self.state(i).ghost.is_some_and(|g| g.due <= now)).count()
+        (0..self.cards.len()).filter(|&i| self.in_scope(i) && self.state(i).ghost.is_some_and(|g| g.due <= now)).count()
     }
 
     /// Casual practice of the leeches (doesn't change scheduling).
@@ -1490,6 +1596,17 @@ impl DazaiApp {
     /// back until they're answered right, and only the first answer moves the SRS stage.
     fn grade(&mut self, idx: usize, good: bool) {
         self.grade_inner(idx, good);
+        if !self.is_vocab(idx) {
+            let id = self.cards[idx].id.clone();
+            if let Some(st) = self.data.states.get_mut(&id) {
+                if st.phase != Phase::New {
+                    st.due = Self::round_to_day(st.due);
+                }
+                if let Some(g) = &mut st.ghost {
+                    g.due = Self::round_to_day(g.due);
+                }
+            }
+        }
         self.save();
     }
 
@@ -1765,7 +1882,7 @@ impl DazaiApp {
     // ---------------------------------------------------------- deck helpers
 
     fn in_deck(&self, word: &str) -> bool {
-        self.cards.iter().any(|c| c.word == word)
+        self.cards.iter().any(|c| c.deck.is_none() && c.word == word)
     }
 
     fn add_card(&mut self, word: &str, readings: Vec<String>, meaning: &str, notes: &str, priority: bool) -> Result<String, String> {
@@ -2131,10 +2248,12 @@ impl DazaiApp {
                         ui.add_space(24.0);
                         self.revealed_ui(ui, idx, &typed, verdict, enter);
                     });
-                    ui.add_space(20.0);
-                    self.sentences_ui(ui, idx);
-                    ui.add_space(20.0);
-                    self.kanji_section(ui, idx);
+                    if self.is_vocab(idx) {
+                        ui.add_space(20.0);
+                        self.sentences_ui(ui, idx);
+                        ui.add_space(20.0);
+                        self.kanji_section(ui, idx);
+                    }
                 });
             }
         }
@@ -2449,6 +2568,39 @@ impl DazaiApp {
                             }
                         });
                     }
+                    // 4. Custom decks: names, history, places; their own sessions, scheduled by day.
+                    ui.add_space(10.0);
+                    card_frame().show(ui, |ui| {
+                        ui.set_width(width - 32.0);
+                        ui.label(RichText::new("Custom decks").size(17.0));
+                        ui.label(
+                            RichText::new("Studied apart from your vocabulary, with the same stages, but by day: whatever is due waits for you until you open the deck.")
+                                .small()
+                                .color(MUTED),
+                        );
+                        field(ui, "New cards", |ui| {
+                            ui.add(egui::DragValue::new(&mut self.custom_new).range(0..=50));
+                            ui.label(RichText::new("per session").color(MUTED));
+                        });
+                        let mut start = None;
+                        for (d, (title, _)) in storage::CUSTOM_DECKS.iter().enumerate() {
+                            let (due, new, total) = self.custom_counts(d);
+                            row(ui, |ui| {
+                                ui.label(RichText::new(*title).size(16.0));
+                                ui.label(RichText::new(format!("{due} due · {} of {total} started", total - new)).small().color(MUTED));
+                                let n = self.custom_new.min(new);
+                                let enabled = due + n > 0;
+                                let label = if due > 0 { format!("Study {}", due + n) } else { format!("Learn {n}") };
+                                if ui.add_enabled(enabled, egui::Button::new(label)).clicked() {
+                                    start = Some(d);
+                                }
+                            });
+                        }
+                        if let Some(d) = start {
+                            let n = self.custom_new;
+                            self.start_custom_session(d, n);
+                        }
+                    });
                     ui.add_space(16.0);
                 });
             });
@@ -2504,6 +2656,22 @@ impl DazaiApp {
         ui.label(RichText::new(&card.meaning).size(20.0));
         if !card.notes.is_empty() {
             ui.label(RichText::new(&card.notes).small().color(MUTED));
+        }
+        if card.deck.is_some() {
+            if let Some(tex) = self.portrait_texture(ui.ctx(), &card.word) {
+                ui.add_space(8.0);
+                let size = tex.size_vec2();
+                let scale = (220.0 / size.y).min(260.0 / size.x).min(1.0);
+                ui.add(egui::Image::new(&tex).fit_to_exact_size(size * scale).corner_radius(4.0))
+                    .on_hover_text(format!("Portrait: Wikimedia Commons, {}", card.image.trim_start_matches("File:")));
+            }
+            if !card.description.is_empty() {
+                ui.add_space(6.0);
+                ui.scope(|ui| {
+                    ui.set_max_width(520.0);
+                    ui.add(egui::Label::new(RichText::new(&card.description).size(16.0).color(SOFT)).wrap());
+                });
+            }
         }
         ui.add_space(4.0);
         if ui
@@ -2619,7 +2787,7 @@ impl DazaiApp {
     fn card_for_word(&mut self, word: &str) -> Option<usize> {
         if self.card_index.0 != self.cards.len() {
             let mut m = HashMap::new();
-            for (i, c) in self.cards.iter().enumerate() {
+            for (i, c) in self.cards.iter().enumerate().filter(|(_, c)| c.deck.is_none()) {
                 m.entry(c.word.clone()).or_insert(i);
             }
             self.card_index = (self.cards.len(), m);
@@ -2986,7 +3154,7 @@ impl DazaiApp {
     /// Kanji in words you've passed.
     fn known_kanji(&self) -> HashSet<char> {
         (0..self.cards.len())
-            .filter(|&i| self.state(i).phase == Phase::Review)
+            .filter(|&i| self.is_vocab(i) && self.state(i).phase == Phase::Review)
             .flat_map(|i| dict::kanji_of(&self.cards[i].word))
             .collect()
     }
@@ -3030,7 +3198,7 @@ impl DazaiApp {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if in_deck {
                     if ui.add(egui::Button::new(RichText::new("Graph").color(MUTED)).frame(false)).clicked() {
-                        if let Some(i) = self.cards.iter().position(|c| c.word == e.word) {
+                        if let Some(i) = self.cards.iter().position(|c| c.deck.is_none() && c.word == e.word) {
                             self.open_graph_for(i);
                         }
                     }
@@ -3106,7 +3274,7 @@ impl DazaiApp {
                     ui.separator();
                 }
                 ui.label(
-                    RichText::new("Dictionary: JMdict (EDRDG, CC BY-SA 4.0), offline · audio: JapanesePod101 · pitch: Kanjium")
+                    RichText::new("Dictionary: JMdict (EDRDG, CC BY-SA 4.0), offline · audio: JapanesePod101 · pitch: Kanjium · portraits: Wikimedia Commons")
                         .small()
                         .color(MUTED.gamma_multiply(0.7)),
                 );
@@ -3236,7 +3404,7 @@ impl DazaiApp {
                         _ => None,
                     };
                     let color = if known { AMBER } else if matches!(entry, Some(None)) { RED.gamma_multiply(0.5) } else { RED };
-                    let card_idx = if known { self.cards.iter().position(|c| &c.word == base) } else { None };
+                    let card_idx = if known { self.cards.iter().position(|c| c.deck.is_none() && &c.word == base) } else { None };
                     let reading = card_idx
                         .map(|i| self.cards[i].readings[0].clone())
                         .or_else(|| entry.as_ref().and_then(|e| e.as_ref().map(|e| e.reading.clone())))
@@ -4320,7 +4488,7 @@ impl DazaiApp {
     fn neighbourhood(&self, root: &Root, distance: usize, studied_only: bool) -> (Vec<(usize, usize)>, usize) {
         let mut by_kanji: HashMap<char, Vec<usize>> = HashMap::new();
         for (i, c) in self.cards.iter().enumerate() {
-            if studied_only && self.state(i).phase == Phase::New {
+            if c.deck.is_some() || (studied_only && self.state(i).phase == Phase::New) {
                 continue;
             }
             for k in dict::kanji_of(&c.word) {
@@ -4478,7 +4646,10 @@ impl DazaiApp {
         let now = Self::now();
         let (_, day_end) = Self::study_day();
         let day_start = day_end - DAY;
-        let states: Vec<CardState> = (0..self.cards.len()).map(|i| self.state(i)).collect();
+        // Custom decks (names, history, places) stay out of the vocabulary stats.
+        let states: Vec<CardState> = (0..self.cards.len())
+            .map(|i| if self.is_vocab(i) { self.state(i) } else { CardState::new(&self.data.settings) })
+            .collect();
 
         egui::ScrollArea::vertical().id_salt("stats").auto_shrink([false, false]).show(ui, |ui| {
             ui.add_space(8.0);

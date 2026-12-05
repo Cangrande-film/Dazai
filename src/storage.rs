@@ -13,6 +13,9 @@ struct DeckFile {
     /// Cards of a "known" deck start out as passed review cards.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     known: bool,
+    /// A custom deck (names, history, places): studied in its own sessions, scheduled by day.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    custom: bool,
     cards: Vec<DeckCard>,
 }
 
@@ -26,6 +29,12 @@ struct DeckCard {
     /// Picked before other new cards.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     priority: bool,
+    /// Custom decks: a longer explanation shown with the answer.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    description: String,
+    /// Custom decks: the Wikimedia Commons file the bundled portrait comes from.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    image: String,
 }
 
 #[derive(Clone, Debug)]
@@ -38,6 +47,11 @@ pub struct Card {
     /// Came from a "known" deck (e.g. JLPT N5–N4).
     pub known: bool,
     pub priority: bool,
+    /// Index into `CUSTOM_DECKS` for cards of a custom deck; `None` for vocabulary.
+    pub deck: Option<usize>,
+    pub description: String,
+    /// Commons file name of the portrait (custom decks), for the credit line.
+    pub image: String,
 }
 
 /// One graded answer, for the stats screen.
@@ -108,6 +122,27 @@ pub fn deck_dirs() -> Vec<PathBuf> {
 
 /// Decks built into the executable, so a lone Dazai.exe works anywhere. A deck file with the
 /// same name in one of the deck folders replaces the built-in copy.
+/// Custom decks, bundled: (title, JSON). Their cards get ids `custom<n>|word|reading`, so they
+/// never collide with vocabulary cards of the same word (京都 as a word and as a place).
+pub const CUSTOM_DECKS: [(&str, &str); 3] = [
+    ("Japanese names", include_str!("../decks/custom/names.json")),
+    ("Historical figures", include_str!("../decks/custom/history.json")),
+    ("Places of Japan", include_str!("../decks/custom/geography.json")),
+];
+
+/// Portraits for the history deck, bundled as one zip of `<word>.jpg` files.
+static PORTRAITS: &[u8] = include_bytes!("../assets/portraits.zip");
+
+/// The bundled portrait of this card's word, if any (JPEG bytes).
+pub fn portrait(word: &str) -> Option<Vec<u8>> {
+    use std::io::Read;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(PORTRAITS)).ok()?;
+    let mut f = zip.by_name(&format!("{word}.jpg")).ok()?;
+    let mut out = Vec::new();
+    f.read_to_end(&mut out).ok()?;
+    Some(out)
+}
+
 const BUNDLED: [(&str, &str); 2] = [
     ("known.json", include_str!("../decks/known.json")),
     ("starter.json", include_str!("../decks/starter.json")),
@@ -164,11 +199,43 @@ pub fn load_decks() -> (Vec<Card>, Vec<String>) {
                             notes: c.notes,
                             known: deck.known,
                             priority: c.priority,
+                            deck: None,
+                            description: String::new(),
+                            image: String::new(),
                         });
                     }
                 }
             }
             Err(e) => errors.push(e),
+        }
+    }
+    // Custom decks, after the vocabulary.
+    for (n, (title, text)) in CUSTOM_DECKS.iter().enumerate() {
+        match serde_json::from_str::<DeckFile>(text) {
+            Ok(deck) => {
+                for c in deck.cards {
+                    let readings: Vec<String> = c.readings.iter().map(|r| r.trim().to_string()).filter(|r| !r.is_empty()).collect();
+                    if c.word.trim().is_empty() || readings.is_empty() {
+                        continue;
+                    }
+                    let id = format!("custom{n}|{}", card_id(c.word.trim(), &readings[0]));
+                    if ids.insert(id.clone()) {
+                        cards.push(Card {
+                            id,
+                            word: c.word.trim().to_string(),
+                            readings,
+                            meaning: c.meaning,
+                            notes: c.notes,
+                            known: false,
+                            priority: c.priority,
+                            deck: Some(n),
+                            description: c.description,
+                            image: c.image,
+                        });
+                    }
+                }
+            }
+            Err(e) => errors.push(format!("built-in {title}: {e}")),
         }
     }
     (cards, errors)
@@ -196,7 +263,7 @@ pub fn add_user_card(word: &str, readings: &[String], meaning: &str, notes: &str
             format!("{} couldn't be read ({e}); fix or move it before adding words, so it isn't overwritten.", path.display())
         })?
     } else {
-        DeckFile { name: "My words".into(), known: false, cards: Vec::new() }
+        DeckFile { name: "My words".into(), known: false, custom: false, cards: Vec::new() }
     };
     deck.cards.push(DeckCard {
         word: word.trim().to_string(),
@@ -204,6 +271,8 @@ pub fn add_user_card(word: &str, readings: &[String], meaning: &str, notes: &str
         meaning: meaning.trim().to_string(),
         notes: notes.trim().to_string(),
         priority,
+        description: String::new(),
+        image: String::new(),
     });
     fs::create_dir_all(path.parent().unwrap()).map_err(|e| e.to_string())?;
     let json = serde_json::to_string_pretty(&deck).map_err(|e| e.to_string())?;
@@ -216,6 +285,9 @@ pub fn add_user_card(word: &str, readings: &[String], meaning: &str, notes: &str
         notes: notes.trim().to_string(),
         known: false,
         priority,
+        deck: None,
+        description: String::new(),
+        image: String::new(),
     })
 }
 
@@ -310,4 +382,25 @@ pub fn clear_log() {
 pub fn save_progress(data: &SaveData) -> Result<(), String> {
     let json = serde_json::to_string(data).map_err(|e| e.to_string())?;
     write_atomic(&progress_path(), json.as_bytes())
+}
+
+#[cfg(test)]
+mod custom_tests {
+    use super::*;
+
+    #[test]
+    fn custom_decks_load() {
+        let (cards, errors) = load_decks();
+        assert!(errors.is_empty(), "{errors:?}");
+        let count = |d: usize| cards.iter().filter(|c| c.deck == Some(d)).count();
+        assert_eq!((count(0), count(1), count(2)), (400, 100, 200));
+        // Same word as a vocabulary card and as a place: separate ids.
+        let kyoto: Vec<&Card> = cards.iter().filter(|c| c.word == "広島").collect();
+        assert!(kyoto.iter().all(|c| c.deck.is_none() || c.id.starts_with("custom")));
+        let ieyasu = cards.iter().find(|c| c.word == "徳川家康").unwrap();
+        assert!(!ieyasu.description.is_empty());
+        let jpg = portrait("徳川家康").expect("portrait");
+        assert!(jpg.starts_with(&[0xFF, 0xD8]));
+        assert_eq!(cards.iter().filter(|c| c.deck == Some(1) && portrait(&c.word).is_some()).count(), 98);
+    }
 }
